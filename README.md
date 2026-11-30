@@ -1,5 +1,7 @@
 # ResolveAI Support Platform
 
+[Open the live demo](https://resolveai.amarasfaw.com/)
+
 ![ResolveAI dashboard](screenshots/01-dashboard.png)
 
 ResolveAI Support Platform is an **AI-powered customer support operations prototype** built to demonstrate multi-agent automation, ticket triage, response drafting, knowledge retrieval, quality review, escalation decisions, and support analytics.
@@ -167,7 +169,7 @@ If the frontend cannot reach the API, it intentionally falls back to its bundled
 
 ### Live portfolio deployment
 
-- **Frontend:** [resolveai-support-platform.vercel.app](https://resolveai-support-platform.vercel.app)
+- **Frontend:** [resolveai.amarasfaw.com](https://resolveai.amarasfaw.com/)
 - **Backend API:** [resolveai-support-api.onrender.com](https://resolveai-support-api.onrender.com)
 - **Health check:** [resolveai-support-api.onrender.com/health](https://resolveai-support-api.onrender.com/health)
 - **API documentation:** [resolveai-support-api.onrender.com/docs](https://resolveai-support-api.onrender.com/docs)
