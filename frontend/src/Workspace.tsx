@@ -8,7 +8,7 @@ type Article = { id: string; title: string; content: string; version: number }
 type Attachment = { id: string; filename: string; size: number }
 type AnalysisResult = { category?: string; priority?: string; sentiment?: string; explanation?: string; escalate?: boolean; citations?: { article_id: string; quote: string }[] }
 const publicSignup = import.meta.env.DEV || import.meta.env.VITE_PUBLIC_SIGNUP === 'true'
-const base = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000').replace(/\/$/, '')
+const base = (import.meta.env.VITE_PRIVATE_API_BASE_URL || import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000').replace(/\/$/, '')
 
 export default function Workspace() {
   const [csrf, setCsrf] = useState('')

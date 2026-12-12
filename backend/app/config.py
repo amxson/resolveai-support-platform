@@ -1,4 +1,4 @@
-"""Runtime configuration for the API."""
+"""Runtime configuration for the ResolveAI API."""
 
 import json
 from functools import lru_cache
@@ -9,14 +9,15 @@ from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    """Environment-backed settings with portfolio-demo safe defaults."""
+    """Environment-backed service configuration."""
 
     app_name: str = "ResolveAI Support Platform API"
-    app_version: str = "1.0.0"
+    app_version: str = "2.0.0"
     demo_mode: bool = True
     fallback_on_ai_error: bool = True
     gemini_api_key: str = Field(default="", repr=False)
     api_token: str = Field(default="", repr=False)
+    database_path: str = "resolveai.db"
     max_tickets: int = Field(default=500, ge=6, le=5000)
     writes_per_minute: int = Field(default=30, ge=1, le=300)
     gemini_model: str = "gemini/gemini-2.0-flash"
