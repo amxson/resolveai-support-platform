@@ -1,4 +1,4 @@
-export type View = 'dashboard' | 'tickets' | 'new-ticket' | 'ticket' | 'knowledge' | 'analytics'
+export type View = 'inbox' | 'overview' | 'new-ticket' | 'ticket' | 'knowledge' | 'analytics'
 
 export interface TicketCreateInput {
   customer_name: string
@@ -7,6 +7,15 @@ export interface TicketCreateInput {
   message: string
   channel: 'Email' | 'Chat' | 'Web Form'
   reference_id?: string
+}
+
+export interface TicketUpdateInput {
+  status?: string
+  priority?: string
+  assignee?: string
+  final_response?: string
+  escalation_needed?: boolean
+  actor?: string
 }
 
 export interface AgentStep {
@@ -40,6 +49,21 @@ export interface QualityReview {
   notes: string
 }
 
+export interface TicketNote {
+  id: string
+  author: string
+  body: string
+  created_at: string
+}
+
+export interface TicketEvent {
+  id: string
+  event_type: string
+  actor: string
+  detail: string
+  created_at: string
+}
+
 export interface Ticket {
   id: string
   subject: string
@@ -63,19 +87,39 @@ export interface Ticket {
   quality_review: QualityReview | null
   agent_steps: AgentStep[]
   tags: string[]
+  assignee?: string | null
+  approved_at?: string | null
+  approved_by?: string | null
+  engine_mode?: string
+  notes: TicketNote[]
+  events: TicketEvent[]
+  customer_ticket_count: number
+}
+
+export interface StageMetric {
+  stage: string
+  avg_confidence: number
+  avg_duration_ms: number
+  runs: number
 }
 
 export interface Analytics {
   total_tickets: number
+  open_tickets: number
   urgent_tickets: number
   resolved_tickets: number
+  approved_tickets: number
   average_confidence: number
   resolution_rate: number
+  escalation_rate: number
+  policy_coverage_rate: number
   average_first_response_minutes: number
+  engine_mode: string
   by_status: Record<string, number>
   by_priority: Record<string, number>
   by_category: Record<string, number>
   weekly_volume: { day: string; tickets: number; resolved: number }[]
+  stage_metrics: StageMetric[]
 }
 
 export interface KnowledgeArticle {
@@ -88,3 +132,29 @@ export interface KnowledgeArticle {
   usage_count: number
 }
 
+export interface KnowledgeArticleInput {
+  title: string
+  category: string
+  summary: string
+  content: string
+}
+
+export interface HealthStatus {
+  status: string
+  mode: string
+  version: string
+  ai_provider_configured: boolean
+  message: string
+  storage: string
+  ticket_count: number
+  max_tickets: number
+  writes_per_minute: number
+  max_concurrency: number
+  knowledge_articles: number
+}
+
+export interface ToastItem {
+  id: string
+  tone: 'success' | 'error' | 'info'
+  message: string
+}
