@@ -139,9 +139,9 @@ pip install -r backend/requirements-ai.txt
 
 Then set `DEMO_MODE=false` and provide `GEMINI_API_KEY`. External model behavior and cost depend on the configured provider; demo mode remains the recommended portfolio setting.
 
-Public demo writes are limited to 30 requests per minute per process and 500 stored tickets. Capacity and concurrency limits return `503`; rate limits return `429` with `Retry-After`. Set `WRITES_PER_MINUTE` and `MAX_TICKETS` to tune these limits. In-memory limits are per process: use a shared gateway limiter for a multi-instance deployment.
+The standalone demo API limits writes to 30 requests per minute per process and stores up to 500 tickets. Capacity and concurrency limits return `503`; rate limits return `429` with `Retry-After`. Set `WRITES_PER_MINUTE` and `MAX_TICKETS` to tune these limits. In-memory limits are per process: use a shared gateway limiter for a multi-instance deployment.
 
-AI-mode writes require `API_TOKEN` and `Authorization: Bearer <token>`. The public browser demo intentionally uses no paid key; never expose an operator token in frontend build variables. All tickets remain public fictional demo data.
+AI-mode writes on the standalone API require `API_TOKEN` and `Authorization: Bearer <token>`. Keep operator tokens out of frontend build variables. Use fictional tickets and policies in demo environments.
 
 ### Frontend
 
@@ -153,16 +153,15 @@ If the frontend cannot reach the API, it intentionally falls back to its bundled
 
 ## Deployment
 
-### Live portfolio deployment
+### Hosted public demo and private workspace
 
-- **Frontend:** [resolveai.amarasfaw.com](https://resolveai.amarasfaw.com/)
-- **Backend API:** [resolveai-support-api.onrender.com](https://resolveai-support-api.onrender.com)
-- **Health check:** [resolveai-support-api.onrender.com/health](https://resolveai-support-api.onrender.com/health)
-- **API documentation:** [resolveai-support-api.onrender.com/docs](https://resolveai-support-api.onrender.com/docs)
+- [Public demo](https://resolveai.amarasfaw.com/) opens directly to the support dashboard. Use fictional tickets to try the deterministic workflow without an account or API key. Vercel serves the frontend and the demo endpoint. Demo ticket changes are stored in the browser.
+- [Private workspace sign-in](https://resolveai.amarasfaw.com/workspace) is for authorized operators. It connects to a separate Render API and hosted database. The free Render service may take about a minute to start after being idle.
+- [Workspace API health](https://resolveai-support-api.onrender.com/health) shows whether the Render service is running. [Readiness](https://resolveai-support-api.onrender.com/ready) also checks database access.
 
-The public frontend uses the deterministic demo API and does not require authentication or an external AI key. Select **Try AI triage**, enter a fictional customer issue, and the app will open the completed analysis before adding the ticket to the inbox. The free Render service may take up to roughly 50 seconds to wake after a period of inactivity.
+The setup steps below deploy the standalone demo from this branch. The hosted release uses a separate workspace entry point and Vercel build configuration. See the [hosted demo release notes](https://github.com/amxson/resolveai-support-platform/blob/72414606bcfe826b8320206ac5abb56147922c4c/docs/PUBLIC-DEMO-RELEASE.md) for that setup.
 
-### Backend on Render
+### Standalone demo backend on Render
 
 The root `render.yaml` contains the service configuration.
 
@@ -175,7 +174,7 @@ The root `render.yaml` contains the service configuration.
 
 For AI mode, change the build command to `pip install -r requirements-ai.txt`, set `DEMO_MODE=false`, and add the Gemini variables as secrets.
 
-### Frontend on Vercel
+### Standalone demo frontend on Vercel
 
 1. Import the repository and set the project root to `frontend`.
 2. Framework preset: `Vite`.
@@ -198,10 +197,10 @@ These desktop captures show the public demo with fictional data.
 
 ## Current limitations and next steps
 
-- Ticket persistence is intentionally in memory; a production implementation would add PostgreSQL and migrations.
-- Demo authentication and role-based access are not included.
+- The standalone demo API stores tickets in memory. The hosted public demo keeps its ticket snapshot in the browser.
+- The public demo is open-access. The private workspace has a separate sign-in and database.
 - AI mode requires an external provider key and an operator bearer token. Tracing, prompt evaluation, and account-level cost controls remain deployment work.
-- The interface creates and reviews suggested responses; it does not send email or modify a real support system.
+- The public demo creates and reviews suggested responses using fictional tickets. Approvals update the demo ticket only.
 - Production use would require company-specific policy review, security testing, privacy controls, audit logs, accessibility testing, and human escalation procedures.
 
 ## Legacy CLI
