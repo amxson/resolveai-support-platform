@@ -4,23 +4,20 @@
 
 ![ResolveAI dashboard](screenshots/overview.jpg)
 
-ResolveAI Support Platform is an **AI-powered customer support operations prototype** built to demonstrate multi-agent automation, ticket triage, response drafting, knowledge retrieval, quality review, escalation decisions, and support analytics.
+ResolveAI turns a customer issue into a ticket that a support operator can review. It detects urgency, retrieves a matching policy, drafts a reply, and recommends whether to resolve or escalate the ticket. The public demo uses fictional data and runs without an account or API key.
 
-> **Portfolio disclosure:** this project is not presented as software used by a real company. The customers, tickets, policies, analytics, performance figures, operator profile, and product name in the demo are fictional. They exist to make the workflow easy to evaluate without exposing real support data.
+## Try the public demo
 
-## What the prototype demonstrates
+1. Open the [live demo](https://resolveai.amarasfaw.com/) and choose **New Ticket**.
+2. Use a **Quick fill** example or enter a fictional issue. Select **Create & Analyze Ticket**.
+3. In the ticket detail, inspect the **Triage summary**, **Policy citation** when present, and **Customer reply & quality gate**. Review or edit the draft before choosing **Approve & Resolve**.
+4. Return to **Inbox** to see the result. Use **Needs Review**, **Escalated**, or **Resolved** to filter the queue.
 
-- Interactive ticket intake that creates, analyzes, and routes a custom issue in one flow
-- A filterable support inbox that immediately includes newly created demo tickets
-- Category, priority, urgency, and sentiment detection
-- Knowledge-base retrieval with visible match evidence
-- Draft response generation and a separately reviewed final response
-- Confidence scores, escalation decisions, ticket status, and suggested next actions
-- A five-stage CrewAI concept: Triage, Knowledge Base, Response Writer, Quality Review, and Decision agents
-- Human-in-the-loop approval language throughout the interface
-- Dashboard and analytics views built from clearly labeled sample metrics
-- A no-key demo mode plus an optional Gemini/CrewAI execution path
-- Responsive desktop and mobile layouts
+| Inbox | Ticket review |
+| --- | --- |
+| ![ResolveAI inbox with review and escalation filters](screenshots/inbox.jpg) | ![ResolveAI ticket detail with draft and policy citation](screenshots/ticket-review.jpg) |
+
+All ticket updates in this walkthrough are part of the browser demo. Approving a reply updates the sample ticket. It does not send a real email.
 
 ## From CLI script to platform prototype
 
@@ -34,20 +31,9 @@ This version keeps that learning project intact while adding:
 - `render.yaml` and `frontend/vercel.json` — deployment configuration for Render and Vercel
 - `.github/workflows/ci.yml` — automated API tests and a frontend production build
 
-## Demo workflow
+## How the demo processes a ticket
 
-```mermaid
-flowchart LR
-    A[Ticket intake] --> B[Triage Agent]
-    B --> C[Knowledge Base Agent]
-    C --> D[Response Writer Agent]
-    D --> E[Quality Review Agent]
-    E --> F[Decision Agent]
-    F --> G[Human approval]
-    G --> H[Suggested next action]
-```
-
-Demo mode is deterministic and requires no external API key. It returns the same evidence-rich result on every run, which makes the app reliable for portfolio review and screenshots. AI mode uses the optional CrewAI adapter and Gemini configuration; if enabled, the final decision is normalized into the same API model.
+The deterministic pipeline classifies the issue, retrieves policy evidence, drafts and checks a response, then recommends a next action. The operator reviews the evidence and draft before resolving or escalating the ticket.
 
 ## API
 
@@ -209,10 +195,6 @@ These desktop captures show the public demo with fictional data.
 - [New Ticket](screenshots/new-ticket.jpg) shows quick-fill examples and the five processing stages.
 - [Ticket review](screenshots/ticket-review.jpg) shows a draft reply, escalation, and the cited policy.
 
-## Suggested Upwork portfolio description
-
-> **AI-Powered Customer Support Platform Prototype**  
-> I built a portfolio-grade customer support operations prototype using React, TypeScript, FastAPI, Python, and CrewAI. Clients can enter a fictional customer issue and test a complete five-stage workflow for ticket triage, sentiment and urgency detection, knowledge-base retrieval, response drafting, quality review, escalation routing, and human approval. The project includes a responsive support inbox, evidence-rich ticket analysis, analytics dashboards, a documented REST API, automated tests, deterministic no-key demo mode, and public deployment. All customers, policies, tickets, and metrics shown are fictional demonstration data; the project is not represented as a production system used by a real company.
 
 ## Current limitations and next steps
 
