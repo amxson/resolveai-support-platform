@@ -2,7 +2,7 @@
 
 [Open the live demo](https://resolveai.amarasfaw.com/)
 
-![ResolveAI dashboard](screenshots/01-dashboard.png)
+![ResolveAI dashboard](screenshots/overview.jpg)
 
 ResolveAI Support Platform is an **AI-powered customer support operations prototype** built to demonstrate multi-agent automation, ticket triage, response drafting, knowledge retrieval, quality review, escalation decisions, and support analytics.
 
@@ -30,7 +30,7 @@ This version keeps that learning project intact while adding:
 
 - `backend/` — a FastAPI service, data models, deterministic demo workflow, optional five-agent CrewAI adapter, analytics, CORS, error handling, and tests
 - `frontend/` — a React + TypeScript + Vite operations dashboard with five product views and API fallback behavior
-- `screenshots/` — three browser-captured portfolio images
+- `screenshots/` — four browser-captured demo images
 - `render.yaml` and `frontend/vercel.json` — deployment configuration for Render and Vercel
 - `.github/workflows/ci.yml` — automated API tests and a frontend production build
 
@@ -202,11 +202,12 @@ The frontend uses hash-based navigation, so portfolio routes remain stable on st
 
 ## Portfolio screenshots
 
-The repository includes browser-tested screenshots captured from the connected public deployment at a 1440px-wide desktop viewport:
+These desktop captures show the public demo with fictional data.
 
-- `screenshots/01-dashboard.png` — metrics, workflow chart, issue mix, recent tickets, and agent stages
-- `screenshots/02-new-ticket.png` — professional customer issue intake and the five-stage AI workflow preview
-- `screenshots/03-ticket-analysis.png` — a custom delayed-order request with triage, knowledge match, reviewed response, next action, and escalation guidance
+- [Overview](screenshots/overview.jpg) shows queue counts, ticket volume, issue distribution, and runtime status.
+- [Inbox](screenshots/inbox.jpg) shows the Needs Review, Escalated, and Resolved filters.
+- [New Ticket](screenshots/new-ticket.jpg) shows quick-fill examples and the five processing stages.
+- [Ticket review](screenshots/ticket-review.jpg) shows a draft reply, escalation, and the cited policy.
 
 ## Suggested Upwork portfolio description
 
