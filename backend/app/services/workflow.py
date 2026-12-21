@@ -21,16 +21,20 @@ from app.models import (
 
 CATEGORY_RULES = [
     ("Technical Bug", ("bug", "error", "checkout", "crash", "not working")),
-    ("Payment Issue", ("charged", "billing", "payment", "card", "invoice")),
-    ("Refund Request", ("refund", "return", "money back", "wrong")),
+    ("Payment Issue", ("charged", "billing", "payment", "declined", "overcharged", "double charge")),
+    ("Refund Request", ("refund", "return", "money back")),
     ("Account Access", ("login", "log in", "password", "locked out", "reset")),
     ("Damaged Product", ("damaged", "cracked", "broken", "crushed")),
     ("Delivery Issue", ("delivery", "tracking", "shipment", "package", "late", "delayed")),
-    ("Pricing Question", ("pricing", "plan", "tier", "billing", "team")),
+    ("Pricing Question", ("pricing", "plan", "plans", "tier", "team")),
 ]
 
 NEGATIVE_WORDS = ("angry", "frustrated", "disappointed", "unacceptable", "third time")
 URGENT_WORDS = ("urgent", "today", "immediately", "locked out", "safety", "event this weekend")
+
+
+def _has_keyword(text: str, keyword: str) -> bool:
+    return re.search(rf"\b{re.escape(keyword)}\b", text) is not None
 
 STOPWORDS = frozenset(
     {
@@ -220,7 +224,7 @@ class WorkflowService:
     @staticmethod
     def _category_scores(message: str) -> list[tuple[int, str]]:
         return [
-            (sum(keyword in message for keyword in keywords), category)
+            (sum(_has_keyword(message, keyword) for keyword in keywords), category)
             for category, keywords in CATEGORY_RULES
         ]
 
@@ -232,24 +236,28 @@ class WorkflowService:
 
     @staticmethod
     def _sentiment(message: str) -> str:
-        negative_hits = sum(word in message for word in NEGATIVE_WORDS)
+        negative_hits = sum(_has_keyword(message, word) for word in NEGATIVE_WORDS)
         if negative_hits >= 2:
             return "Negative"
-        if negative_hits == 1 or any(word in message for word in ("need", "never", "fails", "late")):
+        if negative_hits == 1 or any(_has_keyword(message, word) for word in ("need", "never", "fails", "late")):
             return "Frustrated"
-        if any(word in message for word in ("thank", "appreciate", "please")):
+        if any(_has_keyword(message, word) for word in ("thank", "appreciate", "please")):
             return "Positive"
         return "Neutral"
 
     @staticmethod
     def _priority(message: str, category: str, sentiment: str) -> str:
-        if any(word in message for word in URGENT_WORDS) and category in {
+        if any(_has_keyword(message, word) for word in URGENT_WORDS) and category in {
             "Technical Bug",
             "Account Access",
             "Damaged Product",
         }:
             return "Urgent"
-        if category == "Technical Bug" or "charged" in message or any(delay in message for delay in ("six days", "6 days")):
+        if (
+            category == "Technical Bug"
+            or _has_keyword(message, "charged")
+            or any(_has_keyword(message, delay) for delay in ("six days", "6 days"))
+        ):
             return "High"
         if sentiment in {"Frustrated", "Negative"} or category in {"Refund Request", "Delivery Issue"}:
             return "Medium"
