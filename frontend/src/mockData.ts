@@ -1,38 +1,38 @@
 import type { Analytics, KnowledgeArticle, Ticket } from './types'
 
-const agentSteps = (category: string, priority: string, sentiment: string, article: string) => [
+const agentSteps = (category: string, priority: string, sentiment: string, article: string, confidence = 78, overlap = 45) => [
   {
-    name: 'Triage Agent', role: 'Classification & urgency', status: 'Completed',
+    name: 'Triage', role: 'Classification & urgency', status: 'Completed',
     summary: `Classified as ${category}; ${priority.toLowerCase()} priority with ${sentiment.toLowerCase()} sentiment.`,
-    confidence: 94, duration_ms: 420,
+    confidence, duration_ms: 0,
   },
   {
-    name: 'Knowledge Base Agent', role: 'Policy retrieval', status: 'Completed',
-    summary: `Matched ${article} against the fictional demo policy library.`,
-    confidence: 96, duration_ms: 310,
+    name: 'Policy lookup', role: 'Keyword overlap retrieval', status: 'Completed',
+    summary: `Matched ${article} with ${overlap}% keyword overlap.`,
+    confidence: overlap, duration_ms: 0,
   },
   {
-    name: 'Response Writer Agent', role: 'Reply drafting', status: 'Completed',
+    name: 'Draft reply', role: 'Template reply drafting', status: 'Completed',
     summary: 'Drafted a policy-grounded response with a clear customer next step.',
-    confidence: 91, duration_ms: 680,
+    confidence, duration_ms: 0,
   },
   {
-    name: 'Quality Review Agent', role: 'Safety & tone review', status: 'Completed',
+    name: 'Quality check', role: 'Safety & tone check', status: 'Completed',
     summary: 'Checked empathy, policy alignment, unsupported promises, and action clarity.',
-    confidence: 97, duration_ms: 360,
+    confidence: Math.min(95, confidence), duration_ms: 0,
   },
   {
-    name: 'Decision Agent', role: 'Routing & final action', status: 'Completed',
+    name: 'Routing', role: 'Routing & final action', status: 'Completed',
     summary: priority === 'Urgent' || priority === 'High' ? 'Recommended a specialist handoff before sending.' : 'Recommended human approval before sending.',
-    confidence: 93, duration_ms: 240,
+    confidence, duration_ms: 0,
   },
 ]
 
 const commonReview = {
-  status: 'Approved with safeguards',
-  score: 97,
+  status: 'Ready for human review',
+  score: 78,
   checks: ['Tone and empathy', 'Knowledge-base alignment', 'No unsupported promise', 'Clear next action'],
-  notes: 'The prototype review found no policy conflicts and retained a human approval step.',
+  notes: 'Rules checks found no policy conflicts and retained a human approval step.',
 }
 
 export const mockTickets: Ticket[] = [

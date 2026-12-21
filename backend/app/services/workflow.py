@@ -1,7 +1,9 @@
-"""Deterministic demo workflow plus optional CrewAI execution adapter."""
+"""Deterministic rules workflow plus optional CrewAI execution adapter."""
 
 from __future__ import annotations
 
+import re
+import time
 from datetime import datetime, timezone
 from typing import Any
 
@@ -30,9 +32,27 @@ CATEGORY_RULES = [
 NEGATIVE_WORDS = ("angry", "frustrated", "disappointed", "unacceptable", "third time")
 URGENT_WORDS = ("urgent", "today", "immediately", "locked out", "safety", "event this weekend")
 
+STOPWORDS = frozenset(
+    {
+        "a", "an", "and", "are", "as", "at", "be", "but", "by", "can", "do",
+        "for", "from", "has", "have", "i", "if", "in", "is", "it", "me", "my",
+        "no", "not", "of", "on", "or", "our", "please", "so", "that", "the",
+        "this", "to", "was", "we", "were", "what", "when", "where", "with",
+        "you", "your",
+    }
+)
+
+
+def _content_tokens(text: str) -> set[str]:
+    return {
+        token
+        for token in re.findall(r"[a-z0-9]+", text.lower())
+        if len(token) > 2 and token not in STOPWORDS
+    }
+
 
 class WorkflowService:
-    """Run the portfolio workflow without requiring paid external services."""
+    """Run the deterministic rules workflow without requiring external services."""
 
     def __init__(self, settings: Settings) -> None:
         self.settings = settings
@@ -76,63 +96,95 @@ class WorkflowService:
 
     def _run_demo_workflow(self, ticket: Ticket, status_override: str | None = None) -> Ticket:
         message = ticket.message.lower()
+        combined_text = f"{ticket.subject} {ticket.message}"
+
+        # Stage 1: Triage
+        t0 = time.perf_counter()
         category = self._classify(message)
         sentiment = self._sentiment(message)
         priority = self._priority(message, category, sentiment)
-        article = self._match_article(category)
-        delay_risk = any(signal in message for signal in ("delayed", "late", "six days", "6 days"))
-        escalation_needed = priority == "Urgent" or category in {"Technical Bug"} or (
-            priority == "High" and category in {"Delivery Issue", "Payment Issue", "Account Access"}
-        ) or (category == "Refund Request" and delay_risk)
-        status = status_override or ("Escalated" if escalation_needed else "In Review")
         confidence = self._confidence(category, message)
+        triage_ms = int(round((time.perf_counter() - t0) * 1000))
+
+        # Stage 2: Policy lookup
+        t0 = time.perf_counter()
+        article, overlap_score = self._match_article(combined_text, category)
+        policy_ms = int(round((time.perf_counter() - t0) * 1000))
+
+        # Stage 3: Draft reply
+        t0 = time.perf_counter()
+        delay_risk = any(signal in message for signal in ("delayed", "late", "six days", "6 days"))
+        low_evidence = confidence <= 40
+        escalation_needed = (
+            low_evidence
+            or priority == "Urgent"
+            or category in {"Technical Bug"}
+            or (priority == "High" and category in {"Delivery Issue", "Payment Issue", "Account Access"})
+            or (category == "Refund Request" and delay_risk)
+        )
         draft = self._draft_reply(ticket, category, escalation_needed)
+        draft_ms = int(round((time.perf_counter() - t0) * 1000))
+
+        # Stage 4: Quality check
+        t0 = time.perf_counter()
         final = self._polish_reply(draft, category)
+        qa_checks = [
+            "Tone and empathy",
+            "Knowledge-base alignment",
+            "No unsupported promise",
+            "Clear next action",
+        ]
+        qa_score = min(95, confidence)
+        qa_ms = int(round((time.perf_counter() - t0) * 1000))
+
+        # Stage 5: Routing
+        t0 = time.perf_counter()
+        status = status_override or ("Escalated" if escalation_needed else "In Review")
         next_action = self._next_action(category, escalation_needed, status)
+        routing_ms = int(round((time.perf_counter() - t0) * 1000))
 
         knowledge_match = KnowledgeMatch(
             article_id=article["id"],
             title=article["title"],
             excerpt=article["summary"],
-            score=min(98, confidence + 3),
+            score=overlap_score,
             section=article["category"],
         )
-        qa_score = min(99, confidence + 4)
         steps = [
             AgentStep(
-                name="Triage Agent",
+                name="Triage",
                 role="Classification & urgency",
                 summary=f"Classified as {category}; {priority.lower()} priority with {sentiment.lower()} sentiment.",
                 confidence=confidence,
-                duration_ms=420,
+                duration_ms=triage_ms,
             ),
             AgentStep(
-                name="Knowledge Base Agent",
-                role="Policy retrieval",
-                summary=f"Matched {article['id']} with {min(98, confidence + 3)}% relevance.",
-                confidence=min(98, confidence + 3),
-                duration_ms=310,
+                name="Policy lookup",
+                role="Keyword overlap retrieval",
+                summary=f"Matched {article['id']} with {overlap_score}% keyword overlap.",
+                confidence=overlap_score,
+                duration_ms=policy_ms,
             ),
             AgentStep(
-                name="Response Writer Agent",
-                role="Reply drafting",
+                name="Draft reply",
+                role="Template reply drafting",
                 summary="Drafted a policy-grounded response with a clear next step.",
-                confidence=max(80, confidence - 2),
-                duration_ms=680,
+                confidence=confidence,
+                duration_ms=draft_ms,
             ),
             AgentStep(
-                name="Quality Review Agent",
-                role="Safety & tone review",
+                name="Quality check",
+                role="Safety & tone check",
                 summary="Checked empathy, policy alignment, unsupported promises, and action clarity.",
                 confidence=qa_score,
-                duration_ms=360,
+                duration_ms=qa_ms,
             ),
             AgentStep(
-                name="Decision Agent",
+                name="Routing",
                 role="Routing & final action",
                 summary=f"Recommended: {next_action}",
-                confidence=max(82, confidence - 1),
-                duration_ms=240,
+                confidence=confidence,
+                duration_ms=routing_ms,
             ),
         ]
 
@@ -150,15 +202,14 @@ class WorkflowService:
                 "draft_response": draft,
                 "final_response": final,
                 "quality_review": QualityReview(
-                    status="Approved with safeguards",
+                    status="Needs human review" if low_evidence else "Ready for human review",
                     score=qa_score,
-                    checks=[
-                        "Tone and empathy",
-                        "Knowledge-base alignment",
-                        "No unsupported promise",
-                        "Clear next action",
-                    ],
-                    notes="The prototype review found no policy conflicts and retained a human approval step.",
+                    checks=qa_checks,
+                    notes=(
+                        "No category keywords matched; routed to a human specialist for manual triage."
+                        if low_evidence
+                        else "Rules checks found no policy conflicts and retained a human approval step."
+                    ),
                 ),
                 "agent_steps": steps,
                 "tags": [category, sentiment, "Demo data"],
@@ -167,11 +218,15 @@ class WorkflowService:
         )
 
     @staticmethod
-    def _classify(message: str) -> str:
-        scores = [
+    def _category_scores(message: str) -> list[tuple[int, str]]:
+        return [
             (sum(keyword in message for keyword in keywords), category)
             for category, keywords in CATEGORY_RULES
         ]
+
+    @classmethod
+    def _classify(cls, message: str) -> str:
+        scores = cls._category_scores(message)
         best_score, best_category = max(scores, key=lambda item: item[0])
         return best_category if best_score else "General Question"
 
@@ -200,20 +255,37 @@ class WorkflowService:
             return "Medium"
         return "Low"
 
-    @staticmethod
-    def _confidence(category: str, message: str) -> int:
-        keyword_hits = next(
-            (sum(keyword in message for keyword in words) for name, words in CATEGORY_RULES if name == category),
-            1,
-        )
-        return min(97, 87 + keyword_hits * 2)
+    @classmethod
+    def _confidence(cls, category: str, message: str) -> int:
+        scores = sorted(cls._category_scores(message), key=lambda item: item[0], reverse=True)
+        best_score = scores[0][0] if scores else 0
+        if best_score == 0:
+            return 40
+        second_score = scores[1][0] if len(scores) > 1 else 0
+        margin = best_score - second_score
+        return min(95, 55 + margin * 10 + min(best_score, 3) * 3)
 
     @staticmethod
-    def _match_article(category: str) -> dict[str, Any]:
-        return next(
-            (article for article in KNOWLEDGE_ARTICLES if article["category"] == category),
-            KNOWLEDGE_ARTICLES[-1],
-        )
+    def _match_article(ticket_text: str, category: str) -> tuple[dict[str, Any], int]:
+        ticket_tokens = _content_tokens(ticket_text)
+        best_article = KNOWLEDGE_ARTICLES[-1]
+        best_key = (-1, -1, 0)
+        best_score = 0
+
+        for article in KNOWLEDGE_ARTICLES:
+            article_text = f"{article['title']} {article['summary']} {article['content']} {article['category']}"
+            article_tokens = _content_tokens(article_text)
+            shared_count = len(ticket_tokens & article_tokens)
+            denom = max(1, min(len(ticket_tokens), len(article_tokens))) if ticket_tokens else 1
+            overlap_pct = int(round((shared_count / denom) * 100)) if shared_count else 0
+            category_tiebreak = 1 if article["category"] == category else 0
+            rank_key = (shared_count, overlap_pct, category_tiebreak)
+            if rank_key > best_key:
+                best_key = rank_key
+                best_article = article
+                best_score = min(100, overlap_pct)
+
+        return best_article, best_score
 
     @staticmethod
     def _reasoning(category: str, priority: str, sentiment: str, article_id: str) -> str:
@@ -300,4 +372,3 @@ class WorkflowService:
             )
             results.append(self._run_demo_workflow(ticket, status_override=row["status"]))
         return results
-

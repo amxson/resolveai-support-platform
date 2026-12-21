@@ -17,12 +17,12 @@ import type { Analytics, KnowledgeArticle, Ticket, TicketCreateInput, View } fro
 const CHART_COLORS = ['#2f7d68', '#d7a94e', '#667872', '#c96e57', '#9bb8ae', '#d9dfda']
 
 const viewTitles: Record<View, { eyebrow: string; title: string; description: string }> = {
-  dashboard: { eyebrow: 'Operations overview', title: 'Support operations', description: 'Monitor the fictional demo queue and multi-agent workflow.' },
-  tickets: { eyebrow: 'Ticket workspace', title: 'Support inbox', description: 'Review, filter, and inspect AI-assisted demo tickets.' },
-  'new-ticket': { eyebrow: 'Interactive workflow', title: 'Try AI triage', description: 'Submit a fictional customer issue and inspect the complete support workflow.' },
-  ticket: { eyebrow: 'Ticket analysis', title: 'Ticket intelligence', description: 'Inspect the workflow evidence before a human sends the response.' },
-  knowledge: { eyebrow: 'Reference library', title: 'Knowledge base', description: 'Fictional policy articles used by the retrieval workflow.' },
-  analytics: { eyebrow: 'Workflow reporting', title: 'Analytics', description: 'Explore demonstration metrics and support workflow patterns.' },
+  dashboard: { eyebrow: 'Operations overview', title: 'Support operations', description: 'Monitor the fictional demo queue and rules-based triage pipeline.' },
+  tickets: { eyebrow: 'Ticket workspace', title: 'Support inbox', description: 'Review, filter, and inspect demo support tickets.' },
+  'new-ticket': { eyebrow: 'Interactive pipeline', title: 'Try rules triage', description: 'Submit a fictional customer issue and inspect all five triage stages.' },
+  ticket: { eyebrow: 'Ticket analysis', title: 'Ticket detail', description: 'Inspect the stage outputs before a human sends the response.' },
+  knowledge: { eyebrow: 'Reference library', title: 'Knowledge base', description: 'Fictional policy articles matched by keyword overlap.' },
+  analytics: { eyebrow: 'Pipeline reporting', title: 'Analytics', description: 'Explore demonstration queue metrics and stage summaries.' },
 }
 
 function getInitialRoute(): { view: View; ticketId?: string } {
@@ -81,12 +81,12 @@ function Sidebar({ view, navigate, mobileOpen, close, ticketCount }: { view: Vie
           })}
         </nav>
         <div className="workflow-mini">
-          <div className="workflow-mini-head"><span>Agent workflow</span><strong>5 active</strong></div>
+          <div className="workflow-mini-head"><span>Rules pipeline</span><strong>5 stages</strong></div>
           <div className="agent-orbit">
             <div className="orbit-core"><Bot size={18} /></div>
             {[0, 1, 2, 3, 4].map((n) => <i key={n} style={{ transform: `rotate(${n * 72}deg) translateY(-27px)` }} />)}
           </div>
-          <p>Five specialized stages collaborate, with a human approval checkpoint.</p>
+          <p>Five deterministic stages run in the demo, with a human approval checkpoint.</p>
         </div>
         <div className="sidebar-user">
           <div className="user-avatar">AM</div><span><strong>Alex Morgan</strong><small>Demo operator</small></span><MoreHorizontal size={18} />
@@ -106,7 +106,7 @@ function Header({ view, source, onMenu }: { view: View; source: 'api' | 'demo'; 
         <div><span className="eyebrow">{copy.eyebrow}</span><h1>{copy.title}</h1><p>{copy.description}</p></div>
       </div>
       <div className="header-actions">
-        <div className="engine-status"><i /><span>{source === 'api' ? 'Demo API connected' : 'Local demo dataset'}</span></div>
+        <div className="engine-status"><i /><span>{source === 'api' ? 'Rules mode · API' : 'Rules mode · Local'}</span></div>
         <button className="icon-button" aria-label="Open notifications"><Activity size={19} /><b>2</b></button>
         <div className="header-avatar">AM</div>
       </div>
@@ -129,7 +129,7 @@ function TicketTable({ tickets, navigate, compact = false }: { tickets: Ticket[]
   return (
     <div className={`table-wrap ${compact ? 'compact-table' : ''}`}>
       <table>
-        <thead><tr><th>Customer</th><th>Issue</th><th>Priority</th><th>Status</th><th>AI confidence</th><th>Updated</th><th /></tr></thead>
+        <thead><tr><th>Customer</th><th>Issue</th><th>Priority</th><th>Status</th><th>Confidence</th><th>Updated</th><th /></tr></thead>
         <tbody>
           {tickets.map((ticket) => (
             <tr key={ticket.id} onClick={() => navigate('ticket', ticket.id)}>
@@ -152,7 +152,7 @@ function Dashboard({ tickets, analytics, navigate }: { tickets: Ticket[]; analyt
   const categoryData = Object.entries(analytics.by_category).map(([name, value]) => ({ name, value }))
   return (
     <div className="page-content dashboard-page">
-      <section className="prototype-note"><div><ShieldCheck size={18} /><span><strong>Demonstration environment</strong>All tickets, customers, policies, and performance metrics are fictional portfolio data.</span></div><div className="prototype-actions"><span className="mode-chip">Demo mode</span><button className="primary-button" onClick={() => navigate('new-ticket')}><Sparkles size={15} />Try AI triage</button></div></section>
+      <section className="prototype-note"><div><ShieldCheck size={18} /><span><strong>Rules mode demonstration</strong>All tickets, customers, and policies are fictional. Public demo runs deterministic rules; optional LLM/CrewAI mode runs with an API key.</span></div><div className="prototype-actions"><span className="mode-chip">Rules mode</span><button className="primary-button" onClick={() => navigate('new-ticket')}><Sparkles size={15} />Try rules triage</button></div></section>
       <section className="metrics-grid">
         <MetricCard label="Tickets in demo" value={analytics.total_tickets} detail="Fictional seeded cases" icon={Inbox} tone="sage" trend="12% sample lift" />
         <MetricCard label="High impact" value={analytics.urgent_tickets} detail="High or urgent priority" icon={AlertTriangle} tone="amber" />
@@ -194,12 +194,12 @@ function Dashboard({ tickets, analytics, navigate }: { tickets: Ticket[]; analyt
           <TicketTable tickets={tickets.slice(0, 4)} navigate={navigate} compact />
         </div>
         <div className="panel agents-panel">
-          <div className="panel-head"><div><span className="section-kicker">CrewAI concept</span><h2>Workflow stages</h2></div><span className="live-chip"><i />Ready</span></div>
+          <div className="panel-head"><div><span className="section-kicker">Rules pipeline</span><h2>Pipeline stages</h2></div><span className="mode-chip">Rules mode</span></div>
           <div className="agent-list">
             {[
-              ['Triage Agent', 'Classify & prioritize', Target], ['Knowledge Agent', 'Retrieve guidance', BookOpen],
-              ['Response Writer', 'Draft reply', MessageSquareText], ['Quality Review', 'Check & refine', ShieldCheck],
-              ['Decision Agent', 'Route next action', Zap],
+              ['Triage', 'Classify & prioritize', Target], ['Policy lookup', 'Keyword overlap match', BookOpen],
+              ['Draft reply', 'Template response', MessageSquareText], ['Quality check', 'Safety & tone checks', ShieldCheck],
+              ['Routing', 'Route next action', Zap],
             ].map(([name, detail, Icon], index) => {
               const IconComponent = Icon as typeof Target
               return <div className="agent-row" key={String(name)}><div className="agent-step-icon"><IconComponent size={16} /></div><span><strong>{String(name)}</strong><small>{String(detail)}</small></span><em>{index + 1}</em></div>
@@ -260,7 +260,7 @@ function NewTicketPage({ navigate, onCreate }: { navigate: (view: View, ticketId
 
   return (
     <div className="page-content intake-page">
-      <div className="detail-topline"><button className="back-button" onClick={() => navigate('tickets')}><ArrowLeft size={17} />Back to inbox</button><span className="intake-demo-status"><i />Deterministic demo engine ready</span></div>
+      <div className="detail-topline"><button className="back-button" onClick={() => navigate('tickets')}><ArrowLeft size={17} />Back to inbox</button><span className="intake-demo-status"><i />Rules mode ready</span></div>
       <section className="intake-hero">
         <div><span className="section-kicker light">New support request</span><h2>Turn a customer message into an actionable ticket.</h2><p>ResolveAI classifies the issue, retrieves guidance, drafts a reply, reviews quality, and recommends the next action.</p></div>
         <div className="intake-stage-count"><strong>5</strong><span>workflow stages</span></div>
@@ -277,16 +277,16 @@ function NewTicketPage({ navigate, onCreate }: { navigate: (view: View, ticketId
             <label><span>Order or account ID <em>Optional</em></span><div className="field-shell"><Hash size={16} /><input maxLength={80} value={form.reference_id} onChange={(e) => update('reference_id', e.target.value)} placeholder="ORDER-48291" /></div></label>
           </div>
           {error && <div className="form-error" role="alert"><AlertTriangle size={16} /><span><strong>Analysis unavailable</strong>{error}</span></div>}
-          <div className="form-actions"><button type="button" className="secondary-button" onClick={() => navigate('tickets')}>Cancel</button><button type="submit" className="primary-button intake-submit" disabled={submitting}>{submitting ? <LoaderCircle className="spin" size={16} /> : <Sparkles size={16} />}{submitting ? 'Running AI workflow…' : 'Create ticket & run AI triage'}</button></div>
+          <div className="form-actions"><button type="button" className="secondary-button" onClick={() => navigate('tickets')}>Cancel</button><button type="submit" className="primary-button intake-submit" disabled={submitting}>{submitting ? <LoaderCircle className="spin" size={16} /> : <Sparkles size={16} />}{submitting ? 'Running triage…' : 'Create & analyze ticket'}</button></div>
         </form>
         <aside className="intake-workflow">
-          <div className="workflow-card-head"><div className="workflow-icon"><Bot size={21} /></div><div><span>What happens next</span><strong>Support intelligence workflow</strong></div></div>
+          <div className="workflow-card-head"><div className="workflow-icon"><Bot size={21} /></div><div><span>Rules mode</span><strong>Five-stage triage pipeline</strong></div></div>
           <div className="intake-steps">{[
-            ['01', 'Triage', 'Category, urgency, and sentiment'], ['02', 'Knowledge match', 'Relevant demo policy guidance'],
-            ['03', 'Response drafting', 'Context-aware customer reply'], ['04', 'Quality review', 'Tone, safety, and policy checks'],
-            ['05', 'Decision routing', 'Next action and escalation'],
+            ['01', 'Triage', 'Category, urgency, and sentiment'], ['02', 'Policy lookup', 'Keyword overlap against demo policies'],
+            ['03', 'Draft reply', 'Policy-grounded customer reply'], ['04', 'Quality check', 'Tone, safety, and policy checks'],
+            ['05', 'Routing', 'Next action and escalation'],
           ].map(([number, title, detail]) => <div key={number}><em>{number}</em><span><strong>{title}</strong><small>{detail}</small></span><CheckCircle2 size={15} /></div>)}</div>
-          <div className="demo-engine-note"><ShieldCheck size={17} /><span><strong>No API key required</strong>The deterministic demo engine analyzes any message and keeps a human review checkpoint.</span></div>
+          <div className="demo-engine-note"><ShieldCheck size={17} /><span><strong>Rules mode · no API key required</strong>Deterministic rules analyze the message immediately and keep a human review checkpoint.</span></div>
         </aside>
       </div>
     </div>
@@ -311,7 +311,7 @@ function TicketDetail({ ticket, navigate }: { ticket: Ticket; navigate: (view: V
         <div className="detail-top-actions"><span className={statusClass(ticket.status)}>{ticket.status}</span><button className="secondary-button"><MoreHorizontal size={17} /> More</button><button className="primary-button"><Send size={16} /> Approve draft</button></div>
       </div>
       <section className="ticket-hero">
-        <div><div className="ticket-id-line"><span>{ticket.id}</span><span>•</span><span>{ticket.channel}</span><span>•</span><span>{timeLabel(ticket.created_at)}</span></div><h2>{ticket.subject}</h2><p>AI-assisted analysis generated from fictional ticket and policy data.</p></div>
+        <div><div className="ticket-id-line"><span>{ticket.id}</span><span>•</span><span>{ticket.channel}</span><span>•</span><span>{timeLabel(ticket.created_at)}</span><span>•</span><span>Rules mode</span></div><h2>{ticket.subject}</h2><p>Rules-based triage generated from fictional ticket and policy data.</p></div>
         <div className="confidence-ring" style={{ '--score': `${ticket.confidence * 3.6}deg` } as React.CSSProperties}><div><strong>{ticket.confidence}%</strong><span>confidence</span></div></div>
       </section>
       <div className="detail-layout">
@@ -322,7 +322,7 @@ function TicketDetail({ ticket, navigate }: { ticket: Ticket; navigate: (view: V
             <blockquote>{ticket.message}</blockquote>
           </section>
           <section className="analysis-block">
-            <div className="section-heading"><div><span className="section-kicker">Triage result</span><h2>AI analysis</h2></div><span className="analysis-complete"><CheckCircle2 size={15} />5 stages complete</span></div>
+            <div className="section-heading"><div><span className="section-kicker">Triage result</span><h2>Stage output</h2></div><span className="analysis-complete"><CheckCircle2 size={15} />5 stages complete</span></div>
             <div className="info-grid">
               <InfoCard label="Category" value={ticket.category} icon={Target} />
               <InfoCard label="Priority" value={ticket.priority} icon={AlertTriangle}><span className={priorityClass(ticket.priority)}><i />{ticket.priority}</span></InfoCard>
@@ -349,8 +349,8 @@ function TicketDetail({ ticket, navigate }: { ticket: Ticket; navigate: (view: V
           </section>
           <section className="next-action-card"><div><Zap size={18} /><span>Suggested next action</span></div><p>{ticket.suggested_next_action}</p><div className={`escalation-callout ${ticket.escalation_needed ? 'recommended' : ''}`}><AlertTriangle size={14} /><span><strong>{ticket.escalation_needed ? 'Escalation recommended' : 'No escalation required'}</strong>{ticket.escalation_needed ? 'A specialist should review this ticket before the reply is sent.' : 'Standard human approval is the appropriate checkpoint.'}</span></div><button><UserRound size={15} />Assign for review</button></section>
           <section className="panel timeline-panel">
-            <div className="aside-heading"><span>Agent activity</span><small>1.9s demo run</small></div>
-            <div className="timeline">{ticket.agent_steps.map((step, index) => <div className="timeline-step" key={step.name}><div className="timeline-dot"><Check size={11} /></div><div><strong>{step.name}</strong><span>{step.role}</span><p>{step.summary}</p><small>{step.confidence}% confidence · {step.duration_ms}ms</small></div>{index < ticket.agent_steps.length - 1 && <i />}</div>)}</div>
+            <div className="aside-heading"><span>Stage trace</span><small>{ticket.agent_steps.reduce((sum, step) => sum + step.duration_ms, 0)}ms rules run</small></div>
+            <div className="timeline">{ticket.agent_steps.map((step, index) => <div className="timeline-step" key={step.name}><div className="timeline-dot"><Check size={11} /></div><div><strong>{step.name}</strong><span>{step.role}</span><p>{step.summary}</p><small>{step.confidence}% · {step.duration_ms}ms</small></div>{index < ticket.agent_steps.length - 1 && <i />}</div>)}</div>
           </section>
         </aside>
       </div>
@@ -379,15 +379,21 @@ function KnowledgePage({ knowledge }: { knowledge: KnowledgeArticle[] }) {
   )
 }
 
-function AnalyticsPage({ analytics }: { analytics: Analytics }) {
+function AnalyticsPage({ analytics, tickets }: { analytics: Analytics; tickets: Ticket[] }) {
   const priorityData = Object.entries(analytics.by_priority).map(([name, value]) => ({ name, value }))
   const categoryData = Object.entries(analytics.by_category).map(([name, value]) => ({ name: name.replace(' Question', '').replace(' Issue', ''), value }))
+  const stageRows = ['Triage', 'Policy lookup', 'Draft reply', 'Quality check', 'Routing'].map((stageName) => {
+    const matching = tickets.flatMap((t) => t.agent_steps.filter((s) => s.name === stageName))
+    const avgConf = matching.length ? Math.round(matching.reduce((sum, s) => sum + s.confidence, 0) / matching.length) : 0
+    const avgMs = matching.length ? Math.round(matching.reduce((sum, s) => sum + s.duration_ms, 0) / matching.length) : 0
+    return [stageName, `${avgConf}%`, `${avgMs}ms`]
+  })
   return (
     <div className="page-content analytics-page">
       <section className="metrics-grid analytics-metrics">
         <MetricCard label="Demo resolution rate" value={`${analytics.resolution_rate}%`} detail="3 of 6 fictional tickets" icon={TicketCheck} tone="sage" trend="Illustrative" />
         <MetricCard label="First response" value={`${analytics.average_first_response_minutes}m`} detail="Simulated average" icon={Clock3} tone="blue" />
-        <MetricCard label="AI confidence" value={`${analytics.average_confidence}%`} detail="Average demo analysis" icon={Gauge} tone="slate" />
+        <MetricCard label="Rule confidence" value={`${analytics.average_confidence}%`} detail="Mean margin score" icon={Gauge} tone="slate" />
         <MetricCard label="Policy coverage" value="100%" detail="Tickets with a KB match" icon={BookOpen} tone="amber" />
       </section>
       <section className="analytics-grid">
@@ -408,10 +414,8 @@ function AnalyticsPage({ analytics }: { analytics: Analytics }) {
           <div className="horizontal-chart"><ResponsiveContainer width="100%" height="100%"><BarChart data={categoryData} layout="vertical" margin={{ left: 8, right: 24 }}><XAxis type="number" hide domain={[0, 2]} /><YAxis type="category" dataKey="name" width={86} axisLine={false} tickLine={false} tick={{ fill: '#56635f', fontSize: 12 }} /><Tooltip cursor={{ fill: '#f6f8f6' }} /><Bar dataKey="value" fill="#2f7d68" barSize={12} radius={[0, 6, 6, 0]} /></BarChart></ResponsiveContainer></div>
         </div>
         <div className="panel performance-panel">
-          <div className="panel-head"><div><span className="section-kicker">Stage performance</span><h2>Agent workflow quality</h2></div><span className="mode-chip">Demo run</span></div>
-          <div className="performance-table"><div className="performance-head"><span>Stage</span><span>Confidence</span><span>Latency</span></div>{[
-            ['Triage & sentiment', '94%', '420ms'], ['Knowledge retrieval', '96%', '310ms'], ['Response drafting', '91%', '680ms'], ['Quality review', '97%', '360ms'], ['Decision routing', '93%', '240ms'],
-          ].map(([stage, confidence, latency]) => <div key={stage}><span><i />{stage}</span><strong>{confidence}</strong><em>{latency}</em></div>)}</div>
+          <div className="panel-head"><div><span className="section-kicker">Stage metrics</span><h2>Rules stage summary</h2></div><span className="mode-chip">Rules mode</span></div>
+          <div className="performance-table"><div className="performance-head"><span>Stage</span><span>Avg score</span><span>Avg latency</span></div>{stageRows.map(([stage, confidence, latency]) => <div key={stage}><span><i />{stage}</span><strong>{confidence}</strong><em>{latency}</em></div>)}</div>
         </div>
       </section>
       <p className="data-footnote"><BarChart3 size={14} />Analytics are illustrative and derived from fictional sample records—not production performance.</p>
@@ -485,7 +489,7 @@ export default function App() {
         {view === 'new-ticket' && <NewTicketPage navigate={navigate} onCreate={handleCreateTicket} />}
         {view === 'ticket' && selectedTicket && <TicketDetail ticket={selectedTicket} navigate={navigate} />}
         {view === 'knowledge' && <KnowledgePage knowledge={knowledge} />}
-        {view === 'analytics' && <AnalyticsPage analytics={analytics} />}
+        {view === 'analytics' && <AnalyticsPage analytics={analytics} tickets={tickets} />}
       </div>
     </div>
   )
