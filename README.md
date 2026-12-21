@@ -50,6 +50,27 @@ The deterministic pipeline classifies the issue, retrieves policy evidence, draf
 
 Interactive API documentation is available at `/docs` while the backend is running.
 
+## Evaluation
+
+`eval/tickets_labeled.csv` holds 60 fictional support tickets across all eight categories (including sarcasm, multi-issue tickets, and Amharic-English mixed requests), with all labels reviewed by the author before scoring.
+
+Run the evaluation harness from the repository root:
+
+```bash
+# Rules mode only (no API key needed)
+python eval/run_eval.py
+
+# Rules mode + optional Gemini structured triage
+GEMINI_API_KEY=... python eval/run_eval.py
+```
+
+The script prints per-field accuracy, a category confusion matrix, median latency, and estimated token cost, and writes the full output to `eval/results.json`.
+
+| Mode | Category accuracy | Priority accuracy | Median latency (ms) | Est. cost / ticket |
+| --- | ---: | ---: | ---: | ---: |
+| Rules pipeline | TBD | TBD | TBD | $0.00 |
+| Gemini Flash (`llm_triage.py`) | TBD | TBD | TBD | TBD |
+
 ## Tech stack
 
 - **AI orchestration:** CrewAI with an optional Gemini LLM adapter
@@ -128,7 +149,7 @@ Copy `backend/.env.example` to `backend/.env`.
 | `DEMO_MODE` | No | `true` | Uses the deterministic no-key workflow |
 | `FALLBACK_ON_AI_ERROR` | No | `true` | Falls back to demo analysis if the external AI workflow fails |
 | `GEMINI_API_KEY` | AI mode only | empty | Gemini credential; never expose it in the frontend |
-| `GEMINI_MODEL` | AI mode only | `gemini/gemini-2.0-flash` | CrewAI model identifier |
+| `GEMINI_MODEL` | AI mode only | `gemini/gemini-3.8-flash` | Gemini model identifier (configurable via env var) |
 | `CORS_ORIGINS` | Production | localhost | Comma-separated frontend origins |
 
 To use the optional CrewAI path:

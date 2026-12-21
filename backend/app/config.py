@@ -19,7 +19,7 @@ class Settings(BaseSettings):
     api_token: str = Field(default="", repr=False)
     max_tickets: int = Field(default=500, ge=6, le=5000)
     writes_per_minute: int = Field(default=30, ge=1, le=300)
-    gemini_model: str = "gemini/gemini-2.0-flash"
+    gemini_model: str = "gemini/gemini-3.8-flash"
     cors_origins: Annotated[list[str], NoDecode] = Field(
         default_factory=lambda: [
             "http://localhost:5173",
