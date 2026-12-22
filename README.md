@@ -180,7 +180,7 @@ If the frontend cannot reach the API, it intentionally falls back to its bundled
 - [Private workspace sign-in](https://resolveai.amarasfaw.com/workspace) is for authorized operators. It connects to a separate Render API and hosted database. The free Render service may take about a minute to start after being idle.
 - [Workspace API health](https://resolveai-support-api.onrender.com/health) shows whether the Render service is running. [Readiness](https://resolveai-support-api.onrender.com/ready) also checks database access.
 
-The setup steps below deploy the standalone demo from this branch. The hosted release uses a separate workspace entry point and Vercel build configuration. See the [hosted demo release notes](https://github.com/amxson/resolveai-support-platform/blob/72414606bcfe826b8320206ac5abb56147922c4c/docs/PUBLIC-DEMO-RELEASE.md) for that setup.
+The setup steps below deploy the standalone demo from `main`. The live hosted site at `resolveai.amarasfaw.com` currently deploys from the `codex/resolveai-production-foundation` branch, which adds a separate private workspace entry point and Vercel build setup.
 
 ### Standalone demo backend on Render
 
@@ -226,5 +226,12 @@ These desktop captures show the public demo with fictional data.
 
 ## Legacy CLI
 
-The original root-level `main.py`, `agents.py`, `tasks.py`, `ticket_rules.py`, `data/`, and `knowledge/` files remain available as a simpler learning example. See the historical CLI flow by installing the root `requirements.txt`, configuring the root `.env`, and running `python main.py --limit 2`.
+The original four-agent CrewAI command-line prototype lives under `legacy-cli/` (`main.py`, `agents.py`, `tasks.py`, `ticket_rules.py`, `tools/`, `data/`, `knowledge/`, `output/`, `requirements.txt`, and `.env.example`). To run it:
+
+```bash
+cd legacy-cli
+pip install -r requirements.txt
+cp .env.example .env
+python main.py --limit 2
+```
 

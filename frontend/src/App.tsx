@@ -7,7 +7,7 @@ import {
   Users, WandSparkles, X, Zap,
 } from 'lucide-react'
 import {
-  Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, Pie, PieChart,
+  Bar, BarChart, CartesianGrid, Cell, Pie, PieChart,
   ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from 'recharts'
 import { createTicket, loadPlatformData } from './api'
@@ -89,7 +89,7 @@ function Sidebar({ view, navigate, mobileOpen, close, ticketCount }: { view: Vie
           <p>Five deterministic stages run in the demo, with a human approval checkpoint.</p>
         </div>
         <div className="sidebar-user">
-          <div className="user-avatar">AM</div><span><strong>Alex Morgan</strong><small>Demo operator</small></span><MoreHorizontal size={18} />
+          <div className="user-avatar">DO</div><span><strong>Demo operator</strong><small>Review workspace</small></span><MoreHorizontal size={18} />
         </div>
       </aside>
       {mobileOpen && <button className="sidebar-overlay" onClick={close} aria-label="Close navigation overlay" />}
@@ -108,7 +108,7 @@ function Header({ view, source, onMenu }: { view: View; source: 'api' | 'demo'; 
       <div className="header-actions">
         <div className="engine-status"><i /><span>{source === 'api' ? 'Rules mode · API' : 'Rules mode · Local'}</span></div>
         <button className="icon-button" aria-label="Open notifications"><Activity size={19} /><b>2</b></button>
-        <div className="header-avatar">AM</div>
+        <div className="header-avatar">DO</div>
       </div>
     </header>
   )
@@ -164,18 +164,17 @@ function Dashboard({ tickets, analytics, navigate }: { tickets: Ticket[]; analyt
           <div className="panel-head"><div><span className="section-kicker">Demo volume</span><h2>Ticket flow</h2><p>Sample weekly activity used to demonstrate analytics.</p></div><button className="select-button">Last 7 days <ChevronDown size={15} /></button></div>
           <div className="chart-shell">
             <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={analytics.weekly_volume} margin={{ top: 10, right: 8, left: -20, bottom: 0 }}>
-                <defs><linearGradient id="ticketFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#2f7d68" stopOpacity={0.28} /><stop offset="100%" stopColor="#2f7d68" stopOpacity={0} /></linearGradient></defs>
+              <BarChart data={analytics.weekly_volume} barGap={4} margin={{ top: 10, right: 8, left: -20, bottom: 0 }}>
                 <CartesianGrid stroke="#e7ebe8" vertical={false} />
                 <XAxis dataKey="day" axisLine={false} tickLine={false} tick={{ fill: '#7b8984', fontSize: 12 }} />
-                <YAxis axisLine={false} tickLine={false} tick={{ fill: '#7b8984', fontSize: 12 }} />
-                <Tooltip contentStyle={{ border: '0', borderRadius: 12, boxShadow: '0 10px 30px rgba(16,38,32,.12)', fontSize: 12 }} />
-                <Area type="monotone" dataKey="tickets" stroke="#2f7d68" strokeWidth={2.5} fill="url(#ticketFill)" />
-                <Area type="monotone" dataKey="resolved" stroke="#d7a94e" strokeWidth={2} fill="transparent" strokeDasharray="5 4" />
-              </AreaChart>
+                <YAxis allowDecimals={false} axisLine={false} tickLine={false} tick={{ fill: '#7b8984', fontSize: 12 }} />
+                <Tooltip cursor={{ fill: '#f3f6f4' }} contentStyle={{ border: '0', borderRadius: 12, boxShadow: '0 10px 30px rgba(16,38,32,.12)', fontSize: 12 }} />
+                <Bar dataKey="tickets" fill="#d9e4df" radius={[5, 5, 0, 0]} />
+                <Bar dataKey="resolved" fill="#2f7d68" radius={[5, 5, 0, 0]} />
+              </BarChart>
             </ResponsiveContainer>
           </div>
-          <div className="chart-legend"><span><i className="legend-sage" />Tickets</span><span><i className="legend-gold" />Resolved</span><small>Illustrative metrics</small></div>
+          <div className="chart-legend"><span><i style={{ background: '#d9e4df' }} />Tickets</span><span><i className="legend-sage" />Resolved</span><small>Daily integer counts</small></div>
         </div>
         <div className="panel category-panel">
           <div className="panel-head"><div><span className="section-kicker">Classification</span><h2>Issue mix</h2></div><button className="icon-plain"><MoreHorizontal size={19} /></button></div>
@@ -399,7 +398,7 @@ function AnalyticsPage({ analytics, tickets }: { analytics: Analytics; tickets: 
       <section className="analytics-grid">
         <div className="panel weekly-panel">
           <div className="panel-head"><div><span className="section-kicker">Illustrative trend</span><h2>Resolution volume</h2><p>Demonstration data across one sample week.</p></div><button className="select-button">Last 7 days <ChevronDown size={15} /></button></div>
-          <div className="analytics-chart"><ResponsiveContainer width="100%" height="100%"><BarChart data={analytics.weekly_volume} barGap={4} margin={{ left: -22, right: 4 }}><CartesianGrid stroke="#e7ebe8" vertical={false} /><XAxis dataKey="day" axisLine={false} tickLine={false} tick={{ fill: '#7b8984', fontSize: 12 }} /><YAxis axisLine={false} tickLine={false} tick={{ fill: '#7b8984', fontSize: 12 }} /><Tooltip cursor={{ fill: '#f3f6f4' }} contentStyle={{ border: 0, borderRadius: 12, boxShadow: '0 10px 30px rgba(16,38,32,.12)' }} /><Bar dataKey="tickets" fill="#d9e4df" radius={[5, 5, 0, 0]} /><Bar dataKey="resolved" fill="#2f7d68" radius={[5, 5, 0, 0]} /></BarChart></ResponsiveContainer></div>
+          <div className="analytics-chart"><ResponsiveContainer width="100%" height="100%"><BarChart data={analytics.weekly_volume} barGap={4} margin={{ left: -22, right: 4 }}><CartesianGrid stroke="#e7ebe8" vertical={false} /><XAxis dataKey="day" axisLine={false} tickLine={false} tick={{ fill: '#7b8984', fontSize: 12 }} /><YAxis allowDecimals={false} axisLine={false} tickLine={false} tick={{ fill: '#7b8984', fontSize: 12 }} /><Tooltip cursor={{ fill: '#f3f6f4' }} contentStyle={{ border: 0, borderRadius: 12, boxShadow: '0 10px 30px rgba(16,38,32,.12)' }} /><Bar dataKey="tickets" fill="#d9e4df" radius={[5, 5, 0, 0]} /><Bar dataKey="resolved" fill="#2f7d68" radius={[5, 5, 0, 0]} /></BarChart></ResponsiveContainer></div>
           <div className="chart-legend"><span><i style={{ background: '#d9e4df' }} />Received</span><span><i className="legend-sage" />Resolved</span></div>
         </div>
         <div className="panel priority-panel">
