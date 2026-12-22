@@ -29,6 +29,8 @@ def test_normalize_gemini_model_strips_prefix_and_avoids_retired_model() -> None
 def test_llm_triage_parses_structured_output() -> None:
     def handler(request: httpx.Request) -> httpx.Response:
         assert "gemini-3.8-flash:generateContent" in str(request.url)
+        assert "test-key" not in str(request.url)
+        assert request.headers["x-goog-api-key"] == "test-key"
         return httpx.Response(
             200,
             json={
@@ -49,7 +51,7 @@ def test_llm_triage_parses_structured_output() -> None:
                         }
                     }
                 ],
-                "usageMetadata": {"promptTokenCount": 95, "candidatesTokenCount": 22},
+                "usageMetadata": {"promptTokenCount": 95, "candidatesTokenCount": 22, "thoughtsTokenCount": 10},
             },
         )
 
@@ -62,7 +64,7 @@ def test_llm_triage_parses_structured_output() -> None:
     assert result.priority == "High"
     assert result.sentiment == "Frustrated"
     assert result.input_tokens == 95
-    assert result.output_tokens == 22
+    assert result.output_tokens == 32
 
 
 def test_llm_triage_falls_back_to_rules_on_timeout() -> None:

@@ -36,6 +36,12 @@ URGENT_WORDS = ("urgent", "today", "immediately", "locked out", "safety", "event
 def _has_keyword(text: str, keyword: str) -> bool:
     return re.search(rf"\b{re.escape(keyword)}\b", text) is not None
 
+
+PROMISE_PATTERN = re.compile(
+    r"\bguarantee|\bwithin \d+ (?:hours?|days?|minutes?)\b|\b(?:has|have) been (?:refunded|approved)\b",
+    re.IGNORECASE,
+)
+
 STOPWORDS = frozenset(
     {
         "a", "an", "and", "are", "as", "at", "be", "but", "by", "can", "do",
@@ -132,13 +138,9 @@ class WorkflowService:
         # Stage 4: Quality check
         t0 = time.perf_counter()
         final = self._polish_reply(draft, category)
-        qa_checks = [
-            "Tone and empathy",
-            "Knowledge-base alignment",
-            "No unsupported promise",
-            "Clear next action",
-        ]
-        qa_score = min(95, confidence)
+        qa_results = self._check_reply(ticket, final)
+        qa_checks = [label for label, passed in qa_results if passed]
+        qa_score = round(100 * len(qa_checks) / len(qa_results))
         qa_ms = int(round((time.perf_counter() - t0) * 1000))
 
         # Stage 5: Routing
@@ -147,12 +149,16 @@ class WorkflowService:
         next_action = self._next_action(category, escalation_needed, status)
         routing_ms = int(round((time.perf_counter() - t0) * 1000))
 
-        knowledge_match = KnowledgeMatch(
-            article_id=article["id"],
-            title=article["title"],
-            excerpt=article["summary"],
-            score=overlap_score,
-            section=article["category"],
+        knowledge_match = (
+            KnowledgeMatch(
+                article_id=article["id"],
+                title=article["title"],
+                excerpt=article["summary"],
+                score=overlap_score,
+                section=article["category"],
+            )
+            if article
+            else None
         )
         steps = [
             AgentStep(
@@ -165,21 +171,24 @@ class WorkflowService:
             AgentStep(
                 name="Policy lookup",
                 role="Keyword overlap retrieval",
-                summary=f"Matched {article['id']} with {overlap_score}% keyword overlap.",
+                summary=(
+                    f"Matched {article['id']} with {overlap_score}% keyword overlap."
+                    if article
+                    else "No policy article shares a keyword with this ticket."
+                ),
                 confidence=overlap_score,
                 duration_ms=policy_ms,
             ),
             AgentStep(
                 name="Draft reply",
                 role="Template reply drafting",
-                summary="Drafted a policy-grounded response with a clear next step.",
-                confidence=confidence,
+                summary=f"Filled the {category.lower()} reply template.",
                 duration_ms=draft_ms,
             ),
             AgentStep(
                 name="Quality check",
-                role="Safety & tone check",
-                summary="Checked empathy, policy alignment, unsupported promises, and action clarity.",
+                role="Reply wording checks",
+                summary=f"{len(qa_checks)} of {len(qa_results)} wording checks passed. A person still reviews the reply.",
                 confidence=qa_score,
                 duration_ms=qa_ms,
             ),
@@ -187,7 +196,6 @@ class WorkflowService:
                 name="Routing",
                 role="Routing & final action",
                 summary=f"Recommended: {next_action}",
-                confidence=confidence,
                 duration_ms=routing_ms,
             ),
         ]
@@ -201,7 +209,7 @@ class WorkflowService:
                 "confidence": confidence,
                 "escalation_needed": escalation_needed,
                 "suggested_next_action": next_action,
-                "reasoning_summary": self._reasoning(category, priority, sentiment, article["id"]),
+                "reasoning_summary": self._reasoning(category, priority, sentiment, article["id"] if article else None),
                 "knowledge_match": knowledge_match,
                 "draft_response": draft,
                 "final_response": final,
@@ -212,7 +220,7 @@ class WorkflowService:
                     notes=(
                         "No category keywords matched; routed to a human specialist for manual triage."
                         if low_evidence
-                        else "Rules checks found no policy conflicts and retained a human approval step."
+                        else "Only the wording was checked. A person should confirm the policy before sending."
                     ),
                 ),
                 "agent_steps": steps,
@@ -274,10 +282,10 @@ class WorkflowService:
         return min(95, 55 + margin * 10 + min(best_score, 3) * 3)
 
     @staticmethod
-    def _match_article(ticket_text: str, category: str) -> tuple[dict[str, Any], int]:
+    def _match_article(ticket_text: str, category: str) -> tuple[dict[str, Any] | None, int]:
         ticket_tokens = _content_tokens(ticket_text)
-        best_article = KNOWLEDGE_ARTICLES[-1]
-        best_key = (-1, -1, 0)
+        best_article = None
+        best_key = (0, 0, 0)
         best_score = 0
 
         for article in KNOWLEDGE_ARTICLES:
@@ -285,7 +293,9 @@ class WorkflowService:
             article_tokens = _content_tokens(article_text)
             shared_count = len(ticket_tokens & article_tokens)
             denom = max(1, min(len(ticket_tokens), len(article_tokens))) if ticket_tokens else 1
-            overlap_pct = int(round((shared_count / denom) * 100)) if shared_count else 0
+            if not shared_count:
+                continue
+            overlap_pct = int(round((shared_count / denom) * 100))
             category_tiebreak = 1 if article["category"] == category else 0
             rank_key = (shared_count, overlap_pct, category_tiebreak)
             if rank_key > best_key:
@@ -296,11 +306,16 @@ class WorkflowService:
         return best_article, best_score
 
     @staticmethod
-    def _reasoning(category: str, priority: str, sentiment: str, article_id: str) -> str:
+    def _reasoning(category: str, priority: str, sentiment: str, article_id: str | None) -> str:
+        policy = (
+            f"{article_id} is the closest demo policy."
+            if article_id
+            else "No demo policy matched, so a person should choose one."
+        )
         return (
             f"The message contains signals most consistent with {category.lower()}. "
             f"Impact and timing support a {priority.lower()} priority, while the language reads as "
-            f"{sentiment.lower()}. {article_id} supplies the closest demo-policy guidance."
+            f"{sentiment.lower()}. {policy}"
         )
 
     @staticmethod
@@ -326,20 +341,22 @@ class WorkflowService:
             signal in message for signal in ("delayed", "late", "tracking", "shipment", "delivery")
         )
         openers = {
-            "Delivery Issue": "I’m sorry your delivery is late and that tracking has stopped updating.",
-            "Refund Request": "I can help with your return request for the unopened item.",
-            "Account Access": "I’m sorry the reset emails have not reached you and that you’re locked out.",
-            "Technical Bug": "I’m sorry checkout failed and left duplicate pending charges.",
-            "Damaged Product": "I’m sorry the product arrived damaged and understand why you need a safe replacement.",
-            "Pricing Question": "Thanks for considering the Business plan for your team.",
+            "Delivery Issue": "I’m sorry about the trouble with your delivery.",
+            "Refund Request": "I can help with your refund request.",
+            "Account Access": "I’m sorry you’re having trouble getting into your account.",
+            "Technical Bug": "I’m sorry you ran into this problem.",
+            "Damaged Product": "I’m sorry your item arrived damaged.",
+            "Pricing Question": "Thanks for asking about our plans.",
+            "Payment Issue": "I’m sorry about the problem with your payment.",
         }
         actions = {
-            "Delivery Issue": "We’ll check the stalled tracking with the carrier and review the order with our shipping team.",
-            "Refund Request": "Because the item is sealed and was ordered last week, it appears eligible for review under the 30-day unopened-item policy. Please reply with the order number.",
-            "Account Access": "Please check spam or junk, confirm you’re using the account email, wait ten minutes, and try once more. We’ll then review the lockout securely.",
-            "Technical Bug": "Please do not retry payment while the review is active. We’ll trace the checkout error and have billing inspect both pending charges.",
+            "Delivery Issue": "We’ll check the tracking with the carrier and review the order with our shipping team.",
+            "Refund Request": "An unopened item can usually be refunded up to 30 days after delivery, and an opened one may need a review. Please reply with the order number so we can check yours.",
+            "Account Access": "If you’re waiting for a reset email, please check spam or junk, confirm you’re using the account email, and try once more after ten minutes. We’ll review the account access on our side.",
+            "Technical Bug": "We’ll pass the details to engineering. If a payment was involved, please don’t retry it while we check.",
             "Damaged Product": "Please keep the packaging and send photos of the damage if you have not already. We’ll review them for a replacement or refund.",
-            "Pricing Question": "Priority support and billing options depend on the current plan configuration, so a sales specialist should confirm the exact terms for 12 seats.",
+            "Pricing Question": "Plan details can change, so a sales specialist should confirm the exact terms for you.",
+            "Payment Issue": "Our billing team will review the payment. Please reply with the order or invoice number if you have it.",
         }
         if delayed_refund:
             openers["Refund Request"] = "I’m sorry your order is delayed and that you haven’t received a clear update."
@@ -354,10 +371,20 @@ class WorkflowService:
     def _polish_reply(draft: str, category: str) -> str:
         suffix = {
             "Delivery Issue": "We won’t promise a delivery date until the carrier check is complete.",
-            "Technical Bug": "We won’t mark the ticket resolved until the payment state is verified.",
+            "Technical Bug": "We’ll keep the ticket open until the problem is confirmed fixed.",
             "Account Access": "For security, please do not send your password or verification code.",
         }.get(category, "We’ll keep the next step clear and update the ticket after review.")
         return draft.replace("\n\nBest,", f"\n\n{suffix}\n\nBest,")
+
+    @staticmethod
+    def _check_reply(ticket: Ticket, reply: str) -> list[tuple[str, bool]]:
+        """Check wording only. Nothing here verifies the facts or the policy."""
+        first_name = ticket.customer.name.split()[0]
+        return [
+            ("Greets the customer by name", reply.startswith(f"Hi {first_name},")),
+            ("No guarantee or fixed deadline", PROMISE_PATTERN.search(reply) is None),
+            ("Says what happens next", "We’ll" in reply or "will review" in reply),
+        ]
 
     def build_demo_tickets(self, rows: list[dict[str, Any]]) -> list[Ticket]:
         results: list[Ticket] = []

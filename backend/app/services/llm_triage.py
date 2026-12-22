@@ -127,11 +127,15 @@ class LLMTriageService:
             f"Subject: {subject}\n"
             f"Message: {message}"
         )
+        # Send the key as a header so it never appears in logged URLs.
+        headers = {"x-goog-api-key": api_key}
         payload: dict[str, Any] = {
             "contents": [{"role": "user", "parts": [{"text": prompt}]}],
             "generationConfig": {
                 "temperature": 0.0,
-                "maxOutputTokens": 128,
+                # Thinking tokens count toward this limit, so leave room for them.
+                "maxOutputTokens": 2048,
+                "thinkingConfig": {"thinkingLevel": "low"},
                 "responseMimeType": "application/json",
                 "responseSchema": {
                     "type": "OBJECT",
@@ -149,13 +153,13 @@ class LLMTriageService:
             if self._http_client is not None:
                 response = self._http_client.post(
                     url,
-                    params={"key": api_key},
+                    headers=headers,
                     json=payload,
                     timeout=self.timeout_seconds,
                 )
             else:
                 with httpx.Client(timeout=self.timeout_seconds) as client:
-                    response = client.post(url, params={"key": api_key}, json=payload)
+                    response = client.post(url, headers=headers, json=payload)
             response.raise_for_status()
             body = response.json()
             text = body["candidates"][0]["content"]["parts"][0]["text"]
@@ -177,7 +181,8 @@ class LLMTriageService:
                 source="llm",
                 latency_ms=round((time.perf_counter() - start) * 1000.0, 2),
                 input_tokens=int(usage.get("promptTokenCount", 0) or 0),
-                output_tokens=int(usage.get("candidatesTokenCount", 0) or 0),
+                output_tokens=int(usage.get("candidatesTokenCount", 0) or 0)
+                + int(usage.get("thoughtsTokenCount", 0) or 0),
                 model=model,
             )
         except Exception as exc:

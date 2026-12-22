@@ -89,3 +89,27 @@ def test_demo_stage_names_and_real_timings() -> None:
     assert result.knowledge_match is not None
     assert result.knowledge_match.article_id == "KB-001"
     assert 0 < result.knowledge_match.score <= 100
+
+
+def test_replies_do_not_invent_ticket_details() -> None:
+    service = WorkflowService(Settings(_env_file=None))
+    bug = service.analyze(_make_ticket("The PDF export shows an error on every page."))
+    assert bug.category == "Technical Bug"
+    assert "duplicate" not in bug.final_response
+    pricing = service.analyze(_make_ticket("Which pricing tier includes audit logs?"))
+    assert pricing.category == "Pricing Question"
+    assert "12 seats" not in pricing.final_response
+
+
+def test_quality_check_reports_only_checks_that_ran() -> None:
+    ticket = _make_ticket("My package is delayed.")
+    good = WorkflowService._check_reply(ticket, "Hi Test,\n\nWe’ll look into it.")
+    assert all(passed for _, passed in good)
+    bad = dict(WorkflowService._check_reply(ticket, "Hello, we guarantee a refund within 2 days."))
+    assert not any(bad.values())
+
+
+def test_no_article_is_cited_without_a_shared_keyword() -> None:
+    service = WorkflowService(Settings(_env_file=None))
+    result = service.analyze(_make_ticket("Bonjour, merci beaucoup.", subject="Salut"))
+    assert result.knowledge_match is None
