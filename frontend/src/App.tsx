@@ -25,6 +25,8 @@ const viewTitles: Record<View, { eyebrow: string; title: string; description: st
   analytics: { eyebrow: 'Pipeline reporting', title: 'Analytics', description: 'Explore demonstration queue metrics and stage summaries.' },
 }
 
+const msLabel = (ms: number) => (ms < 1 ? '<1ms' : `${ms}ms`)
+
 function getInitialRoute(): { view: View; ticketId?: string } {
   const route = window.location.hash.replace(/^#\/?/, '')
   if (route === 'tickets/new') return { view: 'new-ticket' }
@@ -154,9 +156,9 @@ function Dashboard({ tickets, analytics, navigate }: { tickets: Ticket[]; analyt
     <div className="page-content dashboard-page">
       <section className="prototype-note"><div><ShieldCheck size={18} /><span><strong>Rules mode demonstration</strong>All tickets, customers, and policies are fictional. Public demo runs deterministic rules; optional LLM/CrewAI mode runs with an API key.</span></div><div className="prototype-actions"><span className="mode-chip">Rules mode</span><button className="primary-button" onClick={() => navigate('new-ticket')}><Sparkles size={15} />Try rules triage</button></div></section>
       <section className="metrics-grid">
-        <MetricCard label="Tickets in demo" value={analytics.total_tickets} detail="Fictional seeded cases" icon={Inbox} tone="sage" trend="12% sample lift" />
+        <MetricCard label="Tickets in demo" value={analytics.total_tickets} detail="Fictional seeded cases" icon={Inbox} tone="sage" />
         <MetricCard label="High impact" value={analytics.urgent_tickets} detail="High or urgent priority" icon={AlertTriangle} tone="amber" />
-        <MetricCard label="Resolved" value={analytics.resolved_tickets} detail={`${analytics.resolution_rate}% demo resolution rate`} icon={TicketCheck} tone="blue" trend="8% sample lift" />
+        <MetricCard label="Resolved" value={analytics.resolved_tickets} detail={`${analytics.resolution_rate}% demo resolution rate`} icon={TicketCheck} tone="blue" />
         <MetricCard label="Avg. confidence" value={`${analytics.average_confidence}%`} detail="Across completed analyses" icon={Gauge} tone="slate" />
       </section>
       <section className="dashboard-grid">
@@ -174,7 +176,7 @@ function Dashboard({ tickets, analytics, navigate }: { tickets: Ticket[]; analyt
               </BarChart>
             </ResponsiveContainer>
           </div>
-          <div className="chart-legend"><span><i style={{ background: '#d9e4df' }} />Tickets</span><span><i className="legend-sage" />Resolved</span><small>Daily integer counts</small></div>
+          <div className="chart-legend"><span><i style={{ background: '#d9e4df' }} />Tickets</span><span><i className="legend-sage" />Resolved</span><small>Made-up sample data</small></div>
         </div>
         <div className="panel category-panel">
           <div className="panel-head"><div><span className="section-kicker">Classification</span><h2>Issue mix</h2></div><button className="icon-plain"><MoreHorizontal size={19} /></button></div>
@@ -197,7 +199,7 @@ function Dashboard({ tickets, analytics, navigate }: { tickets: Ticket[]; analyt
           <div className="agent-list">
             {[
               ['Triage', 'Classify & prioritize', Target], ['Policy lookup', 'Keyword overlap match', BookOpen],
-              ['Draft reply', 'Template response', MessageSquareText], ['Quality check', 'Safety & tone checks', ShieldCheck],
+              ['Draft reply', 'Template response', MessageSquareText], ['Quality check', 'Reply wording checks', ShieldCheck],
               ['Routing', 'Route next action', Zap],
             ].map(([name, detail, Icon], index) => {
               const IconComponent = Icon as typeof Target
@@ -261,7 +263,7 @@ function NewTicketPage({ navigate, onCreate }: { navigate: (view: View, ticketId
     <div className="page-content intake-page">
       <div className="detail-topline"><button className="back-button" onClick={() => navigate('tickets')}><ArrowLeft size={17} />Back to inbox</button><span className="intake-demo-status"><i />Rules mode ready</span></div>
       <section className="intake-hero">
-        <div><span className="section-kicker light">New support request</span><h2>Turn a customer message into an actionable ticket.</h2><p>ResolveAI classifies the issue, retrieves guidance, drafts a reply, reviews quality, and recommends the next action.</p></div>
+        <div><span className="section-kicker light">New support request</span><h2>Turn a customer message into an actionable ticket.</h2><p>ResolveAI classifies the issue, retrieves guidance, drafts a reply, checks its wording, and recommends the next action.</p></div>
         <div className="intake-stage-count"><strong>5</strong><span>workflow stages</span></div>
       </section>
       <div className="intake-layout">
@@ -282,7 +284,7 @@ function NewTicketPage({ navigate, onCreate }: { navigate: (view: View, ticketId
           <div className="workflow-card-head"><div className="workflow-icon"><Bot size={21} /></div><div><span>Rules mode</span><strong>Five-stage triage pipeline</strong></div></div>
           <div className="intake-steps">{[
             ['01', 'Triage', 'Category, urgency, and sentiment'], ['02', 'Policy lookup', 'Keyword overlap against demo policies'],
-            ['03', 'Draft reply', 'Policy-grounded customer reply'], ['04', 'Quality check', 'Tone, safety, and policy checks'],
+            ['03', 'Draft reply', 'Template reply for the category'], ['04', 'Quality check', 'Greeting, promise, and next-step wording'],
             ['05', 'Routing', 'Next action and escalation'],
           ].map(([number, title, detail]) => <div key={number}><em>{number}</em><span><strong>{title}</strong><small>{detail}</small></span><CheckCircle2 size={15} /></div>)}</div>
           <div className="demo-engine-note"><ShieldCheck size={17} /><span><strong>Rules mode · no API key required</strong>Deterministic rules analyze the message immediately and keep a human review checkpoint.</span></div>
@@ -335,9 +337,9 @@ function TicketDetail({ ticket, navigate }: { ticket: Ticket; navigate: (view: V
             <div className="knowledge-match-body"><div className="kb-icon"><BookOpen size={19} /></div><div><span>{ticket.knowledge_match.article_id} · {ticket.knowledge_match.section}</span><h3>{ticket.knowledge_match.title}</h3><p>{ticket.knowledge_match.excerpt}</p><button onClick={() => navigate('knowledge')}>Open knowledge base <ArrowRight size={14} /></button></div></div>
           </section>}
           <section className="panel response-panel">
-            <div className="panel-head"><div><span className="section-kicker">Suggested reply</span><h2>Quality-reviewed response</h2></div><div className="response-actions"><span className="approved-chip"><ShieldCheck size={14} />Approved</span><button onClick={copyReply}>{copied ? <Check size={15} /> : <Copy size={15} />}{copied ? 'Copied' : 'Copy'}</button></div></div>
+            <div className="panel-head"><div><span className="section-kicker">Suggested reply</span><h2>Draft for review</h2></div><div className="response-actions"><span className="approved-chip"><ShieldCheck size={14} />{ticket.status === 'Resolved' ? 'Approved' : 'Needs approval'}</span><button onClick={copyReply}>{copied ? <Check size={15} /> : <Copy size={15} />}{copied ? 'Copied' : 'Copy'}</button></div></div>
             <div className="response-copy">{ticket.final_response.split('\n').map((line, index) => line ? <p key={index}>{line}</p> : <br key={index} />)}</div>
-            {ticket.quality_review && <div className="qa-footer"><div className="qa-score"><ShieldCheck size={19} /><span><strong>{ticket.quality_review.score}/100 quality score</strong><small>{ticket.quality_review.status}</small></span></div><div className="qa-checks">{ticket.quality_review.checks.map((check) => <span key={check}><Check size={12} />{check}</span>)}</div></div>}
+            {ticket.quality_review && <div className="qa-footer"><div className="qa-score"><ShieldCheck size={19} /><span><strong>{ticket.quality_review.score}% of wording checks passed</strong><small>{ticket.quality_review.status}</small></span></div><div className="qa-checks">{ticket.quality_review.checks.map((check) => <span key={check}><Check size={12} />{check}</span>)}</div></div>}
           </section>
         </main>
         <aside className="detail-aside">
@@ -348,8 +350,8 @@ function TicketDetail({ ticket, navigate }: { ticket: Ticket; navigate: (view: V
           </section>
           <section className="next-action-card"><div><Zap size={18} /><span>Suggested next action</span></div><p>{ticket.suggested_next_action}</p><div className={`escalation-callout ${ticket.escalation_needed ? 'recommended' : ''}`}><AlertTriangle size={14} /><span><strong>{ticket.escalation_needed ? 'Escalation recommended' : 'No escalation required'}</strong>{ticket.escalation_needed ? 'A specialist should review this ticket before the reply is sent.' : 'Standard human approval is the appropriate checkpoint.'}</span></div><button><UserRound size={15} />Assign for review</button></section>
           <section className="panel timeline-panel">
-            <div className="aside-heading"><span>Stage trace</span><small>{ticket.agent_steps.reduce((sum, step) => sum + step.duration_ms, 0)}ms rules run</small></div>
-            <div className="timeline">{ticket.agent_steps.map((step, index) => <div className="timeline-step" key={step.name}><div className="timeline-dot"><Check size={11} /></div><div><strong>{step.name}</strong><span>{step.role}</span><p>{step.summary}</p><small>{step.confidence}% · {step.duration_ms}ms</small></div>{index < ticket.agent_steps.length - 1 && <i />}</div>)}</div>
+            <div className="aside-heading"><span>Stage trace</span><small>{msLabel(ticket.agent_steps.reduce((sum, step) => sum + step.duration_ms, 0))} rules run</small></div>
+            <div className="timeline">{ticket.agent_steps.map((step, index) => <div className="timeline-step" key={step.name}><div className="timeline-dot"><Check size={11} /></div><div><strong>{step.name}</strong><span>{step.role}</span><p>{step.summary}</p><small>{step.confidence === null ? '' : `${step.confidence}% · `}{msLabel(step.duration_ms)}</small></div>{index < ticket.agent_steps.length - 1 && <i />}</div>)}</div>
           </section>
         </aside>
       </div>
@@ -383,17 +385,19 @@ function AnalyticsPage({ analytics, tickets }: { analytics: Analytics; tickets: 
   const categoryData = Object.entries(analytics.by_category).map(([name, value]) => ({ name: name.replace(' Question', '').replace(' Issue', ''), value }))
   const stageRows = ['Triage', 'Policy lookup', 'Draft reply', 'Quality check', 'Routing'].map((stageName) => {
     const matching = tickets.flatMap((t) => t.agent_steps.filter((s) => s.name === stageName))
-    const avgConf = matching.length ? Math.round(matching.reduce((sum, s) => sum + s.confidence, 0) / matching.length) : 0
+    const scores = matching.flatMap((s) => (s.confidence === null ? [] : [s.confidence]))
+    const avgConf = scores.length ? `${Math.round(scores.reduce((sum, score) => sum + score, 0) / scores.length)}%` : 'No score'
     const avgMs = matching.length ? Math.round(matching.reduce((sum, s) => sum + s.duration_ms, 0) / matching.length) : 0
-    return [stageName, `${avgConf}%`, `${avgMs}ms`]
+    return [stageName, avgConf, msLabel(avgMs)]
   })
+  const matched = tickets.filter((ticket) => ticket.knowledge_match).length
   return (
     <div className="page-content analytics-page">
       <section className="metrics-grid analytics-metrics">
-        <MetricCard label="Demo resolution rate" value={`${analytics.resolution_rate}%`} detail="3 of 6 fictional tickets" icon={TicketCheck} tone="sage" trend="Illustrative" />
-        <MetricCard label="First response" value={`${analytics.average_first_response_minutes}m`} detail="Simulated average" icon={Clock3} tone="blue" />
+        <MetricCard label="Demo resolution rate" value={`${analytics.resolution_rate}%`} detail={`${analytics.resolved_tickets} of ${analytics.total_tickets} fictional tickets`} icon={TicketCheck} tone="sage" trend="Illustrative" />
+        <MetricCard label="First response" value={`${analytics.average_first_response_minutes}m`} detail="Made-up sample value" icon={Clock3} tone="blue" />
         <MetricCard label="Rule confidence" value={`${analytics.average_confidence}%`} detail="Mean margin score" icon={Gauge} tone="slate" />
-        <MetricCard label="Policy coverage" value="100%" detail="Tickets with a KB match" icon={BookOpen} tone="amber" />
+        <MetricCard label="Policy coverage" value={`${tickets.length ? Math.round((matched / tickets.length) * 100) : 0}%`} detail="Tickets with a KB match" icon={BookOpen} tone="amber" />
       </section>
       <section className="analytics-grid">
         <div className="panel weekly-panel">
