@@ -33,7 +33,8 @@ class AgentStep(BaseModel):
     role: str
     status: str = "Completed"
     summary: str
-    confidence: int = Field(ge=0, le=100)
+    # None when the stage does not produce a score of its own.
+    confidence: int | None = Field(default=None, ge=0, le=100)
     duration_ms: int = Field(ge=0)
 
 

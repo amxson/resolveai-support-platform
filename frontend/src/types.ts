@@ -14,7 +14,7 @@ export interface AgentStep {
   role: string
   status: string
   summary: string
-  confidence: number
+  confidence: number | null
   duration_ms: number
 }
 

@@ -14,7 +14,7 @@ from tools.knowledge_base_tool import KnowledgeBaseSearchTool
 load_dotenv(Path(__file__).resolve().parent / ".env")
 
 gemini_api_key = os.getenv("GEMINI_API_KEY")
-gemini_model = os.getenv("GEMINI_MODEL", "gemini/gemini-2.0-flash")
+gemini_model = os.getenv("GEMINI_MODEL", "gemini/gemini-3.8-flash")
 
 llm = LLM(
     model=gemini_model,

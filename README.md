@@ -33,7 +33,7 @@ This version keeps that learning project intact while adding:
 
 ## How the demo processes a ticket
 
-The deterministic pipeline classifies the issue, retrieves policy evidence, drafts and checks a response, then recommends a next action. The operator reviews the evidence and draft before resolving or escalating the ticket.
+The deterministic pipeline classifies the issue, looks up a policy by shared keywords, fills a reply template, checks the reply's wording, then recommends a next action. The quality check covers wording only. It does not verify facts or policy. The operator reviews the evidence and draft before resolving or escalating the ticket.
 
 ## API
 
@@ -49,6 +49,26 @@ The deterministic pipeline classifies the issue, retrieves policy evidence, draf
 | `GET` | `/analytics` | Return aggregate demonstration metrics |
 
 Interactive API documentation is available at `/docs` while the backend is running.
+
+## Evaluation
+
+`eval/tickets_labeled.csv` has 60 fictional tickets across the eight categories, including sarcasm, tickets with two problems, and mixed Amharic and English. I ran the rules pipeline on it:
+
+| Field | Correct | Accuracy |
+| --- | ---: | ---: |
+| Category | 55 / 60 | 91.7% |
+| Priority | 30 / 60 | 50.0% |
+
+- Priority is the weak part. The rules mark every bug as High and miss urgency that is not stated with a listed keyword, such as a payment stuck for two days.
+- The category score is probably optimistic. An AI assistant wrote both the tickets and the keyword rules, so they share vocabulary that real customers may not use.
+- AI also wrote and rechecked the labels, and nobody has labeled the set by hand. The second pass changed 17 priorities before any scoring. With the first labels, priority accuracy would be 58.3% and category accuracy would be the same. [eval/README.md](eval/README.md) lists the label rules and every change.
+- I did not change the rules after seeing these results.
+
+```bash
+python eval/run_eval.py --rules-only
+```
+
+This prints the scores and a confusion matrix and writes `eval/results.json`. If `GEMINI_API_KEY` is set and `--rules-only` is left out, it also scores an optional Gemini classifier (`backend/app/services/llm_triage.py`). That classifier is used only by this script, not by the API, and I have not run it against the live model.
 
 ## Tech stack
 
@@ -128,7 +148,7 @@ Copy `backend/.env.example` to `backend/.env`.
 | `DEMO_MODE` | No | `true` | Uses the deterministic no-key workflow |
 | `FALLBACK_ON_AI_ERROR` | No | `true` | Falls back to demo analysis if the external AI workflow fails |
 | `GEMINI_API_KEY` | AI mode only | empty | Gemini credential; never expose it in the frontend |
-| `GEMINI_MODEL` | AI mode only | `gemini/gemini-2.0-flash` | CrewAI model identifier |
+| `GEMINI_MODEL` | AI mode only | `gemini/gemini-3.8-flash` | Gemini model identifier (configurable via env var) |
 | `CORS_ORIGINS` | Production | localhost | Comma-separated frontend origins |
 
 To use the optional CrewAI path:
@@ -149,7 +169,7 @@ AI-mode writes on the standalone API require `API_TOKEN` and `Authorization: Bea
 | --- | --- | --- |
 | `VITE_API_BASE_URL` | Recommended | Public base URL of the FastAPI service, without a trailing slash |
 
-If the frontend cannot reach the API, it intentionally falls back to its bundled fictional dataset so the portfolio UI remains reviewable.
+If the frontend cannot reach the API, it falls back to bundled fictional tickets. `backend/scripts/export_demo.py` writes them from the same rules pipeline.
 
 ## Deployment
 
@@ -159,7 +179,7 @@ If the frontend cannot reach the API, it intentionally falls back to its bundled
 - [Private workspace sign-in](https://resolveai.amarasfaw.com/workspace) is for authorized operators. It connects to a separate Render API and hosted database. The free Render service may take about a minute to start after being idle.
 - [Workspace API health](https://resolveai-support-api.onrender.com/health) shows whether the Render service is running. [Readiness](https://resolveai-support-api.onrender.com/ready) also checks database access.
 
-The setup steps below deploy the standalone demo from this branch. The hosted release uses a separate workspace entry point and Vercel build configuration. See the [hosted demo release notes](https://github.com/amxson/resolveai-support-platform/blob/72414606bcfe826b8320206ac5abb56147922c4c/docs/PUBLIC-DEMO-RELEASE.md) for that setup.
+The setup steps below deploy the standalone demo from `main`. The live hosted site at `resolveai.amarasfaw.com` currently deploys from the `codex/resolveai-production-foundation` branch, which adds a separate private workspace entry point and Vercel build setup. That branch has its own copy of the rules, so the evaluation above describes `main`, not the live site.
 
 ### Standalone demo backend on Render
 
@@ -205,5 +225,12 @@ These desktop captures show the public demo with fictional data.
 
 ## Legacy CLI
 
-The original root-level `main.py`, `agents.py`, `tasks.py`, `ticket_rules.py`, `data/`, and `knowledge/` files remain available as a simpler learning example. See the historical CLI flow by installing the root `requirements.txt`, configuring the root `.env`, and running `python main.py --limit 2`.
+The original four-agent CrewAI command-line prototype lives under `legacy-cli/` (`main.py`, `agents.py`, `tasks.py`, `ticket_rules.py`, `tools/`, `data/`, `knowledge/`, `output/`, `requirements.txt`, and `.env.example`). To run it:
+
+```bash
+cd legacy-cli
+pip install -r requirements.txt
+cp .env.example .env
+python main.py --limit 2
+```
 
