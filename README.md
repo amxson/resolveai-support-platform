@@ -33,7 +33,7 @@ This version keeps that learning project intact while adding:
 
 ## How the demo processes a ticket
 
-The deterministic pipeline classifies the issue, retrieves policy evidence, drafts and checks a response, then recommends a next action. The operator reviews the evidence and draft before resolving or escalating the ticket.
+The deterministic pipeline classifies the issue, looks up a policy by shared keywords, fills a reply template, checks the reply's wording, then recommends a next action. The quality check covers wording only. It does not verify facts or policy. The operator reviews the evidence and draft before resolving or escalating the ticket.
 
 ## API
 
@@ -52,24 +52,23 @@ Interactive API documentation is available at `/docs` while the backend is runni
 
 ## Evaluation
 
-`eval/tickets_labeled.csv` holds 60 fictional support tickets across all eight categories (including sarcasm, multi-issue tickets, and Amharic-English mixed requests), with all labels reviewed by the author before scoring.
+`eval/tickets_labeled.csv` has 60 fictional tickets across the eight categories, including sarcasm, tickets with two problems, and mixed Amharic and English. I ran the rules pipeline on it:
 
-Run the evaluation harness from the repository root:
+| Field | Correct | Accuracy |
+| --- | ---: | ---: |
+| Category | 55 / 60 | 91.7% |
+| Priority | 30 / 60 | 50.0% |
+
+- Priority is the weak part. The rules mark every bug as High and miss urgency that is not stated with a listed keyword, such as a payment stuck for two days.
+- The category score is probably optimistic. An AI assistant wrote both the tickets and the keyword rules, so they share vocabulary that real customers may not use.
+- AI also wrote and rechecked the labels, and nobody has labeled the set by hand. The second pass changed 17 priorities before any scoring. With the first labels, priority accuracy would be 58.3% and category accuracy would be the same. [eval/README.md](eval/README.md) lists the label rules and every change.
+- I did not change the rules after seeing these results.
 
 ```bash
-# Rules mode only (no API key needed)
-python eval/run_eval.py
-
-# Rules mode + optional Gemini structured triage
-GEMINI_API_KEY=... python eval/run_eval.py
+python eval/run_eval.py --rules-only
 ```
 
-The script prints per-field accuracy, a category confusion matrix, median latency, and estimated token cost, and writes the full output to `eval/results.json`.
-
-| Mode | Category accuracy | Priority accuracy | Median latency (ms) | Est. cost / ticket |
-| --- | ---: | ---: | ---: | ---: |
-| Rules pipeline | TBD | TBD | TBD | $0.00 |
-| Gemini Flash (`llm_triage.py`) | TBD | TBD | TBD | TBD |
+This prints the scores and a confusion matrix and writes `eval/results.json`. If `GEMINI_API_KEY` is set and `--rules-only` is left out, it also scores an optional Gemini classifier (`backend/app/services/llm_triage.py`). That classifier is used only by this script, not by the API, and I have not run it against the live model.
 
 ## Tech stack
 
@@ -170,7 +169,7 @@ AI-mode writes on the standalone API require `API_TOKEN` and `Authorization: Bea
 | --- | --- | --- |
 | `VITE_API_BASE_URL` | Recommended | Public base URL of the FastAPI service, without a trailing slash |
 
-If the frontend cannot reach the API, it intentionally falls back to its bundled fictional dataset so the portfolio UI remains reviewable.
+If the frontend cannot reach the API, it falls back to bundled fictional tickets. `backend/scripts/export_demo.py` writes them from the same rules pipeline.
 
 ## Deployment
 
@@ -180,7 +179,7 @@ If the frontend cannot reach the API, it intentionally falls back to its bundled
 - [Private workspace sign-in](https://resolveai.amarasfaw.com/workspace) is for authorized operators. It connects to a separate Render API and hosted database. The free Render service may take about a minute to start after being idle.
 - [Workspace API health](https://resolveai-support-api.onrender.com/health) shows whether the Render service is running. [Readiness](https://resolveai-support-api.onrender.com/ready) also checks database access.
 
-The setup steps below deploy the standalone demo from `main`. The live hosted site at `resolveai.amarasfaw.com` currently deploys from the `codex/resolveai-production-foundation` branch, which adds a separate private workspace entry point and Vercel build setup.
+The setup steps below deploy the standalone demo from `main`. The live hosted site at `resolveai.amarasfaw.com` currently deploys from the `codex/resolveai-production-foundation` branch, which adds a separate private workspace entry point and Vercel build setup. That branch has its own copy of the rules, so the evaluation above describes `main`, not the live site.
 
 ### Standalone demo backend on Render
 

@@ -29,9 +29,10 @@ from app.services.llm_triage import (
 )
 from app.services.workflow import WorkflowService
 
-# Default illustrative Flash-tier pricing per 1M tokens (override via env vars).
-DEFAULT_INPUT_USD_PER_1M = float(os.getenv("LLM_INPUT_USD_PER_1M", "0.30"))
-DEFAULT_OUTPUT_USD_PER_1M = float(os.getenv("LLM_OUTPUT_USD_PER_1M", "2.50"))
+# Gemini 3.8 Flash paid-tier price per 1M tokens from January 1, 2027. Output includes
+# thinking tokens. Check https://ai.google.dev/gemini-api/docs/pricing before quoting a cost.
+DEFAULT_INPUT_USD_PER_1M = float(os.getenv("LLM_INPUT_USD_PER_1M", "1.50"))
+DEFAULT_OUTPUT_USD_PER_1M = float(os.getenv("LLM_OUTPUT_USD_PER_1M", "7.50"))
 
 
 def load_dataset(csv_path: Path) -> list[dict[str, str]]:
@@ -55,7 +56,8 @@ def build_confusion_matrix(
 
 def format_confusion_matrix(matrix: dict[str, dict[str, int]], labels: tuple[str, ...]) -> str:
     short = {label: label[:10] for label in labels}
-    header = f"{'True \\ Pred':16s} " + " ".join(f"{short[label]:>10s}" for label in labels)
+    corner = "True \\ Pred"
+    header = f"{corner:16s} " + " ".join(f"{short[label]:>10s}" for label in labels)
     lines = [header, "-" * len(header)]
     for truth in labels:
         row = matrix.get(truth, {})

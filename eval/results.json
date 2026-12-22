@@ -1,0 +1,581 @@
+{
+  "timestamp_utc": "2026-12-22T13:15:24.383094+00:00",
+  "dataset": "eval\\tickets_labeled.csv",
+  "ticket_count": 60,
+  "rules": {
+    "mode": "rules",
+    "total": 60,
+    "category_accuracy": 0.9167,
+    "priority_accuracy": 0.5,
+    "category_correct": 55,
+    "priority_correct": 30,
+    "median_latency_ms": 1.0898,
+    "estimated_cost_usd": 0.0,
+    "estimated_cost_per_ticket_usd": 0.0,
+    "confusion_matrix": {
+      "Technical Bug": {
+        "Technical Bug": 8,
+        "Payment Issue": 0,
+        "Refund Request": 0,
+        "Account Access": 0,
+        "Damaged Product": 0,
+        "Delivery Issue": 0,
+        "Pricing Question": 0,
+        "General Question": 0
+      },
+      "Payment Issue": {
+        "Technical Bug": 0,
+        "Payment Issue": 9,
+        "Refund Request": 0,
+        "Account Access": 0,
+        "Damaged Product": 0,
+        "Delivery Issue": 0,
+        "Pricing Question": 0,
+        "General Question": 0
+      },
+      "Refund Request": {
+        "Technical Bug": 0,
+        "Payment Issue": 1,
+        "Refund Request": 6,
+        "Account Access": 0,
+        "Damaged Product": 0,
+        "Delivery Issue": 1,
+        "Pricing Question": 0,
+        "General Question": 0
+      },
+      "Account Access": {
+        "Technical Bug": 0,
+        "Payment Issue": 0,
+        "Refund Request": 0,
+        "Account Access": 9,
+        "Damaged Product": 0,
+        "Delivery Issue": 0,
+        "Pricing Question": 0,
+        "General Question": 0
+      },
+      "Damaged Product": {
+        "Technical Bug": 0,
+        "Payment Issue": 0,
+        "Refund Request": 0,
+        "Account Access": 0,
+        "Damaged Product": 5,
+        "Delivery Issue": 0,
+        "Pricing Question": 0,
+        "General Question": 2
+      },
+      "Delivery Issue": {
+        "Technical Bug": 0,
+        "Payment Issue": 0,
+        "Refund Request": 0,
+        "Account Access": 0,
+        "Damaged Product": 0,
+        "Delivery Issue": 8,
+        "Pricing Question": 0,
+        "General Question": 1
+      },
+      "Pricing Question": {
+        "Technical Bug": 0,
+        "Payment Issue": 0,
+        "Refund Request": 0,
+        "Account Access": 0,
+        "Damaged Product": 0,
+        "Delivery Issue": 0,
+        "Pricing Question": 5,
+        "General Question": 0
+      },
+      "General Question": {
+        "Technical Bug": 0,
+        "Payment Issue": 0,
+        "Refund Request": 0,
+        "Account Access": 0,
+        "Damaged Product": 0,
+        "Delivery Issue": 0,
+        "Pricing Question": 0,
+        "General Question": 5
+      }
+    },
+    "predictions": [
+      {
+        "id": "EVAL-001",
+        "true_category": "Technical Bug",
+        "pred_category": "Technical Bug",
+        "true_priority": "High",
+        "pred_priority": "High",
+        "latency_ms": 15.6833
+      },
+      {
+        "id": "EVAL-002",
+        "true_category": "Technical Bug",
+        "pred_category": "Technical Bug",
+        "true_priority": "Medium",
+        "pred_priority": "High",
+        "latency_ms": 1.4156
+      },
+      {
+        "id": "EVAL-003",
+        "true_category": "Technical Bug",
+        "pred_category": "Technical Bug",
+        "true_priority": "Medium",
+        "pred_priority": "High",
+        "latency_ms": 1.3557
+      },
+      {
+        "id": "EVAL-004",
+        "true_category": "Technical Bug",
+        "pred_category": "Technical Bug",
+        "true_priority": "Urgent",
+        "pred_priority": "Urgent",
+        "latency_ms": 3.623
+      },
+      {
+        "id": "EVAL-005",
+        "true_category": "Technical Bug",
+        "pred_category": "Technical Bug",
+        "true_priority": "High",
+        "pred_priority": "High",
+        "latency_ms": 3.84
+      },
+      {
+        "id": "EVAL-006",
+        "true_category": "Technical Bug",
+        "pred_category": "Technical Bug",
+        "true_priority": "Medium",
+        "pred_priority": "High",
+        "latency_ms": 4.245
+      },
+      {
+        "id": "EVAL-007",
+        "true_category": "Technical Bug",
+        "pred_category": "Technical Bug",
+        "true_priority": "Low",
+        "pred_priority": "High",
+        "latency_ms": 1.1185
+      },
+      {
+        "id": "EVAL-008",
+        "true_category": "Payment Issue",
+        "pred_category": "Payment Issue",
+        "true_priority": "High",
+        "pred_priority": "High",
+        "latency_ms": 1.5498
+      },
+      {
+        "id": "EVAL-009",
+        "true_category": "Payment Issue",
+        "pred_category": "Payment Issue",
+        "true_priority": "Medium",
+        "pred_priority": "Low",
+        "latency_ms": 2.2875
+      },
+      {
+        "id": "EVAL-010",
+        "true_category": "Payment Issue",
+        "pred_category": "Payment Issue",
+        "true_priority": "High",
+        "pred_priority": "High",
+        "latency_ms": 4.5599
+      },
+      {
+        "id": "EVAL-011",
+        "true_category": "Payment Issue",
+        "pred_category": "Payment Issue",
+        "true_priority": "High",
+        "pred_priority": "Medium",
+        "latency_ms": 1.1245
+      },
+      {
+        "id": "EVAL-012",
+        "true_category": "Payment Issue",
+        "pred_category": "Payment Issue",
+        "true_priority": "High",
+        "pred_priority": "Low",
+        "latency_ms": 0.9993
+      },
+      {
+        "id": "EVAL-013",
+        "true_category": "Payment Issue",
+        "pred_category": "Payment Issue",
+        "true_priority": "High",
+        "pred_priority": "Low",
+        "latency_ms": 1.707
+      },
+      {
+        "id": "EVAL-014",
+        "true_category": "Payment Issue",
+        "pred_category": "Payment Issue",
+        "true_priority": "High",
+        "pred_priority": "Low",
+        "latency_ms": 1.5081
+      },
+      {
+        "id": "EVAL-015",
+        "true_category": "Refund Request",
+        "pred_category": "Refund Request",
+        "true_priority": "Medium",
+        "pred_priority": "Medium",
+        "latency_ms": 1.2256
+      },
+      {
+        "id": "EVAL-016",
+        "true_category": "Refund Request",
+        "pred_category": "Payment Issue",
+        "true_priority": "Medium",
+        "pred_priority": "Low",
+        "latency_ms": 1.5272
+      },
+      {
+        "id": "EVAL-017",
+        "true_category": "Refund Request",
+        "pred_category": "Refund Request",
+        "true_priority": "High",
+        "pred_priority": "Medium",
+        "latency_ms": 1.4089
+      },
+      {
+        "id": "EVAL-018",
+        "true_category": "Refund Request",
+        "pred_category": "Refund Request",
+        "true_priority": "Medium",
+        "pred_priority": "Medium",
+        "latency_ms": 1.0497
+      },
+      {
+        "id": "EVAL-019",
+        "true_category": "Refund Request",
+        "pred_category": "Refund Request",
+        "true_priority": "Medium",
+        "pred_priority": "Medium",
+        "latency_ms": 1.2617
+      },
+      {
+        "id": "EVAL-020",
+        "true_category": "Refund Request",
+        "pred_category": "Refund Request",
+        "true_priority": "Medium",
+        "pred_priority": "Medium",
+        "latency_ms": 3.4147
+      },
+      {
+        "id": "EVAL-021",
+        "true_category": "Refund Request",
+        "pred_category": "Refund Request",
+        "true_priority": "Medium",
+        "pred_priority": "Medium",
+        "latency_ms": 1.1952
+      },
+      {
+        "id": "EVAL-022",
+        "true_category": "Account Access",
+        "pred_category": "Account Access",
+        "true_priority": "Urgent",
+        "pred_priority": "Urgent",
+        "latency_ms": 0.7356
+      },
+      {
+        "id": "EVAL-023",
+        "true_category": "Account Access",
+        "pred_category": "Account Access",
+        "true_priority": "High",
+        "pred_priority": "Low",
+        "latency_ms": 0.8747
+      },
+      {
+        "id": "EVAL-024",
+        "true_category": "Account Access",
+        "pred_category": "Account Access",
+        "true_priority": "High",
+        "pred_priority": "Low",
+        "latency_ms": 0.934
+      },
+      {
+        "id": "EVAL-025",
+        "true_category": "Account Access",
+        "pred_category": "Account Access",
+        "true_priority": "High",
+        "pred_priority": "Low",
+        "latency_ms": 0.8166
+      },
+      {
+        "id": "EVAL-026",
+        "true_category": "Account Access",
+        "pred_category": "Account Access",
+        "true_priority": "High",
+        "pred_priority": "Low",
+        "latency_ms": 0.6898
+      },
+      {
+        "id": "EVAL-027",
+        "true_category": "Account Access",
+        "pred_category": "Account Access",
+        "true_priority": "Urgent",
+        "pred_priority": "Urgent",
+        "latency_ms": 0.5345
+      },
+      {
+        "id": "EVAL-028",
+        "true_category": "Account Access",
+        "pred_category": "Account Access",
+        "true_priority": "Medium",
+        "pred_priority": "Low",
+        "latency_ms": 0.7201
+      },
+      {
+        "id": "EVAL-029",
+        "true_category": "Damaged Product",
+        "pred_category": "Damaged Product",
+        "true_priority": "High",
+        "pred_priority": "Urgent",
+        "latency_ms": 0.7115
+      },
+      {
+        "id": "EVAL-030",
+        "true_category": "Damaged Product",
+        "pred_category": "General Question",
+        "true_priority": "Medium",
+        "pred_priority": "Low",
+        "latency_ms": 0.6638
+      },
+      {
+        "id": "EVAL-031",
+        "true_category": "Damaged Product",
+        "pred_category": "Damaged Product",
+        "true_priority": "Medium",
+        "pred_priority": "Low",
+        "latency_ms": 0.7534
+      },
+      {
+        "id": "EVAL-032",
+        "true_category": "Damaged Product",
+        "pred_category": "Damaged Product",
+        "true_priority": "Medium",
+        "pred_priority": "Low",
+        "latency_ms": 0.756
+      },
+      {
+        "id": "EVAL-033",
+        "true_category": "Damaged Product",
+        "pred_category": "Damaged Product",
+        "true_priority": "Medium",
+        "pred_priority": "Low",
+        "latency_ms": 0.9597
+      },
+      {
+        "id": "EVAL-034",
+        "true_category": "Damaged Product",
+        "pred_category": "Damaged Product",
+        "true_priority": "Medium",
+        "pred_priority": "Low",
+        "latency_ms": 0.6008
+      },
+      {
+        "id": "EVAL-035",
+        "true_category": "Damaged Product",
+        "pred_category": "General Question",
+        "true_priority": "Medium",
+        "pred_priority": "Low",
+        "latency_ms": 0.6334
+      },
+      {
+        "id": "EVAL-036",
+        "true_category": "Delivery Issue",
+        "pred_category": "Delivery Issue",
+        "true_priority": "Medium",
+        "pred_priority": "High",
+        "latency_ms": 0.9105
+      },
+      {
+        "id": "EVAL-037",
+        "true_category": "Delivery Issue",
+        "pred_category": "Delivery Issue",
+        "true_priority": "High",
+        "pred_priority": "Medium",
+        "latency_ms": 0.6996
+      },
+      {
+        "id": "EVAL-038",
+        "true_category": "Delivery Issue",
+        "pred_category": "Delivery Issue",
+        "true_priority": "High",
+        "pred_priority": "Medium",
+        "latency_ms": 1.6481
+      },
+      {
+        "id": "EVAL-039",
+        "true_category": "Delivery Issue",
+        "pred_category": "Delivery Issue",
+        "true_priority": "Medium",
+        "pred_priority": "Medium",
+        "latency_ms": 2.5018
+      },
+      {
+        "id": "EVAL-040",
+        "true_category": "Delivery Issue",
+        "pred_category": "Delivery Issue",
+        "true_priority": "Medium",
+        "pred_priority": "Medium",
+        "latency_ms": 1.614
+      },
+      {
+        "id": "EVAL-041",
+        "true_category": "Delivery Issue",
+        "pred_category": "Delivery Issue",
+        "true_priority": "High",
+        "pred_priority": "Medium",
+        "latency_ms": 1.3371
+      },
+      {
+        "id": "EVAL-042",
+        "true_category": "Delivery Issue",
+        "pred_category": "Delivery Issue",
+        "true_priority": "Medium",
+        "pred_priority": "Medium",
+        "latency_ms": 1.3157
+      },
+      {
+        "id": "EVAL-043",
+        "true_category": "Pricing Question",
+        "pred_category": "Pricing Question",
+        "true_priority": "Low",
+        "pred_priority": "Low",
+        "latency_ms": 1.3617
+      },
+      {
+        "id": "EVAL-044",
+        "true_category": "Pricing Question",
+        "pred_category": "Pricing Question",
+        "true_priority": "Low",
+        "pred_priority": "Low",
+        "latency_ms": 1.061
+      },
+      {
+        "id": "EVAL-045",
+        "true_category": "Pricing Question",
+        "pred_category": "Pricing Question",
+        "true_priority": "Low",
+        "pred_priority": "Low",
+        "latency_ms": 0.8883
+      },
+      {
+        "id": "EVAL-046",
+        "true_category": "Pricing Question",
+        "pred_category": "Pricing Question",
+        "true_priority": "Low",
+        "pred_priority": "Low",
+        "latency_ms": 1.2161
+      },
+      {
+        "id": "EVAL-047",
+        "true_category": "Pricing Question",
+        "pred_category": "Pricing Question",
+        "true_priority": "Low",
+        "pred_priority": "Low",
+        "latency_ms": 0.8264
+      },
+      {
+        "id": "EVAL-048",
+        "true_category": "General Question",
+        "pred_category": "General Question",
+        "true_priority": "Low",
+        "pred_priority": "Low",
+        "latency_ms": 0.8119
+      },
+      {
+        "id": "EVAL-049",
+        "true_category": "General Question",
+        "pred_category": "General Question",
+        "true_priority": "Low",
+        "pred_priority": "Low",
+        "latency_ms": 0.6812
+      },
+      {
+        "id": "EVAL-050",
+        "true_category": "General Question",
+        "pred_category": "General Question",
+        "true_priority": "Low",
+        "pred_priority": "Medium",
+        "latency_ms": 0.6054
+      },
+      {
+        "id": "EVAL-051",
+        "true_category": "Delivery Issue",
+        "pred_category": "General Question",
+        "true_priority": "Medium",
+        "pred_priority": "Low",
+        "latency_ms": 1.5217
+      },
+      {
+        "id": "EVAL-052",
+        "true_category": "Technical Bug",
+        "pred_category": "Technical Bug",
+        "true_priority": "High",
+        "pred_priority": "High",
+        "latency_ms": 3.4467
+      },
+      {
+        "id": "EVAL-053",
+        "true_category": "Refund Request",
+        "pred_category": "Delivery Issue",
+        "true_priority": "Medium",
+        "pred_priority": "High",
+        "latency_ms": 1.4082
+      },
+      {
+        "id": "EVAL-054",
+        "true_category": "Payment Issue",
+        "pred_category": "Payment Issue",
+        "true_priority": "High",
+        "pred_priority": "High",
+        "latency_ms": 0.8024
+      },
+      {
+        "id": "EVAL-055",
+        "true_category": "Account Access",
+        "pred_category": "Account Access",
+        "true_priority": "Urgent",
+        "pred_priority": "Urgent",
+        "latency_ms": 0.68
+      },
+      {
+        "id": "EVAL-056",
+        "true_category": "General Question",
+        "pred_category": "General Question",
+        "true_priority": "Low",
+        "pred_priority": "Low",
+        "latency_ms": 0.854
+      },
+      {
+        "id": "EVAL-057",
+        "true_category": "Delivery Issue",
+        "pred_category": "Delivery Issue",
+        "true_priority": "Medium",
+        "pred_priority": "Medium",
+        "latency_ms": 0.8571
+      },
+      {
+        "id": "EVAL-058",
+        "true_category": "Account Access",
+        "pred_category": "Account Access",
+        "true_priority": "Urgent",
+        "pred_priority": "Urgent",
+        "latency_ms": 0.7498
+      },
+      {
+        "id": "EVAL-059",
+        "true_category": "Payment Issue",
+        "pred_category": "Payment Issue",
+        "true_priority": "High",
+        "pred_priority": "High",
+        "latency_ms": 0.9325
+      },
+      {
+        "id": "EVAL-060",
+        "true_category": "General Question",
+        "pred_category": "General Question",
+        "true_priority": "Low",
+        "pred_priority": "Low",
+        "latency_ms": 1.3091
+      }
+    ]
+  },
+  "llm": null
+}
