@@ -12,7 +12,12 @@ Both write `eval/results.json`. A live run makes 60 model calls. Tickets that fe
 | Engine | Category | Priority |
 | --- | ---: | ---: |
 | Keyword rules | 51 / 60 | 29 / 60 |
-| Live model | not run yet | not run yet |
+| `gpt-6-luna` (default) | 57 / 60 | 44 / 60 |
+| `gpt-6.1-terra` | 55 / 60 | 43 / 60 |
+
+Each model ran once, on December 23, 2026, and no call fell back to the rules. Differences of one or two tickets between the models are noise. `gpt-6-luna` is the default because it costs a tenth as much. `results.json` holds its answers.
+
+`gpt-6-luna` cited a policy on 35 tickets and escalated the other 25 because no quote could be verified. The six demo policies do not cover topics such as tax, SSO or warranty. On priority, it rated five refund requests High where the label is Medium. The prompt was not changed after these results.
 
 ## Priority labels
 
