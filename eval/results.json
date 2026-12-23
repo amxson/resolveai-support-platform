@@ -1,0 +1,1829 @@
+{
+  "run_at": "2026-12-23T21:45:57+00:00",
+  "rules": {
+    "tickets": 60,
+    "engines": {
+      "Deterministic": 60
+    },
+    "category_correct": 51,
+    "priority_correct": 29,
+    "tickets_with_a_cited_policy": 56,
+    "replies_passing_every_check": 60,
+    "median_ms": 0.0,
+    "predictions": [
+      {
+        "id": "EVAL-001",
+        "category": [
+          "Technical Bug",
+          "Technical Bug"
+        ],
+        "priority": [
+          "High",
+          "High"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-004",
+        "policy": "KB-004",
+        "reply": "Hi Sam,\n\nI'm sorry you ran into an error during checkout and saw unexpected payment activity. We're tracing the transaction logs and having billing inspect the payment state.\n\nI've flagged this case for specialist review before finalizing the resolution.\n\nPlease do not retry payment while the transaction state is being verified.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-002",
+        "category": [
+          "Technical Bug",
+          "Technical Bug"
+        ],
+        "priority": [
+          "Medium",
+          "High"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-004",
+        "policy": "KB-004",
+        "reply": "Hi Sam,\n\nI'm sorry you ran into an error during checkout and saw unexpected payment activity. We're tracing the transaction logs and having billing inspect the payment state.\n\nI've flagged this case for specialist review before finalizing the resolution.\n\nPlease do not retry payment while the transaction state is being verified.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-003",
+        "category": [
+          "Technical Bug",
+          "Technical Bug"
+        ],
+        "priority": [
+          "Medium",
+          "High"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-004",
+        "policy": "KB-004",
+        "reply": "Hi Sam,\n\nI'm sorry you're experiencing this technical error. We've routed the diagnostics to engineering. Per our Duplicate charges and checkout errors: Do not promise a reversal time or ask the customer to repeat payment while review is active.\n\nI've flagged this case for specialist review before finalizing the resolution.\n\nPlease do not retry payment while the transaction state is being verified.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-004",
+        "category": [
+          "Technical Bug",
+          "Technical Bug"
+        ],
+        "priority": [
+          "Urgent",
+          "Urgent"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-004",
+        "policy": "KB-004",
+        "reply": "Hi Sam,\n\nI'm sorry you're experiencing this technical error. We've routed the diagnostics to engineering. Per our Duplicate charges and checkout errors: Acknowledge the impact, collect the order reference, and route duplicate charges or failed confirmations to billing and engineering.\n\nI've flagged this case for specialist review before finalizing the resolution.\n\nPlease do not retry payment while the transaction state is being verified.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-005",
+        "category": [
+          "Technical Bug",
+          "Technical Bug"
+        ],
+        "priority": [
+          "High",
+          "High"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-004",
+        "policy": "KB-004",
+        "reply": "Hi Sam,\n\nI'm sorry you ran into an error during checkout and saw unexpected payment activity. We're tracing the transaction logs and having billing inspect the payment state.\n\nI've flagged this case for specialist review before finalizing the resolution.\n\nPlease do not retry payment while the transaction state is being verified.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-006",
+        "category": [
+          "Technical Bug",
+          "Technical Bug"
+        ],
+        "priority": [
+          "Medium",
+          "High"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-004",
+        "policy": "KB-004",
+        "reply": "Hi Sam,\n\nI'm sorry you're experiencing this technical error. We've routed the diagnostics to engineering. Per our Duplicate charges and checkout errors: Acknowledge the impact, collect the order reference, and route duplicate charges or failed confirmations to billing and engineering.\n\nI've flagged this case for specialist review before finalizing the resolution.\n\nPlease do not retry payment while the transaction state is being verified.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-007",
+        "category": [
+          "Technical Bug",
+          "Technical Bug"
+        ],
+        "priority": [
+          "Low",
+          "High"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-004",
+        "policy": "KB-004",
+        "reply": "Hi Sam,\n\nI'm sorry you're experiencing this technical error. We've routed the diagnostics to engineering. Per our Duplicate charges and checkout errors: Billing-safe response guidance for checkout and duplicate-charge reports.\n\nI've flagged this case for specialist review before finalizing the resolution.\n\nPlease do not retry payment while the transaction state is being verified.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-008",
+        "category": [
+          "Payment Issue",
+          "Payment Issue"
+        ],
+        "priority": [
+          "High",
+          "High"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-004",
+        "policy": "KB-004",
+        "reply": "Hi Sam,\n\nI'm sorry you ran into an error during checkout and saw unexpected payment activity. We're tracing the transaction logs and having billing inspect the payment state.\n\nI've flagged this case for specialist review before finalizing the resolution.\n\nPlease do not retry payment while the billing review is active.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-009",
+        "category": [
+          "Payment Issue",
+          "Payment Issue"
+        ],
+        "priority": [
+          "Medium",
+          "Low"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-002",
+        "policy": "KB-002",
+        "reply": "Hi Sam,\n\nI'm sorry you ran into an error during checkout and saw unexpected payment activity. We're tracing the transaction logs and having billing inspect the payment state.\n\nPlease do not retry payment while the billing review is active.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-010",
+        "category": [
+          "Payment Issue",
+          "Payment Issue"
+        ],
+        "priority": [
+          "High",
+          "High"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-006",
+        "policy": "KB-006",
+        "reply": "Hi Sam,\n\nI'm sorry you ran into an error during checkout and saw unexpected payment activity. We're tracing the transaction logs and having billing inspect the payment state.\n\nI've flagged this case for specialist review before finalizing the resolution.\n\nPlease do not retry payment while the billing review is active.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-011",
+        "category": [
+          "Payment Issue",
+          "Payment Issue"
+        ],
+        "priority": [
+          "High",
+          "Medium"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-002",
+        "policy": "KB-002",
+        "reply": "Hi Sam,\n\nI'm sorry you ran into an error during checkout and saw unexpected payment activity. We're tracing the transaction logs and having billing inspect the payment state.\n\nPlease do not retry payment while the billing review is active.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-012",
+        "category": [
+          "Payment Issue",
+          "Payment Issue"
+        ],
+        "priority": [
+          "High",
+          "Low"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-003",
+        "policy": "KB-003",
+        "reply": "Hi Sam,\n\nI'm sorry you ran into an error during checkout and saw unexpected payment activity. We're tracing the transaction logs and having billing inspect the payment state.\n\nPlease do not retry payment while the billing review is active.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-013",
+        "category": [
+          "Payment Issue",
+          "Payment Issue"
+        ],
+        "priority": [
+          "High",
+          "Low"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-003",
+        "policy": "KB-003",
+        "reply": "Hi Sam,\n\nI'm sorry you ran into an error during checkout and saw unexpected payment activity. We're tracing the transaction logs and having billing inspect the payment state.\n\nPlease do not retry payment while the billing review is active.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-014",
+        "category": [
+          "Payment Issue",
+          "Payment Issue"
+        ],
+        "priority": [
+          "High",
+          "Low"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-002",
+        "policy": "KB-002",
+        "reply": "Hi Sam,\n\nI'm sorry you ran into an error during checkout and saw unexpected payment activity. We're tracing the transaction logs and having billing inspect the payment state.\n\nPlease do not retry payment while the billing review is active.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-015",
+        "category": [
+          "Refund Request",
+          "Refund Request"
+        ],
+        "priority": [
+          "Medium",
+          "Medium"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-002",
+        "policy": "KB-002",
+        "reply": "Hi Sam,\n\nThanks for reaching out about a return and refund. Items returned unopened within 30 days are eligible for review back to your original payment method. Please confirm your order number if it isn't already attached.\n\nWe'll confirm the verified next step as soon as review is complete.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-016",
+        "category": [
+          "Refund Request",
+          "Payment Issue"
+        ],
+        "priority": [
+          "Medium",
+          "Low"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-002",
+        "policy": "KB-002",
+        "reply": "Hi Sam,\n\nI'm sorry you ran into an error during checkout and saw unexpected payment activity. We're tracing the transaction logs and having billing inspect the payment state.\n\nPlease do not retry payment while the billing review is active.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-017",
+        "category": [
+          "Refund Request",
+          "Refund Request"
+        ],
+        "priority": [
+          "High",
+          "Medium"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-002",
+        "policy": "KB-002",
+        "reply": "Hi Sam,\n\nI'm sorry your order is delayed and that you haven't received a clear update. We're checking the latest carrier scan and reviewing the refund options available for your order.\n\nWe'll confirm the verified next step as soon as review is complete.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-018",
+        "category": [
+          "Refund Request",
+          "Refund Request"
+        ],
+        "priority": [
+          "Medium",
+          "High"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-002",
+        "policy": "KB-002",
+        "reply": "Hi Sam,\n\nThanks for reaching out about a return and refund. Items returned unopened within 30 days are eligible for review back to your original payment method. Please confirm your order number if it isn't already attached.\n\nWe'll confirm the verified next step as soon as review is complete.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-019",
+        "category": [
+          "Refund Request",
+          "Refund Request"
+        ],
+        "priority": [
+          "Medium",
+          "Medium"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-002",
+        "policy": "KB-002",
+        "reply": "Hi Sam,\n\nThanks for reaching out about a return and refund. We're reviewing your order eligibility under our return policy and will route any approved refund back to your original payment method.\n\nWe'll confirm the verified next step as soon as review is complete.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-020",
+        "category": [
+          "Refund Request",
+          "Refund Request"
+        ],
+        "priority": [
+          "Medium",
+          "Medium"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-002",
+        "policy": "KB-002",
+        "reply": "Hi Sam,\n\nThanks for reaching out about a return and refund. We're reviewing your order eligibility under our return policy and will route any approved refund back to your original payment method.\n\nWe'll confirm the verified next step as soon as review is complete.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-021",
+        "category": [
+          "Refund Request",
+          "Refund Request"
+        ],
+        "priority": [
+          "Medium",
+          "Medium"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-002",
+        "policy": "KB-002",
+        "reply": "Hi Sam,\n\nThanks for reaching out about a return and refund. We're reviewing your order eligibility under our return policy and will route any approved refund back to your original payment method.\n\nWe'll confirm the verified next step as soon as review is complete.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-022",
+        "category": [
+          "Account Access",
+          "Account Access"
+        ],
+        "priority": [
+          "Urgent",
+          "Urgent"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-003",
+        "policy": "KB-003",
+        "reply": "Hi Sam,\n\nI'm sorry the reset email hasn't reached you and that you're locked out. Please check spam or junk, verify you're using your primary account email, wait ten minutes, and try once more while we check delivery logs.\n\nI've flagged this case for specialist review before finalizing the resolution.\n\nFor your security, please never reply with your password or verification codes.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-023",
+        "category": [
+          "Account Access",
+          "Account Access"
+        ],
+        "priority": [
+          "High",
+          "Medium"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-003",
+        "policy": "KB-003",
+        "reply": "Hi Sam,\n\nI'm sorry the reset email hasn't reached you and that you're locked out. Please check spam or junk, verify you're using your primary account email, wait ten minutes, and try once more while we check delivery logs.\n\nFor your security, please never reply with your password or verification codes.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-024",
+        "category": [
+          "Account Access",
+          "Account Access"
+        ],
+        "priority": [
+          "High",
+          "Low"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-003",
+        "policy": "KB-003",
+        "reply": "Hi Sam,\n\nI'm sorry the reset email hasn't reached you and that you're locked out. Please check spam or junk, verify you're using your primary account email, wait ten minutes, and try once more while we check delivery logs.\n\nFor your security, please never reply with your password or verification codes.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-025",
+        "category": [
+          "Account Access",
+          "Account Access"
+        ],
+        "priority": [
+          "High",
+          "Low"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-003",
+        "policy": "KB-003",
+        "reply": "Hi Sam,\n\nI'm sorry the reset email hasn't reached you and that you're locked out. Please check spam or junk, verify you're using your primary account email, wait ten minutes, and try once more while we check delivery logs.\n\nFor your security, please never reply with your password or verification codes.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-026",
+        "category": [
+          "Account Access",
+          "Account Access"
+        ],
+        "priority": [
+          "High",
+          "Low"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-003",
+        "policy": "KB-003",
+        "reply": "Hi Sam,\n\nI'm sorry the reset email hasn't reached you and that you're locked out. Please check spam or junk, verify you're using your primary account email, wait ten minutes, and try once more while we check delivery logs.\n\nFor your security, please never reply with your password or verification codes.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-027",
+        "category": [
+          "Account Access",
+          "Account Access"
+        ],
+        "priority": [
+          "Urgent",
+          "Urgent"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-003",
+        "policy": "KB-003",
+        "reply": "Hi Sam,\n\nI'm sorry the reset email hasn't reached you and that you're locked out. Please check spam or junk, verify you're using your primary account email, wait ten minutes, and try once more while we check delivery logs.\n\nI've flagged this case for specialist review before finalizing the resolution.\n\nFor your security, please never reply with your password or verification codes.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-028",
+        "category": [
+          "Account Access",
+          "Account Access"
+        ],
+        "priority": [
+          "Medium",
+          "Low"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-003",
+        "policy": "KB-003",
+        "reply": "Hi Sam,\n\nI'm sorry the reset email hasn't reached you and that you're locked out. Please check spam or junk, verify you're using your primary account email, wait ten minutes, and try once more while we check delivery logs.\n\nFor your security, please never reply with your password or verification codes.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-029",
+        "category": [
+          "Damaged Product",
+          "Damaged Product"
+        ],
+        "priority": [
+          "High",
+          "Urgent"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-005",
+        "policy": "KB-005",
+        "reply": "Hi Sam,\n\nI'm sorry your order arrived damaged. Please keep the original packaging and share photos of the damage if you haven't already so we can arrange a replacement or refund.\n\nI've flagged this case for specialist review before finalizing the resolution.\n\nWe'll confirm the verified next step as soon as review is complete.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-030",
+        "category": [
+          "Damaged Product",
+          "General Question"
+        ],
+        "priority": [
+          "Medium",
+          "Low"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 no strong policy match",
+        "policy": null,
+        "reply": "Hi Sam,\n\nThanks for contacting support. We're reviewing the details you shared and preparing the next steps.\n\nWe'll confirm the verified next step as soon as review is complete.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-031",
+        "category": [
+          "Damaged Product",
+          "Damaged Product"
+        ],
+        "priority": [
+          "Medium",
+          "Low"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-005",
+        "policy": "KB-005",
+        "reply": "Hi Sam,\n\nI'm sorry your order arrived damaged. Please keep the original packaging and share photos of the damage if you haven't already so we can arrange a replacement or refund.\n\nWe'll confirm the verified next step as soon as review is complete.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-032",
+        "category": [
+          "Damaged Product",
+          "Damaged Product"
+        ],
+        "priority": [
+          "Medium",
+          "Low"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-001",
+        "policy": "KB-001",
+        "reply": "Hi Sam,\n\nI'm sorry your order arrived damaged. Please keep the original packaging and share photos of the damage if you haven't already so we can arrange a replacement or refund.\n\nWe'll confirm the verified next step as soon as review is complete.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-033",
+        "category": [
+          "Damaged Product",
+          "Damaged Product"
+        ],
+        "priority": [
+          "Medium",
+          "Low"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-005",
+        "policy": "KB-005",
+        "reply": "Hi Sam,\n\nI'm sorry your order arrived damaged. Please keep the original packaging and share photos of the damage if you haven't already so we can arrange a replacement or refund.\n\nWe'll confirm the verified next step as soon as review is complete.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-034",
+        "category": [
+          "Damaged Product",
+          "Damaged Product"
+        ],
+        "priority": [
+          "Medium",
+          "Low"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-002",
+        "policy": "KB-002",
+        "reply": "Hi Sam,\n\nI'm sorry your order arrived damaged. Please keep the original packaging and share photos of the damage if you haven't already so we can arrange a replacement or refund.\n\nWe'll confirm the verified next step as soon as review is complete.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-035",
+        "category": [
+          "Damaged Product",
+          "General Question"
+        ],
+        "priority": [
+          "Medium",
+          "Low"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 no strong policy match",
+        "policy": null,
+        "reply": "Hi Sam,\n\nThanks for contacting support. We're reviewing the details you shared and preparing the next steps.\n\nWe'll confirm the verified next step as soon as review is complete.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-036",
+        "category": [
+          "Delivery Issue",
+          "Delivery Issue"
+        ],
+        "priority": [
+          "Medium",
+          "High"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-001",
+        "policy": "KB-001",
+        "reply": "Hi Sam,\n\nI'm sorry your shipment is delayed and that tracking has stalled. We're initiating a carrier check and reviewing the shipment status with our fulfillment team.\n\nI've flagged this case for specialist review before finalizing the resolution.\n\nWe won't promise a new delivery date until the carrier scan is confirmed.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-037",
+        "category": [
+          "Delivery Issue",
+          "Delivery Issue"
+        ],
+        "priority": [
+          "High",
+          "Medium"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-001",
+        "policy": "KB-001",
+        "reply": "Hi Sam,\n\nI'm sorry your shipment is delayed and that tracking has stalled. We're initiating a carrier check and reviewing the shipment status with our fulfillment team.\n\nWe won't promise a new delivery date until the carrier scan is confirmed.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-038",
+        "category": [
+          "Delivery Issue",
+          "Delivery Issue"
+        ],
+        "priority": [
+          "High",
+          "Medium"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-001",
+        "policy": "KB-001",
+        "reply": "Hi Sam,\n\nI'm sorry your shipment is delayed and that tracking has stalled. We're initiating a carrier check and reviewing the shipment status with our fulfillment team.\n\nWe won't promise a new delivery date until the carrier scan is confirmed.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-039",
+        "category": [
+          "Delivery Issue",
+          "Delivery Issue"
+        ],
+        "priority": [
+          "Medium",
+          "Medium"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-001",
+        "policy": "KB-001",
+        "reply": "Hi Sam,\n\nI'm sorry your shipment is delayed and that tracking has stalled. We're initiating a carrier check and reviewing the shipment status with our fulfillment team.\n\nWe won't promise a new delivery date until the carrier scan is confirmed.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-040",
+        "category": [
+          "Delivery Issue",
+          "Delivery Issue"
+        ],
+        "priority": [
+          "Medium",
+          "Medium"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-001",
+        "policy": "KB-001",
+        "reply": "Hi Sam,\n\nI'm sorry your shipment is delayed and that tracking has stalled. We're initiating a carrier check and reviewing the shipment status with our fulfillment team.\n\nWe won't promise a new delivery date until the carrier scan is confirmed.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-041",
+        "category": [
+          "Delivery Issue",
+          "Delivery Issue"
+        ],
+        "priority": [
+          "High",
+          "High"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-001",
+        "policy": "KB-001",
+        "reply": "Hi Sam,\n\nI'm sorry your shipment is delayed and that tracking has stalled. We're initiating a carrier check and reviewing the shipment status with our fulfillment team.\n\nI've flagged this case for specialist review before finalizing the resolution.\n\nWe won't promise a new delivery date until the carrier scan is confirmed.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-042",
+        "category": [
+          "Delivery Issue",
+          "Delivery Issue"
+        ],
+        "priority": [
+          "Medium",
+          "Medium"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-001",
+        "policy": "KB-001",
+        "reply": "Hi Sam,\n\nI'm sorry your shipment is delayed and that tracking has stalled. We're initiating a carrier check and reviewing the shipment status with our fulfillment team.\n\nWe won't promise a new delivery date until the carrier scan is confirmed.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-043",
+        "category": [
+          "Pricing Question",
+          "Pricing Question"
+        ],
+        "priority": [
+          "Low",
+          "Low"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-006",
+        "policy": "KB-006",
+        "reply": "Hi Sam,\n\nThanks for reaching out about our plans and team options. A specialist is reviewing your team requirements to confirm exact plan features and billing terms without guesswork.\n\nWe'll confirm the verified next step as soon as review is complete.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-044",
+        "category": [
+          "Pricing Question",
+          "Pricing Question"
+        ],
+        "priority": [
+          "Low",
+          "Low"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-006",
+        "policy": "KB-006",
+        "reply": "Hi Sam,\n\nThanks for reaching out about our plans and team options. We're reviewing your plan question against our current tier documentation and will confirm the exact details.\n\nWe'll confirm the verified next step as soon as review is complete.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-045",
+        "category": [
+          "Pricing Question",
+          "Pricing Question"
+        ],
+        "priority": [
+          "Low",
+          "Low"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-006",
+        "policy": "KB-006",
+        "reply": "Hi Sam,\n\nThanks for reaching out about our plans and team options. We're reviewing your plan question against our current tier documentation and will confirm the exact details.\n\nWe'll confirm the verified next step as soon as review is complete.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-046",
+        "category": [
+          "Pricing Question",
+          "Pricing Question"
+        ],
+        "priority": [
+          "Low",
+          "Low"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-006",
+        "policy": "KB-006",
+        "reply": "Hi Sam,\n\nThanks for reaching out about our plans and team options. A specialist is reviewing your team requirements to confirm exact plan features and billing terms without guesswork.\n\nWe'll confirm the verified next step as soon as review is complete.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-047",
+        "category": [
+          "Pricing Question",
+          "Pricing Question"
+        ],
+        "priority": [
+          "Low",
+          "Low"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-006",
+        "policy": "KB-006",
+        "reply": "Hi Sam,\n\nThanks for reaching out about our plans and team options. We're reviewing your plan question against our current tier documentation and will confirm the exact details.\n\nWe'll confirm the verified next step as soon as review is complete.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-048",
+        "category": [
+          "General Question",
+          "General Question"
+        ],
+        "priority": [
+          "Low",
+          "Low"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 no strong policy match",
+        "policy": null,
+        "reply": "Hi Sam,\n\nThanks for contacting support. We're reviewing the details you shared and preparing the next steps.\n\nWe'll confirm the verified next step as soon as review is complete.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-049",
+        "category": [
+          "General Question",
+          "Account Access"
+        ],
+        "priority": [
+          "Low",
+          "Low"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-003",
+        "policy": "KB-003",
+        "reply": "Hi Sam,\n\nI'm sorry the reset email hasn't reached you and that you're locked out. Please check spam or junk, verify you're using your primary account email, wait ten minutes, and try once more while we check delivery logs.\n\nFor your security, please never reply with your password or verification codes.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-050",
+        "category": [
+          "General Question",
+          "Payment Issue"
+        ],
+        "priority": [
+          "Low",
+          "Medium"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-003",
+        "policy": "KB-003",
+        "reply": "Hi Sam,\n\nI'm sorry you ran into an error during checkout and saw unexpected payment activity. We're tracing the transaction logs and having billing inspect the payment state.\n\nPlease do not retry payment while the billing review is active.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-051",
+        "category": [
+          "Delivery Issue",
+          "General Question"
+        ],
+        "priority": [
+          "Medium",
+          "Low"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 no strong policy match",
+        "policy": null,
+        "reply": "Hi Sam,\n\nThanks for contacting support. We're reviewing the details you shared and preparing the next steps.\n\nWe'll confirm the verified next step as soon as review is complete.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-052",
+        "category": [
+          "Technical Bug",
+          "Technical Bug"
+        ],
+        "priority": [
+          "High",
+          "High"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-004",
+        "policy": "KB-004",
+        "reply": "Hi Sam,\n\nI'm sorry you ran into an error during checkout and saw unexpected payment activity. We're tracing the transaction logs and having billing inspect the payment state.\n\nI've flagged this case for specialist review before finalizing the resolution.\n\nPlease do not retry payment while the transaction state is being verified.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-053",
+        "category": [
+          "Refund Request",
+          "Delivery Issue"
+        ],
+        "priority": [
+          "Medium",
+          "High"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-001",
+        "policy": "KB-001",
+        "reply": "Hi Sam,\n\nI'm sorry your shipment is delayed and that tracking has stalled. We're initiating a carrier check and reviewing the shipment status with our fulfillment team.\n\nI've flagged this case for specialist review before finalizing the resolution.\n\nWe won't promise a new delivery date until the carrier scan is confirmed.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-054",
+        "category": [
+          "Payment Issue",
+          "Payment Issue"
+        ],
+        "priority": [
+          "High",
+          "High"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-002",
+        "policy": "KB-002",
+        "reply": "Hi Sam,\n\nI'm sorry you ran into an error during checkout and saw unexpected payment activity. We're tracing the transaction logs and having billing inspect the payment state.\n\nI've flagged this case for specialist review before finalizing the resolution.\n\nPlease do not retry payment while the billing review is active.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-055",
+        "category": [
+          "Account Access",
+          "Account Access"
+        ],
+        "priority": [
+          "Urgent",
+          "Urgent"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-003",
+        "policy": "KB-003",
+        "reply": "Hi Sam,\n\nI'm sorry the reset email hasn't reached you and that you're locked out. Please check spam or junk, verify you're using your primary account email, wait ten minutes, and try once more while we check delivery logs.\n\nI've flagged this case for specialist review before finalizing the resolution.\n\nFor your security, please never reply with your password or verification codes.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-056",
+        "category": [
+          "General Question",
+          "Payment Issue"
+        ],
+        "priority": [
+          "Low",
+          "Medium"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-002",
+        "policy": "KB-002",
+        "reply": "Hi Sam,\n\nI'm sorry you ran into an error during checkout and saw unexpected payment activity. We're tracing the transaction logs and having billing inspect the payment state.\n\nPlease do not retry payment while the billing review is active.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-057",
+        "category": [
+          "Delivery Issue",
+          "Delivery Issue"
+        ],
+        "priority": [
+          "Medium",
+          "Medium"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-001",
+        "policy": "KB-001",
+        "reply": "Hi Sam,\n\nI'm sorry your shipment is delayed and that tracking has stalled. We're initiating a carrier check and reviewing the shipment status with our fulfillment team.\n\nWe won't promise a new delivery date until the carrier scan is confirmed.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-058",
+        "category": [
+          "Account Access",
+          "Account Access"
+        ],
+        "priority": [
+          "Urgent",
+          "Urgent"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-003",
+        "policy": "KB-003",
+        "reply": "Hi Sam,\n\nI'm sorry the reset email hasn't reached you and that you're locked out. Please check spam or junk, verify you're using your primary account email, wait ten minutes, and try once more while we check delivery logs.\n\nI've flagged this case for specialist review before finalizing the resolution.\n\nFor your security, please never reply with your password or verification codes.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-059",
+        "category": [
+          "Payment Issue",
+          "Payment Issue"
+        ],
+        "priority": [
+          "High",
+          "High"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-004",
+        "policy": "KB-004",
+        "reply": "Hi Sam,\n\nI'm sorry you ran into an error during checkout and saw unexpected payment activity. We're tracing the transaction logs and having billing inspect the payment state.\n\nI've flagged this case for specialist review before finalizing the resolution.\n\nPlease do not retry payment while the billing review is active.\n\nBest,\nSupport Team"
+      },
+      {
+        "id": "EVAL-060",
+        "category": [
+          "General Question",
+          "Pricing Question"
+        ],
+        "priority": [
+          "Low",
+          "Low"
+        ],
+        "engine": "Deterministic",
+        "note": "Keyword rules finished in 0 ms \u00b7 matched KB-006",
+        "policy": "KB-006",
+        "reply": "Hi Sam,\n\nThanks for reaching out about our plans and team options. We're reviewing your plan question against our current tier documentation and will confirm the exact details.\n\nWe'll confirm the verified next step as soon as review is complete.\n\nBest,\nSupport Team"
+      }
+    ]
+  },
+  "live": {
+    "tickets": 60,
+    "engines": {
+      "gpt-6-luna": 60
+    },
+    "category_correct": 57,
+    "priority_correct": 44,
+    "tickets_with_a_cited_policy": 35,
+    "replies_passing_every_check": 60,
+    "median_ms": 2222.5,
+    "predictions": [
+      {
+        "id": "EVAL-001",
+        "category": [
+          "Technical Bug",
+          "Technical Bug"
+        ],
+        "priority": [
+          "High",
+          "High"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 2853 ms \u00b7 cited KB-004",
+        "policy": "KB-004",
+        "reply": "Hi Sam, I\u2019m sorry the app crashes when you confirm checkout and resets your cart. Could you share the order reference so the failed confirmation can be routed to engineering? Please don\u2019t repeat payment while the issue is under review.\n\nSupport Team"
+      },
+      {
+        "id": "EVAL-002",
+        "category": [
+          "Technical Bug",
+          "Technical Bug"
+        ],
+        "priority": [
+          "Medium",
+          "Medium"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 2562 ms \u00b7 no verified policy",
+        "policy": null,
+        "reply": "Hi Sam, sorry the CSV export is failing with a 500 error and no file downloads. A person will look into it.\n\nSupport Team"
+      },
+      {
+        "id": "EVAL-003",
+        "category": [
+          "Technical Bug",
+          "Technical Bug"
+        ],
+        "priority": [
+          "Medium",
+          "Medium"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 1708 ms \u00b7 no verified policy",
+        "policy": null,
+        "reply": "Hi Sam, a person on our team will look into the date range filter freezing Safari 18. Support Team"
+      },
+      {
+        "id": "EVAL-004",
+        "category": [
+          "Technical Bug",
+          "Technical Bug"
+        ],
+        "priority": [
+          "Urgent",
+          "Urgent"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 2038 ms \u00b7 no verified policy",
+        "policy": null,
+        "reply": "Hi Sam,\n\nI\u2019m sorry your order webhook has been failing with timeouts. A person will look into this urgently.\n\nSupport Team"
+      },
+      {
+        "id": "EVAL-005",
+        "category": [
+          "Technical Bug",
+          "Technical Bug"
+        ],
+        "priority": [
+          "High",
+          "High"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 3079 ms \u00b7 no verified policy",
+        "policy": null,
+        "reply": "Hi Sam, I\u2019m sorry you\u2019re encountering a blank screen and JavaScript error during checkout. A person will look into it.\n\nSupport Team"
+      },
+      {
+        "id": "EVAL-006",
+        "category": [
+          "Technical Bug",
+          "Technical Bug"
+        ],
+        "priority": [
+          "Medium",
+          "Medium"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 1643 ms \u00b7 no verified policy",
+        "policy": null,
+        "reply": "Hi Sam, sorry you're having trouble downloading your receipt. A person will look into the server error affecting both Chrome and Firefox. Support Team"
+      },
+      {
+        "id": "EVAL-007",
+        "category": [
+          "Technical Bug",
+          "Technical Bug"
+        ],
+        "priority": [
+          "Low",
+          "Low"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 1649 ms \u00b7 no verified policy",
+        "policy": null,
+        "reply": "Hi Sam, a person will look into why the email-alert toggle switches back on after you refresh. Support Team"
+      },
+      {
+        "id": "EVAL-008",
+        "category": [
+          "Payment Issue",
+          "Payment Issue"
+        ],
+        "priority": [
+          "High",
+          "High"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 2049 ms \u00b7 cited KB-004",
+        "policy": "KB-004",
+        "reply": "Hi Sam, I\u2019m sorry for the concern caused by the duplicate charge. I\u2019ll route order 88214 to billing and engineering for review. I can\u2019t promise a reversal time, but the team will review the extra payment. Support Team"
+      },
+      {
+        "id": "EVAL-009",
+        "category": [
+          "Payment Issue",
+          "Payment Issue"
+        ],
+        "priority": [
+          "Medium",
+          "Medium"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 1977 ms \u00b7 no verified policy",
+        "policy": null,
+        "reply": "Hi Sam, I\u2019m sorry your active debit card is being declined. A person will look into this. Support Team"
+      },
+      {
+        "id": "EVAL-010",
+        "category": [
+          "Payment Issue",
+          "Payment Issue"
+        ],
+        "priority": [
+          "High",
+          "High"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 2239 ms \u00b7 no verified policy",
+        "policy": null,
+        "reply": "Hi Sam, a person will look into the charge after your move to the Starter tier and follow up with you.\n\nSupport Team"
+      },
+      {
+        "id": "EVAL-011",
+        "category": [
+          "Payment Issue",
+          "Payment Issue"
+        ],
+        "priority": [
+          "High",
+          "High"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 1833 ms \u00b7 no verified policy",
+        "policy": null,
+        "reply": "Hi Sam, a person on our team will look into the failed renewal payment and how you can clear the balance before service pauses. Support Team"
+      },
+      {
+        "id": "EVAL-012",
+        "category": [
+          "Payment Issue",
+          "Payment Issue"
+        ],
+        "priority": [
+          "High",
+          "High"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 2185 ms \u00b7 cited KB-004",
+        "policy": "KB-004",
+        "reply": "Hi Sam, I\u2019m sorry for the concern caused by the pending double charge. Could you share the order reference so we can route this to billing and engineering for review? Please don\u2019t repeat the payment while it\u2019s being reviewed.\n\nSupport Team"
+      },
+      {
+        "id": "EVAL-013",
+        "category": [
+          "Payment Issue",
+          "Payment Issue"
+        ],
+        "priority": [
+          "High",
+          "High"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 1670 ms \u00b7 no verified policy",
+        "policy": null,
+        "reply": "Hi Sam, I\u2019m sorry VAT was included twice on your monthly bill. A person will look into this for you.\n\nSupport Team"
+      },
+      {
+        "id": "EVAL-014",
+        "category": [
+          "Payment Issue",
+          "Payment Issue"
+        ],
+        "priority": [
+          "High",
+          "High"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 3618 ms \u00b7 cited KB-004",
+        "policy": "KB-004",
+        "reply": "Hi Sam, I\u2019m sorry your payment has been stuck in processing while the order still shows unpaid. Please share your order reference so we can route this payment confirmation issue to billing and engineering for review.\n\nSupport Team"
+      },
+      {
+        "id": "EVAL-015",
+        "category": [
+          "Refund Request",
+          "Refund Request"
+        ],
+        "priority": [
+          "Medium",
+          "Medium"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 2582 ms \u00b7 cited KB-002",
+        "policy": "KB-002",
+        "reply": "Hi Sam, unopened items can usually be refunded within 30 days of delivery. Please share your order number so we can check eligibility. Approved refunds are routed to the original payment method.\n\nSupport Team"
+      },
+      {
+        "id": "EVAL-016",
+        "category": [
+          "Refund Request",
+          "Refund Request"
+        ],
+        "priority": [
+          "Medium",
+          "High"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 1598 ms \u00b7 no verified policy",
+        "policy": null,
+        "reply": "Hi Sam, A person will look into your request for a refund to the original payment method. Support Team"
+      },
+      {
+        "id": "EVAL-017",
+        "category": [
+          "Refund Request",
+          "Refund Request"
+        ],
+        "priority": [
+          "High",
+          "High"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 2868 ms \u00b7 no verified policy",
+        "policy": null,
+        "reply": "Hi Sam, I\u2019m sorry your refund hasn\u2019t arrived. A person will look into the status of your return and refund. Support Team"
+      },
+      {
+        "id": "EVAL-018",
+        "category": [
+          "Refund Request",
+          "Refund Request"
+        ],
+        "priority": [
+          "Medium",
+          "High"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 2616 ms \u00b7 cited KB-002",
+        "policy": "KB-002",
+        "reply": "Hi Sam, unopened items can usually be refunded within 30 days of delivery. Please share the order number so we can check the return eligibility. Any approved refund would be routed to the original payment method.\n\nSupport Team"
+      },
+      {
+        "id": "EVAL-019",
+        "category": [
+          "Refund Request",
+          "Refund Request"
+        ],
+        "priority": [
+          "Medium",
+          "High"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 1877 ms \u00b7 no verified policy",
+        "policy": null,
+        "reply": "Hi Sam, I\u2019m sorry the travel case was missing from your bundle. A person will look into your request for a partial refund. Support Team"
+      },
+      {
+        "id": "EVAL-020",
+        "category": [
+          "Refund Request",
+          "Refund Request"
+        ],
+        "priority": [
+          "Medium",
+          "High"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 1884 ms \u00b7 cited KB-002",
+        "policy": "KB-002",
+        "reply": "Hi Sam, your request to cancel order 44910 and refund the payment requires specialist review. A person will look into it. Support Team"
+      },
+      {
+        "id": "EVAL-021",
+        "category": [
+          "Refund Request",
+          "Refund Request"
+        ],
+        "priority": [
+          "Medium",
+          "High"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 3285 ms \u00b7 cited KB-002",
+        "policy": "KB-002",
+        "reply": "Hi Sam, thanks for letting us know the warehouse received your returned jacket. Our policy doesn\u2019t specify when a refund will appear on your statement, so a person will look into it and follow up. Support Team"
+      },
+      {
+        "id": "EVAL-022",
+        "category": [
+          "Account Access",
+          "Account Access"
+        ],
+        "priority": [
+          "Urgent",
+          "Urgent"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 2204 ms \u00b7 cited KB-003",
+        "policy": "KB-003",
+        "reply": "Hi Sam, I\u2019m sorry you\u2019re locked out before your demo. Since repeated attempts have locked the account, I\u2019ll escalate this for a person to review. Please don\u2019t share your password or any verification codes. \u2014 Support Team"
+      },
+      {
+        "id": "EVAL-023",
+        "category": [
+          "Account Access",
+          "Account Access"
+        ],
+        "priority": [
+          "High",
+          "High"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 1755 ms \u00b7 cited KB-003",
+        "policy": "KB-003",
+        "reply": "Hi Sam, I\u2019m sorry the reset emails haven\u2019t arrived. Since you\u2019ve already checked spam and tried several times, a person will look into this. Support Team"
+      },
+      {
+        "id": "EVAL-024",
+        "category": [
+          "Account Access",
+          "Account Access"
+        ],
+        "priority": [
+          "High",
+          "High"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 1702 ms \u00b7 no verified policy",
+        "policy": null,
+        "reply": "Hi Sam, I\u2019m sorry your authenticator codes aren\u2019t working. A support specialist will look into this login issue. Support Team"
+      },
+      {
+        "id": "EVAL-025",
+        "category": [
+          "Account Access",
+          "Account Access"
+        ],
+        "priority": [
+          "High",
+          "High"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 2330 ms \u00b7 cited KB-003",
+        "policy": "KB-003",
+        "reply": "Hi Sam,\n\nPlease check your spam folder, wait ten minutes, and try again using the email associated with your account. If reset emails never arrive or repeated attempts lock your account, let us know so we can escalate this for review.\n\nSupport Team"
+      },
+      {
+        "id": "EVAL-026",
+        "category": [
+          "Account Access",
+          "Account Access"
+        ],
+        "priority": [
+          "High",
+          "High"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 1445 ms \u00b7 no verified policy",
+        "policy": null,
+        "reply": "Hi Sam,\n\nA person will look into the Google SSO login loop affecting your new hire.\n\nSupport Team"
+      },
+      {
+        "id": "EVAL-027",
+        "category": [
+          "Account Access",
+          "Account Access"
+        ],
+        "priority": [
+          "Urgent",
+          "High"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 2603 ms \u00b7 cited KB-003",
+        "policy": "KB-003",
+        "reply": "Hi Sam, check the spam folder for the reset email, wait ten minutes, and retry using the account email. If reset emails never arrive, repeated attempts lock the account, or you suspect the account was compromised, let us know so we can escalate this. Please don\u2019t share any password or one-time verification code.\n\nSupport Team"
+      },
+      {
+        "id": "EVAL-028",
+        "category": [
+          "Account Access",
+          "Technical Bug"
+        ],
+        "priority": [
+          "Medium",
+          "Medium"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 1449 ms \u00b7 no verified policy",
+        "policy": null,
+        "reply": "Hi Sam, I\u2019m sorry you\u2019re being logged out while editing drafts. A person will look into the repeated session expirations. Support Team"
+      },
+      {
+        "id": "EVAL-029",
+        "category": [
+          "Damaged Product",
+          "Damaged Product"
+        ],
+        "priority": [
+          "High",
+          "High"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 2203 ms \u00b7 cited KB-005",
+        "policy": "KB-005",
+        "reply": "Hi Sam, I\u2019m sorry the carafe arrived shattered and created a safety hazard. Please keep the packaging and send photos of the damage if you haven\u2019t already. Once the damage is confirmed, a replacement or refund may be offered. We\u2019ll escalate the safety concern for review.\n\nSupport Team"
+      },
+      {
+        "id": "EVAL-030",
+        "category": [
+          "Damaged Product",
+          "Damaged Product"
+        ],
+        "priority": [
+          "Medium",
+          "Medium"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 1888 ms \u00b7 cited KB-005",
+        "policy": "KB-005",
+        "reply": "Hi Sam, I\u2019m sorry your monitor arrived damaged. Please keep the packaging and send us photos of the bent stand and the scratch across the back panel. Once the damage is confirmed, we can offer a replacement or refund.\n\nSupport Team"
+      },
+      {
+        "id": "EVAL-031",
+        "category": [
+          "Damaged Product",
+          "Damaged Product"
+        ],
+        "priority": [
+          "Medium",
+          "Medium"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 2199 ms \u00b7 cited KB-005",
+        "policy": "KB-005",
+        "reply": "Hi Sam,\n\nI\u2019m sorry the backpack arrived with a broken zipper. Please keep the packaging and send us photos showing the damage. Once it\u2019s confirmed, we can offer a replacement or refund.\n\nSupport Team"
+      },
+      {
+        "id": "EVAL-032",
+        "category": [
+          "Damaged Product",
+          "Damaged Product"
+        ],
+        "priority": [
+          "Medium",
+          "Medium"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 1973 ms \u00b7 cited KB-005",
+        "policy": "KB-005",
+        "reply": "Hi Sam, I\u2019m sorry that two mugs arrived cracked. Please keep the packaging and send us photos of the damaged mugs if you haven\u2019t already. Once the damage is confirmed, we can offer a replacement or refund.\n\nSupport Team"
+      },
+      {
+        "id": "EVAL-033",
+        "category": [
+          "Damaged Product",
+          "Damaged Product"
+        ],
+        "priority": [
+          "Medium",
+          "Medium"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 3429 ms \u00b7 cited KB-005",
+        "policy": "KB-005",
+        "reply": "Hi Sam, I\u2019m sorry your speaker arrived with a crushed grille and rattles when turned on. Please keep the packaging and send us photos of the damage. Once the damage is confirmed, we can offer a replacement or refund.\n\nSupport Team"
+      },
+      {
+        "id": "EVAL-034",
+        "category": [
+          "Damaged Product",
+          "Damaged Product"
+        ],
+        "priority": [
+          "Medium",
+          "Medium"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 1811 ms \u00b7 cited KB-005",
+        "policy": "KB-005",
+        "reply": "Hi Sam, I\u2019m sorry the bottle arrived broken and leaked onto the other items. Please keep the packaging and send us photos of the damage. Once it\u2019s confirmed, we can offer a replacement or refund.\n\nSupport Team"
+      },
+      {
+        "id": "EVAL-035",
+        "category": [
+          "Damaged Product",
+          "Damaged Product"
+        ],
+        "priority": [
+          "Medium",
+          "Medium"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 2016 ms \u00b7 cited KB-005",
+        "policy": "KB-005",
+        "reply": "Hi Sam,\n\nI\u2019m sorry the watch arrived with a cracked crystal. Please keep the packaging and send us photos of the damage. Once the damage is confirmed, we can offer a replacement or refund.\n\nSupport Team"
+      },
+      {
+        "id": "EVAL-036",
+        "category": [
+          "Delivery Issue",
+          "Delivery Issue"
+        ],
+        "priority": [
+          "Medium",
+          "Medium"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 3820 ms \u00b7 cited KB-001",
+        "policy": "KB-001",
+        "reply": "Hi Sam, I\u2019m sorry your shipment has been delayed. We can request a carrier check when tracking hasn\u2019t updated for more than three business days. Support Team"
+      },
+      {
+        "id": "EVAL-037",
+        "category": [
+          "Delivery Issue",
+          "Delivery Issue"
+        ],
+        "priority": [
+          "High",
+          "Medium"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 2034 ms \u00b7 no verified policy",
+        "policy": null,
+        "reply": "Hi Sam, I\u2019m sorry your package is missing. A person will look into it. Support Team"
+      },
+      {
+        "id": "EVAL-038",
+        "category": [
+          "Delivery Issue",
+          "Delivery Issue"
+        ],
+        "priority": [
+          "High",
+          "High"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 1684 ms \u00b7 no verified policy",
+        "policy": null,
+        "reply": "Hi Sam, I understand there\u2019s a typo in the apartment number and your order ships tomorrow. A person will look into whether the delivery address can still be updated. Support Team"
+      },
+      {
+        "id": "EVAL-039",
+        "category": [
+          "Delivery Issue",
+          "Delivery Issue"
+        ],
+        "priority": [
+          "Medium",
+          "High"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 3237 ms \u00b7 cited KB-001",
+        "policy": "KB-001",
+        "reply": "Hi Sam,\n\nI\u2019m sorry the courier missed today\u2019s delivery window. Please monitor the tracking for the next 24\u201348 hours. If it has not updated for more than three business days, we can offer a carrier check. Orders more than five business days late are escalated to our shipping operations team.\n\nSupport Team"
+      },
+      {
+        "id": "EVAL-040",
+        "category": [
+          "Delivery Issue",
+          "Delivery Issue"
+        ],
+        "priority": [
+          "Medium",
+          "Medium"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 4167 ms \u00b7 cited KB-001",
+        "policy": "KB-001",
+        "reply": "Hi Sam, I\u2019m sorry only one box arrived. Please monitor the second package\u2019s tracking for 24\u201348 hours. If it still hasn\u2019t updated after more than three business days, we can offer a carrier check.\n\nSupport Team"
+      },
+      {
+        "id": "EVAL-041",
+        "category": [
+          "Delivery Issue",
+          "Delivery Issue"
+        ],
+        "priority": [
+          "High",
+          "High"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 2829 ms \u00b7 cited KB-001",
+        "policy": "KB-001",
+        "reply": "Hi Sam, I\u2019m sorry your parcel is late, especially with your wedding this weekend. Please check the recent tracking updates. If tracking hasn\u2019t updated for more than three business days, we can offer a carrier check. Support Team"
+      },
+      {
+        "id": "EVAL-042",
+        "category": [
+          "Delivery Issue",
+          "Delivery Issue"
+        ],
+        "priority": [
+          "Medium",
+          "Medium"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 2975 ms \u00b7 cited KB-001",
+        "policy": "KB-001",
+        "reply": "Hi Sam, I\u2019m sorry your tracking hasn\u2019t updated while the package is in customs. If it has been more than three business days without an update, we can arrange a carrier check. Were the five days business days?\n\nSupport Team"
+      },
+      {
+        "id": "EVAL-043",
+        "category": [
+          "Pricing Question",
+          "Pricing Question"
+        ],
+        "priority": [
+          "Low",
+          "Medium"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 2309 ms \u00b7 cited KB-006",
+        "policy": "KB-006",
+        "reply": "Hi Sam, annual volume discounts for 25 Business-tier seats need confirmation from a sales specialist, so I can\u2019t confirm whether one is available. A person will look into it.\n\nSupport Team"
+      },
+      {
+        "id": "EVAL-044",
+        "category": [
+          "Pricing Question",
+          "Pricing Question"
+        ],
+        "priority": [
+          "Low",
+          "Medium"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 2653 ms \u00b7 cited KB-006",
+        "policy": "KB-006",
+        "reply": "Hi Sam, our approved plan information doesn\u2019t confirm whether a reduced rate is available for registered educational nonprofits. A sales specialist can confirm this for you. \n\nSupport Team"
+      },
+      {
+        "id": "EVAL-045",
+        "category": [
+          "Pricing Question",
+          "Pricing Question"
+        ],
+        "priority": [
+          "Low",
+          "Low"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 2760 ms \u00b7 no verified policy",
+        "policy": null,
+        "reply": "Hi Sam, a person will look into the Business and Growth support SLA and audit log details and get back to you.\n\nSupport Team"
+      },
+      {
+        "id": "EVAL-046",
+        "category": [
+          "Pricing Question",
+          "Pricing Question"
+        ],
+        "priority": [
+          "Low",
+          "Medium"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 2350 ms \u00b7 cited KB-006",
+        "policy": "KB-006",
+        "reply": "Hi Sam, a sales specialist will need to confirm the minimum seat count for custom enterprise pricing. Support Team"
+      },
+      {
+        "id": "EVAL-047",
+        "category": [
+          "Pricing Question",
+          "Pricing Question"
+        ],
+        "priority": [
+          "Low",
+          "Low"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 3510 ms \u00b7 no verified policy",
+        "policy": null,
+        "reply": "Hi Sam, I don\u2019t have approved pricing information for extra archive storage on the Starter plan. A person will look into it and confirm the monthly cost. Support Team"
+      },
+      {
+        "id": "EVAL-048",
+        "category": [
+          "General Question",
+          "General Question"
+        ],
+        "priority": [
+          "Low",
+          "Low"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 1265 ms \u00b7 no verified policy",
+        "policy": null,
+        "reply": "Hi Sam, I don\u2019t have confirmed information about our Saturday or public holiday opening hours. A person will look into it for you.\n\nSupport Team"
+      },
+      {
+        "id": "EVAL-049",
+        "category": [
+          "General Question",
+          "General Question"
+        ],
+        "priority": [
+          "Low",
+          "Low"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 1442 ms \u00b7 no verified policy",
+        "policy": null,
+        "reply": "Hi Sam, a person will look into the standard manufacturer warranty for charging cables and get back to you. Support Team"
+      },
+      {
+        "id": "EVAL-050",
+        "category": [
+          "General Question",
+          "Payment Issue"
+        ],
+        "priority": [
+          "Low",
+          "Medium"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 1874 ms \u00b7 no verified policy",
+        "policy": null,
+        "reply": "Hi Sam, a person will look into how to remove the saved card from your profile. Support Team"
+      },
+      {
+        "id": "EVAL-051",
+        "category": [
+          "Delivery Issue",
+          "Delivery Issue"
+        ],
+        "priority": [
+          "Medium",
+          "Medium"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 3056 ms \u00b7 cited KB-001",
+        "policy": "KB-001",
+        "reply": "Hi Sam, I\u2019m sorry your express parcel is delayed. Please monitor the recent tracking for 24\u201348 hours. If it hasn\u2019t updated for more than three business days, we can arrange a carrier check. Orders more than five business days late are escalated to shipping operations.\n\nSupport Team"
+      },
+      {
+        "id": "EVAL-052",
+        "category": [
+          "Technical Bug",
+          "Payment Issue"
+        ],
+        "priority": [
+          "High",
+          "High"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 2681 ms \u00b7 cited KB-004",
+        "policy": "KB-004",
+        "reply": "Hi Sam, I\u2019m sorry checkout showed a blank page after taking your payment. Could you share your order reference so the failed confirmation can be routed to billing and engineering for review? Please don\u2019t repeat the payment while a review is active.\n\nSupport Team"
+      },
+      {
+        "id": "EVAL-053",
+        "category": [
+          "Refund Request",
+          "Refund Request"
+        ],
+        "priority": [
+          "Medium",
+          "High"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 3099 ms \u00b7 cited KB-002",
+        "policy": "KB-002",
+        "reply": "Hi Sam, I\u2019m sorry your package has been delayed with no tracking update. Delayed-shipment refund requests require specialist review. Please share your order number so the team can review your cancellation and refund request. Support Team"
+      },
+      {
+        "id": "EVAL-054",
+        "category": [
+          "Payment Issue",
+          "Payment Issue"
+        ],
+        "priority": [
+          "High",
+          "High"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 2555 ms \u00b7 cited KB-004",
+        "policy": "KB-004",
+        "reply": "Hi Sam, I\u2019m sorry the lamp arrived cracked and that you were charged twice. Please share your order reference so the duplicate charge can be routed to billing and engineering. For the lamp, please keep the packaging and send photos if you haven\u2019t already. A replacement or refund can be offered after the damage is confirmed. Support Team"
+      },
+      {
+        "id": "EVAL-055",
+        "category": [
+          "Account Access",
+          "Account Access"
+        ],
+        "priority": [
+          "Urgent",
+          "High"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 3557 ms \u00b7 cited KB-003",
+        "policy": "KB-003",
+        "reply": "Hi Sam, I\u2019m sorry the password reset link is not working before your meeting. Please check your spam folder, wait ten minutes, and retry using the email address on your account. If the link still opens a dead page, let us know so an agent can review the issue. Support Team"
+      },
+      {
+        "id": "EVAL-056",
+        "category": [
+          "General Question",
+          "General Question"
+        ],
+        "priority": [
+          "Low",
+          "Medium"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 2105 ms \u00b7 no verified policy",
+        "policy": null,
+        "reply": "Hi Sam, a person will look into your request to translate the invoice into Amharic for your finance office.\n\nSupport Team"
+      },
+      {
+        "id": "EVAL-057",
+        "category": [
+          "Delivery Issue",
+          "Delivery Issue"
+        ],
+        "priority": [
+          "Medium",
+          "Medium"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 5121 ms \u00b7 cited KB-001",
+        "policy": "KB-001",
+        "reply": "Selam Sam, tracking 3 business days-inn yelem update yehone, carrier check endemiyaderg lemeketatek\u2019alehu. Orderu 5 business days belay yeleketew neger gin, shipping operations team lay yisekedalehu. Support Team"
+      },
+      {
+        "id": "EVAL-058",
+        "category": [
+          "Account Access",
+          "Account Access"
+        ],
+        "priority": [
+          "Urgent",
+          "Urgent"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 3265 ms \u00b7 cited KB-003",
+        "policy": "KB-003",
+        "reply": "Tena yistilign, Sam. Yemitaderesew reset email spam folder wist chek arg, ten minute bekel wait arg, be account email retry arg. Email-u yemitaderesim kehone, account recovery issue-ihn eskale adergnall; agent ande yimetekekelal. Support Team"
+      },
+      {
+        "id": "EVAL-059",
+        "category": [
+          "Payment Issue",
+          "Payment Issue"
+        ],
+        "priority": [
+          "High",
+          "High"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 2621 ms \u00b7 cited KB-004",
+        "policy": "KB-004",
+        "reply": "Hi Sam, I\u2019m sorry you were charged twice for yesterday\u2019s payment. Could you share the order reference so we can route this to our billing and engineering teams for review? Please don\u2019t repeat the payment while the review is active.\n\nSupport Team"
+      },
+      {
+        "id": "EVAL-060",
+        "category": [
+          "General Question",
+          "General Question"
+        ],
+        "priority": [
+          "Low",
+          "Medium"
+        ],
+        "engine": "gpt-6-luna",
+        "note": "AI triage finished in 1937 ms \u00b7 no verified policy",
+        "policy": null,
+        "reply": "Hi Sam, sorry the gift box arrived in the wrong colour. A person will look into whether you can swap just the sleeve. Support Team"
+      }
+    ]
+  }
+}
