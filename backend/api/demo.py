@@ -9,7 +9,8 @@ from typing import Any
 from fastapi import HTTPException
 from pydantic import BaseModel, Field, ValidationError
 
-# The hosted demo has its own runtime and never calls a paid provider.
+# The hosted demo has its own runtime. Live triage uses only TRIAGE_OPENAI_API_KEY, with
+# call limits, and falls back to keyword rules. The CrewAI path stays off.
 os.environ["DATABASE_PATH"] = ":memory:"
 os.environ["DEMO_MODE"] = "true"
 os.environ["API_TOKEN"] = ""
@@ -20,6 +21,7 @@ from app.models import (
     KnowledgeArticle, KnowledgeArticleCreate, KnowledgeArticleUpdate, Ticket,
     TicketApproveRequest, TicketCreate, TicketNoteCreate, TicketUpdate,
 )
+from app.services.ai_triage import client_id
 from app.services.store import TicketStore
 
 
@@ -87,7 +89,7 @@ def run_demo(request: DemoRequest) -> tuple[int, dict[str, Any]]:
                 "analytics": main.analytics().model_dump(mode="json"),
                 "knowledge": [article.model_dump(mode="json") for article in store.list_articles()],
                 "health": main.health().model_dump(mode="json", exclude={"storage", "message"})
-                | {"storage": "Browser session", "message": "Demo changes are stored in this browser."},
+                | {"storage": "Browser session", "message": f"{main.health().message} Demo changes are stored in this browser."},
             }
             return 200, {"result": result}
 
@@ -122,11 +124,15 @@ class handler(BaseHTTPRequestHandler):
             self.reply(400, {"detail": "Invalid demo request."})
             return
 
+        # Vercel sets x-real-ip itself, so a visitor cannot choose it.
+        token = client_id.set(self.headers.get("x-real-ip", "unknown"))
         try:
             status, result = run_demo(request)
         except (ValueError, OverflowError):
             self.reply(400, {"detail": "Invalid demo session."})
             return
+        finally:
+            client_id.reset(token)
         self.reply(status, result)
 
     def reply(self, status: int, result: dict[str, Any]) -> None:

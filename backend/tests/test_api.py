@@ -63,7 +63,7 @@ def test_create_analyze_update_note_and_approve_ticket() -> None:
     created_payload = created.json()
     ticket_id = created_payload["id"]
     assert created_payload["category"] == "Account Access"
-    assert created_payload["confidence"] >= 80
+    assert created_payload["confidence"] is None
     assert created_payload["reference_id"] == "ORDER-48291"
     assert len(created_payload["agent_steps"]) == 5
 
@@ -152,7 +152,7 @@ def test_knowledge_base_crud_and_grounded_retrieval() -> None:
     ticket_payload = ticket_res.json()
     assert ticket_payload["knowledge_match"]["article_id"] == article_id
     assert "X.509 certificate" in ticket_payload["knowledge_match"]["excerpt"]
-    assert ticket_payload["quality_review"]["status"] == "Passed quality gate"
+    assert ticket_payload["quality_review"]["status"] == "Ready for review"
 
     # Update and delete article
     updated = client.patch(

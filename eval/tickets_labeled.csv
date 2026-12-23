@@ -1,0 +1,61 @@
+id,subject,message,category,priority
+EVAL-001,App crashes on order confirmation,"Every time I click confirm on the checkout page the mobile app crashes and resets my cart.",Technical Bug,High
+EVAL-002,Export CSV button does nothing,"Clicking Export CSV on the billing dashboard throws a 500 error in the console and no file downloads.",Technical Bug,Medium
+EVAL-003,Search filter broken on Safari,"The date range filter in the portal is not working on Safari 18; it freezes the entire tab.",Technical Bug,Medium
+EVAL-004,Webhook retries stuck in loop,"Our order webhook has been failing with a timeout error since this morning and needs urgent attention.",Technical Bug,Urgent
+EVAL-005,Blank screen after clicking checkout,"After entering my shipping address the checkout screen turns blank and shows a JavaScript error.",Technical Bug,High
+EVAL-006,PDF receipt generator crash,"Trying to download a receipt causes an unhandled server error on both Chrome and Firefox.",Technical Bug,Medium
+EVAL-007,Notification toggle not saving,"When I turn off email alerts in settings the toggle flips back on after a refresh; looks like a minor bug.",Technical Bug,Low
+EVAL-008,Duplicate charge on my statement,"My bank statement shows I was charged twice for order 88214 yesterday. Please reverse the extra payment.",Payment Issue,High
+EVAL-009,Card declined despite available funds,"My debit card keeps getting declined at payment even though my bank confirmed the card is active.",Payment Issue,Medium
+EVAL-010,Overcharged after downgrading plan,"We moved to the Starter tier last month but our billing statement still charged the Growth amount.",Payment Issue,High
+EVAL-011,Failed auto-renewal payment,"The automatic renewal payment failed this morning and I need to clear the balance before service pauses.",Payment Issue,High
+EVAL-012,Pending double charge after retry,"There is a double charge pending on my account from Tuesday's payment attempt.",Payment Issue,High
+EVAL-013,Incorrect tax on monthly billing,"Our monthly billing amount included VAT twice even though our tax ID is saved in the account.",Payment Issue,High
+EVAL-014,Payment stuck in processing,"My payment has been stuck in processing for two days while the order still shows unpaid.",Payment Issue,High
+EVAL-015,Return unopened mechanical keyboard,"I bought the keyboard last Tuesday and never opened the seal. Can I return it for a full refund?",Refund Request,Medium
+EVAL-016,Money back for cancelled subscription,"I cancelled within the 14-day window and would like my money back to the original payment method.",Refund Request,Medium
+EVAL-017,Refund status from ten days ago,"I shipped my return back ten days ago and tracking says delivered, but my refund still has not arrived.",Refund Request,High
+EVAL-018,Want to return duplicate gift,"My sister bought the same headphones for me. The box is unopened; how do I start a return and refund?",Refund Request,Medium
+EVAL-019,Partial refund for missing accessory,"The travel case was missing from my bundle. I will keep the headset if you can issue a partial refund.",Refund Request,Medium
+EVAL-020,Cancel order and refund before dispatch,"Please cancel order 44910 if it has not shipped yet and send a refund back to my account.",Refund Request,Medium
+EVAL-021,Refund for returned winter jacket,"Warehouse received my returned jacket last Friday. When will the refund appear on my statement?",Refund Request,Medium
+EVAL-022,Locked out before client demo,"I am locked out of my account after three failed attempts and need access immediately for a demo today.",Account Access,Urgent
+EVAL-023,Password reset email never arrives,"I requested a password reset four times over the past hour and checked spam, but nothing arrived.",Account Access,High
+EVAL-024,Two-factor code rejected at login,"My authenticator app codes keep failing at login even though my phone clock is synced.",Account Access,High
+EVAL-025,Cannot log in after email change,"I updated my work email yesterday and now neither the old nor new email lets me log in.",Account Access,High
+EVAL-026,SSO login loop for team member,"One of our new hires gets redirected back to the login screen every time they sign in via Google.",Account Access,High
+EVAL-027,Need to reset password on shared admin,"Our operations lead left and we need to reset the admin password and recover account access today.",Account Access,Urgent
+EVAL-028,Session expires every five minutes,"I keep getting logged out every five minutes while editing drafts and have to re-enter my password.",Account Access,Medium
+EVAL-029,Glass carafe arrived shattered,"The coffee maker box was crushed and the glass carafe arrived cracked with sharp shards inside; safety hazard.",Damaged Product,High
+EVAL-030,Dented monitor stand on arrival,"My monitor arrived today with a bent stand and a deep scratch across the back panel.",Damaged Product,Medium
+EVAL-031,Broken zipper on new backpack,"The main zipper on the backpack was already broken right out of the shipping bag.",Damaged Product,Medium
+EVAL-032,Cracked ceramic mug set,"Two of the four mugs in my delivery were cracked even though the outer carton looked fine.",Damaged Product,Medium
+EVAL-033,Damaged speaker grille,"The portable speaker arrived with a crushed metal grille and rattles when turned on.",Damaged Product,Medium
+EVAL-034,Leaking bottle ruined package,"One bottle arrived broken and leaked across the rest of the items in the box.",Damaged Product,Medium
+EVAL-035,Scratched watch face out of box,"I just opened the watch box and the crystal has a visible crack across the corner.",Damaged Product,Medium
+EVAL-036,Parcel stuck in transit six days,"My shipment has been delayed for six days with no tracking scan since Monday. Please check with the carrier.",Delivery Issue,Medium
+EVAL-037,Package marked delivered but missing,"Tracking says my package was left at the front door two hours ago, but nothing is here.",Delivery Issue,High
+EVAL-038,Delivery address needs update,"My order ships tomorrow and I noticed a typo in the apartment number on the delivery label.",Delivery Issue,High
+EVAL-039,Courier missed delivery window,"The courier did not attempt delivery today and the tracking link now shows delayed until next week.",Delivery Issue,Medium
+EVAL-040,Only one of two boxes arrived,"My order shipped in two packages and only the first box was delivered today; the second tracking number is blank.",Delivery Issue,Medium
+EVAL-041,Late shipment for weekend wedding,"This delivery is four days late and I really need the parcel before my event this weekend.",Delivery Issue,High
+EVAL-042,International shipment held at customs,"Tracking shows my package has been sitting in customs clearance for five days with no update.",Delivery Issue,Medium
+EVAL-043,Team pricing for 25 seats,"We are a team of 25 comparing plans. Do you offer annual volume discounts on the Business tier?",Pricing Question,Low
+EVAL-044,Nonprofit discount on Starter plan,"Does your pricing include a reduced rate for registered educational nonprofits?",Pricing Question,Low
+EVAL-045,Difference between Growth and Business,"Can you clarify which support SLA and audit log features are included in the Business tier versus Growth?",Pricing Question,Low
+EVAL-046,Seat minimums for enterprise plan,"We have a small team of 8 right now; what is the minimum seat count for custom enterprise pricing?",Pricing Question,Low
+EVAL-047,Add-on cost for extra storage,"How much does extra archive storage cost per month if we stay on our current Starter plan?",Pricing Question,Low
+EVAL-048,Weekend support hours,"What are your customer support opening hours on Saturdays and public holidays?",General Question,Low
+EVAL-049,Warranty length for accessories,"How long is the standard manufacturer warranty on charging cables bought from your store?",General Question,Low
+EVAL-050,Delete saved card from profile,"I need to discard my old card details from my profile settings because that bank account is closed.",General Question,Low
+EVAL-051,Express shipping scenic tour,"Oh fantastic, my two-day express parcel is enjoying a lovely nine-day vacation at the depot. Any chance it actually moves?",Delivery Issue,Medium
+EVAL-052,Amazing job breaking checkout again,"Love how your checkout screen throws a blank page right after taking my money. Truly top-tier reliability!",Technical Bug,High
+EVAL-053,Late order and I want a refund,"My package has been delayed for 6 days with no tracking update and I am fed up. Just cancel it and give me a refund.",Refund Request,Medium
+EVAL-054,Broken lamp and charged twice,"The desk lamp arrived cracked in half AND my card was charged twice for the same order. Please fix both.",Payment Issue,High
+EVAL-055,Password reset link broken on portal,"I cannot log in, the password reset link is not working and gives a dead page before my meeting today.",Account Access,Urgent
+EVAL-056,Invoice translation request,"Selam, can you translate the invoice to Amharic for our local finance office?",General Question,Low
+EVAL-057,Amharic delayed shipment check,"Selam, yene order 7 qen zegyitual, tracking update ayitayim. Could you check where my package is?",Delivery Issue,Medium
+EVAL-058,Amharic locked account help,"Tena yistilign, password reset email ayidersim and I am locked out before my client call today.",Account Access,Urgent
+EVAL-059,Amharic duplicate payment report,"Ebakachihu, duplicate charge tefeteroal on my bank account—I was charged twice for yesterday's payment.",Payment Issue,High
+EVAL-060,Wrong box colour question,"Hi, the gift box arrived in the wrong colour—blue instead of green—otherwise the item works fine. Can I swap just the sleeve?",General Question,Low

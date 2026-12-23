@@ -1,4 +1,4 @@
-import { AlertTriangle, BookOpen, CheckCircle2, Gauge } from 'lucide-react'
+import { AlertTriangle, BookOpen, CheckCircle2, UserCheck } from 'lucide-react'
 import {
   Bar,
   BarChart,
@@ -57,11 +57,11 @@ export function AnalyticsView({ analytics }: { analytics: Analytics }) {
 
         <div className="kpi-card">
           <div className="kpi-top">
-            <span>Avg. confidence</span>
-            <Gauge size={15} />
+            <span>Approved replies</span>
+            <UserCheck size={15} />
           </div>
-          <strong className="kpi-value">{analytics.average_confidence}%</strong>
-          <small>Across all triaged tickets</small>
+          <strong className="kpi-value">{analytics.approved_tickets}</strong>
+          <small>Signed off by an operator</small>
         </div>
 
         <div className="kpi-card">
@@ -70,7 +70,7 @@ export function AnalyticsView({ analytics }: { analytics: Analytics }) {
             <BookOpen size={15} />
           </div>
           <strong className="kpi-value">{analytics.policy_coverage_rate}%</strong>
-          <small>Grounded in live KB articles</small>
+          <small>Tickets with a cited policy</small>
         </div>
       </section>
 
@@ -236,22 +236,20 @@ export function AnalyticsView({ analytics }: { analytics: Analytics }) {
         <div className="card panel-pad">
           <div className="card-head">
             <div>
-              <h2>5-stage pipeline telemetry</h2>
-              <p>Live aggregated confidence &amp; measured execution latency</p>
+              <h2>Triage stages</h2>
+              <p>Measured time per stage across the tickets in this queue</p>
             </div>
           </div>
           <div className="stage-table">
             <div className="stage-table-head">
               <span>Stage</span>
               <span>Runs</span>
-              <span>Avg. Conf</span>
               <span>Avg. Latency</span>
             </div>
             {analytics.stage_metrics.map((metric) => (
               <div key={metric.stage} className="stage-table-row">
                 <strong>{metric.stage}</strong>
                 <span className="mono-num">{metric.runs}</span>
-                <span className="mono-num">{metric.avg_confidence}%</span>
                 <span className="mono-num">{formatDuration(metric.avg_duration_ms)}</span>
               </div>
             ))}

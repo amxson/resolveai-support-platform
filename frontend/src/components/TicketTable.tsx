@@ -22,7 +22,7 @@ export function TicketTable({
             <th>Priority</th>
             <th>Status</th>
             {!compact && <th>Assignee</th>}
-            {!compact && <th>Confidence</th>}
+            {!compact && <th>Policy</th>}
             {!compact && <th>Updated</th>}
             <th aria-label="Open" />
           </tr>
@@ -90,15 +90,9 @@ export function TicketTable({
               )}
               {!compact && (
                 <td>
-                  <div className="confidence-inline">
-                    <span className="mono-num">{ticket.confidence}%</span>
-                    <span className="bar-track">
-                      <span
-                        className="bar-fill"
-                        style={{ width: `${ticket.confidence}%` }}
-                      />
-                    </span>
-                  </div>
+                  <span className="mono-id">
+                    {ticket.knowledge_match?.article_id || 'None'}
+                  </span>
                 </td>
               )}
               {!compact && (

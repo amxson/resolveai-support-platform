@@ -1,4 +1,4 @@
-"""Five-stage support triage, retrieval, drafting, quality review, and routing workflow."""
+"""Ticket triage: a live model when one is configured, keyword rules otherwise."""
 
 from __future__ import annotations
 
@@ -10,6 +10,15 @@ from uuid import uuid4
 
 from app.config import Settings
 from app.data import KNOWLEDGE_ARTICLES
+from app.services.ai_triage import (
+    MAX_POLICIES,
+    AITriage,
+    TriageResult,
+    TriageUnavailable,
+    check_reply,
+    cited_policy,
+    first_name,
+)
 from app.models import (
     AgentStep,
     Customer,
@@ -64,20 +73,21 @@ def _new_event(event_type: str, actor: str, detail: str, now: datetime) -> Ticke
 
 
 class WorkflowService:
-    """Execute the 5-stage support pipeline deterministically or via CrewAI/Gemini."""
+    """Triage tickets with a live model, CrewAI, or keyword rules."""
 
     def __init__(self, settings: Settings) -> None:
         self.settings = settings
+        self.ai = AITriage(settings)
 
     @property
     def mode(self) -> str:
         if not self.settings.demo_mode and self.settings.gemini_api_key:
             return "CrewAI"
-        return "Demo"
+        return "AI" if self.ai.enabled else "Demo"
 
     @property
     def engine_label(self) -> str:
-        return "CrewAI" if self.mode == "CrewAI" else "Deterministic"
+        return {"CrewAI": "CrewAI", "AI": self.ai.model, "Demo": "Deterministic"}[self.mode]
 
     def create_ticket(self, ticket_id: str, payload: TicketCreate) -> Ticket:
         now = datetime.now(timezone.utc)
@@ -111,7 +121,7 @@ class WorkflowService:
         articles: list[KnowledgeArticle] | None = None,
         status_override: str | None = None,
     ) -> Ticket:
-        """Analyze one ticket through the 5-stage pipeline."""
+        """Analyze one ticket. A person still approves the reply."""
         kb_articles = (
             articles
             if articles is not None
@@ -126,6 +136,14 @@ class WorkflowService:
                 if not self.settings.fallback_on_ai_error:
                     raise
 
+        if self.mode == "AI":
+            try:
+                return self._run_ai_workflow(ticket, kb_articles)
+            except TriageUnavailable as error:
+                if not self.settings.fallback_on_ai_error:
+                    raise
+                return self._run_deterministic_workflow(ticket, kb_articles, ai_error=str(error))
+
         return self._run_deterministic_workflow(
             ticket, kb_articles, status_override=status_override
         )
@@ -135,6 +153,7 @@ class WorkflowService:
         ticket: Ticket,
         articles: list[KnowledgeArticle],
         status_override: str | None = None,
+        ai_error: str | None = None,
     ) -> Ticket:
         full_text = f"{ticket.subject} {ticket.message}".lower()
 
@@ -143,20 +162,19 @@ class WorkflowService:
         category, keyword_hits = self._classify(full_text)
         sentiment = self._sentiment(full_text)
         priority = self._priority(full_text, category, sentiment)
-        confidence = min(97, 87 + keyword_hits * 2)
-        triage_ms = max(1, round((perf_counter() - t1) * 1000))
+        triage_ms = round((perf_counter() - t1) * 1000)
 
         # Stage 2: Lexical Knowledge Retrieval
         t2 = perf_counter()
-        article, excerpt, kb_score = self._retrieve_article(
+        article, excerpt, relevance, overlap = self._retrieve_article(
             ticket, category, keyword_hits, articles
         )
-        if article is not None and kb_score < MIN_POLICY_MATCH:
+        if article is not None and relevance < MIN_POLICY_MATCH:
             article = None
         needs_policy_review = article is None
         if keyword_hits == 0 and article is not None:
             category = article.category
-        kb_ms = max(1, round((perf_counter() - t2) * 1000))
+        kb_ms = round((perf_counter() - t2) * 1000)
 
         # Stage 3: Context-Aware Drafting
         t3 = perf_counter()
@@ -176,33 +194,29 @@ class WorkflowService:
         status = status_override or ("Escalated" if escalation_needed else "In Review")
         reply_category = "General Question" if needs_policy_review else category
         draft = self._draft_reply(ticket, reply_category, escalation_needed, article, excerpt)
-        draft_ms = max(1, round((perf_counter() - t3) * 1000))
+        draft_ms = round((perf_counter() - t3) * 1000)
 
         # Stage 4: Quality & Safety Review
         t4 = perf_counter()
-        final, qa_notes = self._polish_reply(draft, reply_category, escalation_needed)
-        qa_score = min(99, max(confidence, kb_score) + 1)
-        qa_checks = ["Tone and empathy", "No unsupported SLA promise", "Clear next action"]
-        if needs_policy_review:
-            qa_notes = "Verify the applicable policy before approving this general reply."
-            qa_score = kb_score
-        else:
-            qa_checks.insert(1, "Policy-grounded facts")
-        qa_ms = max(1, round((perf_counter() - t4) * 1000))
+        final = self._polish_reply(draft, reply_category)
+        quality_review = self._review(
+            final, ticket, [article] if article else [], needs_policy_review
+        )
+        qa_ms = round((perf_counter() - t4) * 1000)
 
         # Stage 5: Decision Routing
         t5 = perf_counter()
         next_action = self._next_action(category, escalation_needed, status)
         if needs_policy_review and status == "In Review":
             next_action = "Confirm the applicable policy or ask for details before approving the reply"
-        decision_ms = max(1, round((perf_counter() - t5) * 1000))
+        decision_ms = round((perf_counter() - t5) * 1000)
 
         knowledge_match = (
             KnowledgeMatch(
                 article_id=article.id,
                 title=article.title,
                 excerpt=excerpt,
-                score=kb_score,
+                score=overlap,
                 section=article.category,
             )
             if article
@@ -211,50 +225,41 @@ class WorkflowService:
 
         steps = [
             AgentStep(
-                name="Triage Agent",
-                role="Classification & urgency",
+                name="Triage",
+                role="Keyword rules",
                 summary=f"Classified as {category}; {priority.lower()} priority with {sentiment.lower()} sentiment.",
-                confidence=confidence,
                 duration_ms=triage_ms,
             ),
             AgentStep(
-                name="Knowledge Base Agent",
-                role="Policy retrieval",
+                name="Policy lookup",
+                role="Keyword overlap",
                 summary=(
-                    f"Matched {article.id} ({article.title}) with {kb_score}% lexical relevance."
+                    f"Matched {article.id} ({article.title}). It shares {overlap}% of the ticket's words."
                     if article
                     else "No policy met the match threshold; a reviewer should confirm the applicable policy."
                 ),
-                confidence=kb_score,
                 duration_ms=kb_ms,
             ),
             AgentStep(
-                name="Response Writer Agent",
-                role="Reply drafting",
+                name="Draft reply",
+                role="Reply template",
                 summary=(
-                    "Drafted a general acknowledgment for manual review."
+                    "Filled the general acknowledgment template."
                     if needs_policy_review
-                    else "Drafted a context-grounded customer reply aligned with retrieved policy."
+                    else f"Filled the {category.lower()} template."
                 ),
-                confidence=max(80, confidence - 2),
                 duration_ms=draft_ms,
             ),
             AgentStep(
-                name="Quality Review Agent",
-                role="Safety & tone review",
-                summary=(
-                    "Checked tone and unsupported promises; policy grounding still needs review."
-                    if needs_policy_review
-                    else "Verified empathy, policy grounding, unsupported-promise guardrails, and clear next step."
-                ),
-                confidence=qa_score,
+                name="Reply checks",
+                role="Wording checks",
+                summary=quality_review.notes,
                 duration_ms=qa_ms,
             ),
             AgentStep(
-                name="Decision Agent",
-                role="Routing & final action",
+                name="Routing",
+                role="Routing rules",
                 summary=f"Recommended: {next_action}",
-                confidence=max(82, confidence - 1),
                 duration_ms=decision_ms,
             ),
         ]
@@ -262,12 +267,13 @@ class WorkflowService:
         now = datetime.now(timezone.utc)
         total_ms = sum(step.duration_ms for step in steps)
         existing_events = list(ticket.events)
-        match_label = f"matched {article.id} ({kb_score}%)" if article else "no strong policy match"
+        match_label = f"matched {article.id}" if article else "no strong policy match"
         existing_events.append(
             _new_event(
                 "pipeline_completed",
                 "ResolveAI Engine",
-                f"5-stage triage completed in {total_ms} ms · {match_label}",
+                (f"AI triage was skipped because {ai_error}. " if ai_error else "")
+                + f"Keyword rules finished in {total_ms} ms · {match_label}",
                 now,
             )
         )
@@ -282,7 +288,7 @@ class WorkflowService:
                 "priority": priority,
                 "sentiment": sentiment,
                 "status": status,
-                "confidence": confidence,
+                "confidence": None,
                 "escalation_needed": escalation_needed,
                 "suggested_next_action": next_action,
                 "reasoning_summary": self._reasoning(
@@ -291,18 +297,145 @@ class WorkflowService:
                 "knowledge_match": knowledge_match,
                 "draft_response": draft,
                 "final_response": final,
-                "quality_review": QualityReview(
-                    status="Needs review" if needs_policy_review else "Passed quality gate",
-                    score=qa_score,
-                    checks=qa_checks,
-                    notes=qa_notes,
-                ),
+                "quality_review": quality_review,
                 "agent_steps": steps,
                 "tags": tags,
-                "engine_mode": "Deterministic",
+                "engine_mode": "Rules fallback" if ai_error else "Deterministic",
                 "events": existing_events,
                 "updated_at": now,
             }
+        )
+
+    def _run_ai_workflow(self, ticket: Ticket, articles: list[KnowledgeArticle]) -> Ticket:
+        """Let the model propose, then check its citation and wording before routing."""
+        started = perf_counter()
+        ranked = sorted(
+            articles,
+            key=lambda article: self._relevance(ticket, "", article),
+            reverse=True,
+        )
+        policies = ranked[:MAX_POLICIES]
+        lookup_ms = round((perf_counter() - started) * 1000)
+
+        result: TriageResult = self.ai.run(ticket, policies)
+        output = result.output
+
+        started = perf_counter()
+        policy = cited_policy(output, policies)
+        citation_ms = round((perf_counter() - started) * 1000)
+        started = perf_counter()
+        review = self._review(output.reply, ticket, policies, needs_policy=policy is None)
+        checks_ms = round((perf_counter() - started) * 1000)
+
+        failed_checks = review.score < 100
+        escalate = (
+            output.escalate or output.priority == "Urgent" or policy is None or failed_checks
+        )
+        status = "Escalated" if escalate else "In Review"
+        if policy is None:
+            citation = "No policy quote could be verified, so a person should confirm the policy."
+        else:
+            citation = f"The quote from {policy.id} appears word for word in the policy."
+
+        steps = [
+            AgentStep(
+                name="Policy lookup",
+                role="Keyword ranking",
+                summary=f"Sent {len(policies)} of {len(articles)} policies to the model.",
+                duration_ms=lookup_ms,
+            ),
+            AgentStep(
+                name="Triage and draft",
+                role=result.model,
+                summary=(
+                    f"Classified as {output.category}, {output.priority.lower()} priority, and "
+                    f"wrote the reply in one call ({result.input_tokens} tokens in, "
+                    f"{result.output_tokens} out)."
+                ),
+                duration_ms=result.latency_ms,
+            ),
+            AgentStep(
+                name="Citation check",
+                role="Exact quote match",
+                summary=citation,
+                duration_ms=citation_ms,
+            ),
+            AgentStep(
+                name="Reply checks",
+                role="Wording checks",
+                summary=review.notes,
+                duration_ms=checks_ms,
+            ),
+            AgentStep(
+                name="Routing",
+                role="Model advice and routing rules",
+                summary=(
+                    "Escalated to a specialist." if escalate else "Sent to the standard review queue."
+                ),
+                duration_ms=0,
+            ),
+        ]
+        now = datetime.now(timezone.utc)
+        tags = [output.category, output.sentiment, "Escalated" if escalate else "Standard"]
+        if policy:
+            tags.append(policy.id)
+        return ticket.model_copy(
+            update={
+                "category": output.category,
+                "priority": output.priority,
+                "sentiment": output.sentiment,
+                "status": status,
+                "confidence": None,
+                "escalation_needed": escalate,
+                "suggested_next_action": output.next_action,
+                "reasoning_summary": output.reasoning,
+                "knowledge_match": (
+                    KnowledgeMatch(
+                        article_id=policy.id,
+                        title=policy.title,
+                        excerpt=output.policy_quote.strip(" \"“”"),
+                        section=policy.category,
+                    )
+                    if policy
+                    else None
+                ),
+                "draft_response": output.reply,
+                "final_response": output.reply,
+                "quality_review": review,
+                "agent_steps": steps,
+                "tags": tags,
+                "engine_mode": result.model,
+                "events": [
+                    *ticket.events,
+                    _new_event(
+                        "pipeline_completed",
+                        result.model,
+                        f"AI triage finished in {result.latency_ms} ms · "
+                        + (f"cited {policy.id}" if policy else "no verified policy"),
+                        now,
+                    ),
+                ],
+                "updated_at": now,
+            }
+        )
+
+    @staticmethod
+    def _review(
+        reply: str, ticket: Ticket, policies: list[KnowledgeArticle], needs_policy: bool
+    ) -> QualityReview:
+        results = check_reply(reply, first_name(ticket), policies)
+        passed = [label for label, ok in results if ok]
+        failed = [label for label, ok in results if not ok]
+        notes = f"{len(passed)} of {len(results)} wording checks passed."
+        if failed:
+            notes += f" Failed: {'; '.join(failed)}."
+        if needs_policy:
+            notes += " Verify the applicable policy before approving."
+        return QualityReview(
+            status="Needs review" if failed or needs_policy else "Ready for review",
+            score=round(100 * len(passed) / len(results)),
+            checks=passed,
+            notes=notes,
         )
 
     @staticmethod
@@ -356,9 +489,10 @@ class WorkflowService:
         category: str,
         keyword_hits: int,
         articles: list[KnowledgeArticle],
-    ) -> tuple[KnowledgeArticle | None, str, int]:
+    ) -> tuple[KnowledgeArticle | None, str, int, int]:
+        """Return the best policy, its closest sentence, its relevance, and its word overlap."""
         if not articles:
-            return None, "No policy articles available.", 60
+            return None, "", 0, 0
 
         query_text = f"{ticket.subject} {ticket.message}"
         query_tokens = _tokenize(query_text)
@@ -367,19 +501,7 @@ class WorkflowService:
         best_raw_score = -1.0
 
         for article in articles:
-            title_tokens = _tokenize(article.title)
-            cat_tokens = _tokenize(article.category)
-            summary_tokens = _tokenize(article.summary)
-            content_tokens = _tokenize(article.content)
-
-            score = (
-                3.0 * len(query_tokens & title_tokens)
-                + 2.5 * len(query_tokens & cat_tokens)
-                + 1.8 * len(query_tokens & summary_tokens)
-                + 1.2 * len(query_tokens & content_tokens)
-            )
-            if article.category.lower() == category.lower():
-                score += 4.0
+            score = WorkflowService._relevance(ticket, category, article)
             if score > best_raw_score:
                 best_raw_score = score
                 best_article = article
@@ -399,7 +521,22 @@ class WorkflowService:
                 excerpt = sentence
 
         normalized = min(98, max(72, round(72 + best_raw_score * 2.1 + keyword_hits)))
-        return best_article, excerpt, normalized
+        article_tokens = _tokenize(
+            f"{best_article.title} {best_article.category} {best_article.summary} {best_article.content}"
+        )
+        overlap = round(100 * len(query_tokens & article_tokens) / max(1, len(query_tokens)))
+        return best_article, excerpt, normalized, overlap
+
+    @staticmethod
+    def _relevance(ticket: Ticket, category: str, article: KnowledgeArticle) -> float:
+        query_tokens = _tokenize(f"{ticket.subject} {ticket.message}")
+        score = (
+            3.0 * len(query_tokens & _tokenize(article.title))
+            + 2.5 * len(query_tokens & _tokenize(article.category))
+            + 1.8 * len(query_tokens & _tokenize(article.summary))
+            + 1.2 * len(query_tokens & _tokenize(article.content))
+        )
+        return score + 4.0 if article.category.lower() == category.lower() else score
 
     @staticmethod
     def _reasoning(
@@ -506,9 +643,7 @@ class WorkflowService:
         return f"Hi {first_name},\n\n{opener} {action}{reference}{escalation}\n\nBest,\nSupport Team"
 
     @staticmethod
-    def _polish_reply(
-        draft: str, category: str, escalation_needed: bool
-    ) -> tuple[str, str]:
+    def _polish_reply(draft: str, category: str) -> str:
         lower_draft = draft.lower()
         if category == "Technical Bug" and any(
             word in lower_draft for word in ("payment", "checkout", "billing", "charge")
@@ -526,13 +661,7 @@ class WorkflowService:
                 "We'll confirm the verified next step as soon as review is complete.",
             )
 
-        final = draft.replace("\n\nBest,", f"\n\n{guardrail}\n\nBest,")
-        note = (
-            "Verified tone, policy grounding, and added a safeguard against premature commitments."
-            if not escalation_needed
-            else "Verified escalation routing, billing/security safeguards, and policy alignment."
-        )
-        return final, note
+        return draft.replace("\n\nBest,", f"\n\n{guardrail}\n\nBest,")
 
     def build_demo_tickets(self, rows: list[dict[str, Any]]) -> list[Ticket]:
         results: list[Ticket] = []

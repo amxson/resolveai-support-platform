@@ -57,6 +57,11 @@ export function TicketDetailView({
     0
   )
 
+  const engineName =
+    !ticket.engine_mode || ticket.engine_mode === 'Deterministic'
+      ? 'Keyword rules'
+      : ticket.engine_mode
+
   const isDirty = draftText.trim() !== ticket.final_response.trim()
   const isAlreadyApproved =
     ticket.status === 'Resolved' && Boolean(ticket.approved_by) && !isDirty
@@ -166,7 +171,7 @@ export function TicketDetailView({
             onClick={() => void runAction('reanalyze', () => onReanalyze(ticket.id))}
           >
             <RefreshCw size={14} className={busy === 'reanalyze' ? 'spin' : ''} />
-            <span>{busy === 'reanalyze' ? 'Running…' : 'Re-run pipeline'}</span>
+            <span>{busy === 'reanalyze' ? 'Running…' : 'Re-run triage'}</span>
           </button>
 
           <button
@@ -227,10 +232,6 @@ export function TicketDetailView({
             <i />
             {ticket.priority}
           </span>
-          <div className="confidence-box">
-            <strong>{ticket.confidence}%</strong>
-            <span>confidence</span>
-          </div>
         </div>
       </section>
 
@@ -258,7 +259,7 @@ export function TicketDetailView({
             <div className="card-head composer-head">
               <div>
                 <h3>Customer reply &amp; quality gate</h3>
-                <p>Edit the reviewed draft before approving resolution</p>
+                <p>Edit the draft, then approve it to resolve the ticket</p>
               </div>
               <div className="segmented">
                 <button
@@ -266,14 +267,14 @@ export function TicketDetailView({
                   className={composerTab === 'edit' ? 'active' : ''}
                   onClick={() => setComposerTab('edit')}
                 >
-                  Reviewed reply
+                  Reply
                 </button>
                 <button
                   type="button"
                   className={composerTab === 'diff' ? 'active' : ''}
                   onClick={() => setComposerTab('diff')}
                 >
-                  Stage 3 vs. Stage 4
+                  Compare with first draft
                 </button>
               </div>
             </div>
@@ -304,7 +305,7 @@ export function TicketDetailView({
                         onClick={() => setDraftText(ticket.draft_response)}
                       >
                         <RotateCcw size={13} />
-                        <span>Revert to Stage 3 draft</span>
+                        <span>Revert to first draft</span>
                       </button>
                     )}
                   </div>
@@ -331,11 +332,11 @@ export function TicketDetailView({
             ) : (
               <div className="diff-compare">
                 <div className="diff-pane">
-                  <span className="diff-label">Stage 3 · Response Writer Draft</span>
+                  <span className="diff-label">First draft</span>
                   <pre>{ticket.draft_response || 'No raw draft captured.'}</pre>
                 </div>
                 <div className="diff-pane">
-                  <span className="diff-label">Stage 4 · Quality-Reviewed Output</span>
+                  <span className="diff-label">Current reply</span>
                   <pre>{draftText || 'No reviewed output.'}</pre>
                 </div>
               </div>
@@ -346,7 +347,7 @@ export function TicketDetailView({
                 <div className="qa-score-pill">
                   <ShieldCheck size={15} />
                   <span>
-                    <strong>{ticket.quality_review.score}/100</strong>{' '}
+                    <strong>{ticket.quality_review.score}% of checks passed.</strong>{' '}
                     {ticket.quality_review.status}
                   </span>
                 </div>
@@ -431,7 +432,7 @@ export function TicketDetailView({
           <section className="card panel-pad">
             <div className="card-head">
               <h3>Triage summary</h3>
-              <span className="meta-pill">{ticket.engine_mode || 'Deterministic'}</span>
+              <span className="meta-pill">{engineName}</span>
             </div>
 
             <dl className="inspector-facts">
@@ -485,7 +486,11 @@ export function TicketDetailView({
             <section className="card panel-pad">
               <div className="card-head">
                 <h3>Policy citation</h3>
-                <span className="match-badge">{ticket.knowledge_match.score}% match</span>
+                <span className="match-badge">
+                  {ticket.knowledge_match.score === null
+                    ? 'Quote verified'
+                    : `${ticket.knowledge_match.score}% word overlap`}
+                </span>
               </div>
               <div className="citation-card">
                 <div className="citation-id">
@@ -521,7 +526,7 @@ export function TicketDetailView({
 
           <section className="card panel-pad">
             <div className="card-head">
-              <h3>5-stage execution trace</h3>
+              <h3>How this was triaged</h3>
               <span className="mono-num">{formatDuration(totalPipelineMs)}</span>
             </div>
             <div className="trace-list">
@@ -535,7 +540,6 @@ export function TicketDetailView({
                     </div>
                     <small className="trace-role">{step.role}</small>
                     <p>{step.summary}</p>
-                    <span className="trace-conf">{step.confidence}% confidence</span>
                   </div>
                 </div>
               ))}

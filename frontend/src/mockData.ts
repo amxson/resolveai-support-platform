@@ -8,49 +8,56 @@ const weekdayLabel = (daysOffset: number) =>
     weekday: 'short',
   })
 
+const REPLY_CHECKS = [
+  'Greets the customer by name',
+  'Claims no completed action or guarantee',
+  'Asks for no password, code or card number',
+  'Adds no link or address missing from the policies',
+]
+
 const makeSteps = (category: string, priority: string, sentiment: string, articleId: string) => [
   {
-    name: 'Triage Agent',
-    role: 'Classification & urgency',
+    name: 'Triage',
+    role: 'Keyword rules',
     status: 'Completed',
     summary: `Classified as ${category}; ${priority.toLowerCase()} priority with ${sentiment.toLowerCase()} sentiment.`,
-    confidence: 94,
-    duration_ms: 2,
+    confidence: null,
+    duration_ms: 0,
   },
   {
-    name: 'Knowledge Base Agent',
-    role: 'Policy retrieval',
+    name: 'Policy lookup',
+    role: 'Keyword overlap',
     status: 'Completed',
-    summary: `Matched ${articleId} with 97% lexical relevance.`,
-    confidence: 97,
-    duration_ms: 1,
+    summary: `Matched ${articleId}.`,
+    confidence: null,
+    duration_ms: 0,
   },
   {
-    name: 'Response Writer Agent',
-    role: 'Reply drafting',
+    name: 'Draft reply',
+    role: 'Reply template',
     status: 'Completed',
-    summary: 'Drafted a context-grounded customer reply aligned with retrieved policy.',
-    confidence: 92,
-    duration_ms: 1,
+    summary: 'Filled the reply template for the category.',
+    confidence: null,
+    duration_ms: 0,
   },
   {
-    name: 'Quality Review Agent',
-    role: 'Safety & tone review',
+    name: 'Reply checks',
+    role: 'Wording checks',
     status: 'Completed',
-    summary: 'Verified empathy, policy grounding, unsupported-promise guardrails, and clear next step.',
-    confidence: 98,
-    duration_ms: 1,
+    summary: '4 of 4 wording checks passed.',
+    confidence: null,
+    duration_ms: 0,
   },
   {
-    name: 'Decision Agent',
-    role: 'Routing & final action',
+    name: 'Routing',
+    role: 'Routing rules',
     status: 'Completed',
     summary:
       priority === 'Urgent' || priority === 'High'
         ? 'Escalate to specialist reviewer for operator sign-off before sending.'
         : 'Review and edit the suggested reply, then approve to send.',
-    confidence: 93,
-    duration_ms: 1,
+    confidence: null,
+    duration_ms: 0,
   },
 ]
 
@@ -74,7 +81,7 @@ export const mockTickets: Ticket[] = [
     priority: 'High',
     sentiment: 'Frustrated',
     status: 'Escalated',
-    confidence: 94,
+    confidence: null,
     escalation_needed: true,
     suggested_next_action: 'Escalate to shipping operations for operator sign-off before sending',
     reasoning_summary:
@@ -83,7 +90,7 @@ export const mockTickets: Ticket[] = [
       article_id: 'KB-001',
       title: 'Delivery delays and carrier escalation',
       excerpt: 'Escalate orders more than five business days late to the shipping operations team.',
-      score: 97,
+      score: 19,
       section: 'Delivery Issue',
     },
     draft_response:
@@ -91,9 +98,9 @@ export const mockTickets: Ticket[] = [
     final_response:
       "Hi Maya,\n\nI'm sorry your shipment is delayed and that tracking has stalled. We're initiating a carrier check and reviewing the shipment status with our fulfillment team. Reference ORD-88412 is attached to this review.\n\nI've flagged this case for specialist review before finalizing the resolution.\n\nWe won't promise a new delivery date until the carrier scan is confirmed.\n\nBest,\nSupport Team",
     quality_review: {
-      status: 'Passed quality gate',
-      score: 98,
-      checks: ['Tone and empathy', 'Policy-grounded facts', 'No unsupported SLA promise', 'Clear next action'],
+      status: 'Ready for review',
+      score: 100,
+      checks: REPLY_CHECKS,
       notes: 'Verified escalation routing, billing/security safeguards, and policy alignment.',
     },
     agent_steps: makeSteps('Delivery Issue', 'High', 'Frustrated', 'KB-001'),
@@ -113,7 +120,7 @@ export const mockTickets: Ticket[] = [
         id: 'evt_seed_2',
         event_type: 'pipeline_completed',
         actor: 'ResolveAI Engine',
-        detail: '5-stage triage completed in 6 ms · matched KB-001 (97%)',
+        detail: 'Keyword rules matched KB-001',
         created_at: daysAgo(0, 2),
       },
     ],
@@ -138,7 +145,7 @@ export const mockTickets: Ticket[] = [
     priority: 'Urgent',
     sentiment: 'Frustrated',
     status: 'In Review',
-    confidence: 95,
+    confidence: null,
     escalation_needed: true,
     suggested_next_action: 'Escalate to account security for operator sign-off before sending',
     reasoning_summary:
@@ -147,7 +154,7 @@ export const mockTickets: Ticket[] = [
       article_id: 'KB-003',
       title: 'Account recovery and reset troubleshooting',
       excerpt: 'Escalate when reset emails never arrive, repeated attempts lock the account, or compromise is suspected.',
-      score: 98,
+      score: 31,
       section: 'Account Access',
     },
     draft_response:
@@ -155,9 +162,9 @@ export const mockTickets: Ticket[] = [
     final_response:
       "Hi Daniel,\n\nI'm sorry the reset email hasn't reached you and that you're locked out. Please check spam or junk, verify you're using your primary account email, wait ten minutes, and try once more while we check delivery logs. Reference ACC-31904 is attached to this review.\n\nI've flagged this case for specialist review before finalizing the resolution.\n\nFor your security, please never reply with your password or verification codes.\n\nBest,\nSupport Team",
     quality_review: {
-      status: 'Passed quality gate',
-      score: 98,
-      checks: ['Tone and empathy', 'Policy-grounded facts', 'No unsupported SLA promise', 'Clear next action'],
+      status: 'Ready for review',
+      score: 100,
+      checks: REPLY_CHECKS,
       notes: 'Verified escalation routing, billing/security safeguards, and policy alignment.',
     },
     agent_steps: makeSteps('Account Access', 'Urgent', 'Frustrated', 'KB-003'),
@@ -195,7 +202,7 @@ export const mockTickets: Ticket[] = [
     priority: 'Medium',
     sentiment: 'Neutral',
     status: 'Resolved',
-    confidence: 95,
+    confidence: null,
     escalation_needed: false,
     suggested_next_action: 'Response approved; monitor thread for customer follow-up',
     reasoning_summary:
@@ -204,7 +211,7 @@ export const mockTickets: Ticket[] = [
       article_id: 'KB-002',
       title: 'Refund eligibility and payment routing',
       excerpt: 'Unopened items can usually be refunded within 30 days of delivery.',
-      score: 98,
+      score: 24,
       section: 'Refund Request',
     },
     draft_response:
@@ -212,9 +219,9 @@ export const mockTickets: Ticket[] = [
     final_response:
       "Hi Sofia,\n\nThanks for reaching out about a return and refund. Items returned unopened within 30 days are eligible for review back to your original payment method. Please confirm your order number if it isn't already attached. Reference ORD-87105 is attached to this review.\n\nWe'll confirm the verified next step as soon as review is complete.\n\nBest,\nSupport Team",
     quality_review: {
-      status: 'Passed quality gate',
-      score: 99,
-      checks: ['Tone and empathy', 'Policy-grounded facts', 'No unsupported SLA promise', 'Clear next action'],
+      status: 'Ready for review',
+      score: 100,
+      checks: REPLY_CHECKS,
       notes: 'Verified tone, policy grounding, and added a safeguard against premature commitments.',
     },
     agent_steps: makeSteps('Refund Request', 'Medium', 'Neutral', 'KB-002'),
@@ -245,7 +252,7 @@ export const mockTickets: Ticket[] = [
     priority: 'Low',
     sentiment: 'Neutral',
     status: 'Resolved',
-    confidence: 93,
+    confidence: null,
     escalation_needed: false,
     suggested_next_action: 'Response approved; monitor thread for customer follow-up',
     reasoning_summary:
@@ -254,7 +261,7 @@ export const mockTickets: Ticket[] = [
       article_id: 'KB-006',
       title: 'Plans, pricing, and sales handoff',
       excerpt: 'Answer only from approved plan documentation.',
-      score: 96,
+      score: 31,
       section: 'Pricing Question',
     },
     draft_response:
@@ -262,9 +269,9 @@ export const mockTickets: Ticket[] = [
     final_response:
       "Hi Noah,\n\nThanks for reaching out about our plans and team options. A specialist is reviewing your team requirements to confirm exact plan features and billing terms without guesswork.\n\nWe'll confirm the verified next step as soon as review is complete.\n\nBest,\nSupport Team",
     quality_review: {
-      status: 'Passed quality gate',
-      score: 97,
-      checks: ['Tone and empathy', 'Policy-grounded facts', 'No unsupported SLA promise', 'Clear next action'],
+      status: 'Ready for review',
+      score: 100,
+      checks: REPLY_CHECKS,
       notes: 'Verified tone, policy grounding, and added a safeguard against premature commitments.',
     },
     agent_steps: makeSteps('Pricing Question', 'Low', 'Neutral', 'KB-006'),
@@ -296,7 +303,7 @@ export const mockTickets: Ticket[] = [
     priority: 'High',
     sentiment: 'Negative',
     status: 'Escalated',
-    confidence: 97,
+    confidence: null,
     escalation_needed: true,
     suggested_next_action: 'Escalate to engineering and billing for operator sign-off before sending',
     reasoning_summary:
@@ -305,7 +312,7 @@ export const mockTickets: Ticket[] = [
       article_id: 'KB-004',
       title: 'Duplicate charges and checkout errors',
       excerpt: 'Do not promise a reversal time or ask the customer to repeat payment while review is active.',
-      score: 98,
+      score: 26,
       section: 'Technical Bug',
     },
     draft_response:
@@ -313,9 +320,9 @@ export const mockTickets: Ticket[] = [
     final_response:
       "Hi Aisha,\n\nI'm sorry you ran into an error during checkout and saw unexpected payment activity. We're tracing the transaction logs and having billing inspect the payment state. Reference PAY-55219 is attached to this review.\n\nI've flagged this case for specialist review before finalizing the resolution.\n\nPlease do not retry payment while the transaction state is being verified.\n\nBest,\nSupport Team",
     quality_review: {
-      status: 'Passed quality gate',
-      score: 99,
-      checks: ['Tone and empathy', 'Policy-grounded facts', 'No unsupported SLA promise', 'Clear next action'],
+      status: 'Ready for review',
+      score: 100,
+      checks: REPLY_CHECKS,
       notes: 'Verified escalation routing, billing/security safeguards, and policy alignment.',
     },
     agent_steps: makeSteps('Technical Bug', 'High', 'Negative', 'KB-004'),
@@ -345,7 +352,7 @@ export const mockTickets: Ticket[] = [
     priority: 'Medium',
     sentiment: 'Frustrated',
     status: 'Resolved',
-    confidence: 95,
+    confidence: null,
     escalation_needed: false,
     suggested_next_action: 'Response approved; monitor thread for customer follow-up',
     reasoning_summary:
@@ -354,7 +361,7 @@ export const mockTickets: Ticket[] = [
       article_id: 'KB-005',
       title: 'Damaged product replacement workflow',
       excerpt: 'Offer a replacement or refund after damage is confirmed.',
-      score: 97,
+      score: 14,
       section: 'Damaged Product',
     },
     draft_response:
@@ -362,9 +369,9 @@ export const mockTickets: Ticket[] = [
     final_response:
       "Hi Ethan,\n\nI'm sorry your order arrived damaged. Please keep the original packaging and share photos of the damage if you haven't already so we can arrange a replacement or refund. Reference ORD-86042 is attached to this review.\n\nWe'll confirm the verified next step as soon as review is complete.\n\nBest,\nSupport Team",
     quality_review: {
-      status: 'Passed quality gate',
-      score: 98,
-      checks: ['Tone and empathy', 'Policy-grounded facts', 'No unsupported SLA promise', 'Clear next action'],
+      status: 'Ready for review',
+      score: 100,
+      checks: REPLY_CHECKS,
       notes: 'Verified tone, policy grounding, and added a safeguard against premature commitments.',
     },
     agent_steps: makeSteps('Damaged Product', 'Medium', 'Frustrated', 'KB-005'),
@@ -448,7 +455,7 @@ export const mockAnalytics: Analytics = {
   urgent_tickets: 3,
   resolved_tickets: 3,
   approved_tickets: 3,
-  average_confidence: 95,
+  average_confidence: null,
   resolution_rate: 50,
   escalation_rate: 50,
   policy_coverage_rate: 100,
@@ -474,11 +481,11 @@ export const mockAnalytics: Analytics = {
     { day: weekdayLabel(0), tickets: 2, resolved: 0 },
   ],
   stage_metrics: [
-    { stage: 'Triage Agent', avg_confidence: 94, avg_duration_ms: 2, runs: 6 },
-    { stage: 'Knowledge Base Agent', avg_confidence: 97, avg_duration_ms: 1, runs: 6 },
-    { stage: 'Response Writer Agent', avg_confidence: 92, avg_duration_ms: 1, runs: 6 },
-    { stage: 'Quality Review Agent', avg_confidence: 98, avg_duration_ms: 1, runs: 6 },
-    { stage: 'Decision Agent', avg_confidence: 93, avg_duration_ms: 1, runs: 6 },
+    { stage: 'Triage', avg_confidence: null, avg_duration_ms: 0, runs: 6 },
+    { stage: 'Policy lookup', avg_confidence: null, avg_duration_ms: 0, runs: 6 },
+    { stage: 'Draft reply', avg_confidence: null, avg_duration_ms: 0, runs: 6 },
+    { stage: 'Reply checks', avg_confidence: null, avg_duration_ms: 0, runs: 6 },
+    { stage: 'Routing', avg_confidence: null, avg_duration_ms: 0, runs: 6 },
   ],
 }
 

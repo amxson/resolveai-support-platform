@@ -13,7 +13,7 @@ const apiBase = (
   import.meta.env.VITE_API_BASE_URL || (import.meta.env.DEV ? 'http://localhost:8000' : '')
 ).replace(/\/$/, '')
 const hostedDemo = import.meta.env.VITE_HOSTED_DEMO === 'true'
-const sessionKey = 'resolveai_public_demo_v1'
+const sessionKey = 'resolveai_public_demo_v2'
 
 async function demoRequest<T>(path: string, options?: RequestInit): Promise<T> {
   const send = async () => {

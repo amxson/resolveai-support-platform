@@ -140,6 +140,12 @@ def analyze_safely(ticket: Ticket) -> Ticket:
             ) from error
 
 
+def _average(scores: list[int | None]) -> int | None:
+    """Average the scores that exist. Model-triaged tickets have none."""
+    known = [score for score in scores if score is not None]
+    return round(sum(known) / len(known)) if known else None
+
+
 def _enrich_customer_counts(tickets: list[Ticket]) -> list[Ticket]:
     counts = Counter(str(t.customer.email).lower() for t in tickets)
     return [
@@ -187,12 +193,12 @@ def health() -> HealthResponse:
         status="healthy",
         mode=workflow.mode,
         version=settings.app_version,
-        ai_provider_configured=bool(settings.gemini_api_key),
-        message=(
-            "Deterministic 5-stage pipeline active with SQLite persistence."
-            if workflow.mode == "Demo"
-            else "CrewAI pipeline active with Gemini provider and SQLite persistence."
-        ),
+        ai_provider_configured=bool(settings.gemini_api_key) or workflow.ai.enabled,
+        message={
+            "Demo": "Keyword rules are active. No AI model is configured.",
+            "AI": f"{workflow.ai.model} triages new tickets. Keyword rules take over if it is unavailable.",
+            "CrewAI": "CrewAI pipeline active with Gemini provider and SQLite persistence.",
+        }[workflow.mode],
         storage=get_store().storage_kind,
         ticket_count=get_store().count(),
         max_tickets=get_store().max_tickets,
@@ -501,7 +507,7 @@ def analytics() -> Analytics:
     escalated = sum(bool(ticket.escalation_needed or ticket.status == "Escalated") for ticket in tickets)
     approved = sum(bool(ticket.approved_at) for ticket in tickets)
     covered = sum(bool(ticket.knowledge_match) for ticket in tickets)
-    average_confidence = round(sum(ticket.confidence for ticket in tickets) / max(1, total))
+    average_confidence = _average([ticket.confidence for ticket in tickets])
 
     # Dynamic 7-day volume bucketed from ticket.created_at
     today = datetime.now(timezone.utc).date()
@@ -524,7 +530,7 @@ def analytics() -> Analytics:
     ]
 
     # Dynamic per-stage metrics aggregated across all persisted tickets
-    stage_acc: dict[str, dict[str, list[int]]] = defaultdict(
+    stage_acc: dict[str, dict[str, list[int | None]]] = defaultdict(
         lambda: {"conf": [], "dur": []}
     )
     stage_order: list[str] = []
@@ -538,7 +544,7 @@ def analytics() -> Analytics:
     stage_metrics = [
         StageMetric(
             stage=name,
-            avg_confidence=round(sum(stage_acc[name]["conf"]) / len(stage_acc[name]["conf"])),
+            avg_confidence=_average(stage_acc[name]["conf"]),
             avg_duration_ms=round(sum(stage_acc[name]["dur"]) / len(stage_acc[name]["dur"])),
             runs=len(stage_acc[name]["conf"]),
         )

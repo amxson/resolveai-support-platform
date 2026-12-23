@@ -33,7 +33,8 @@ class AgentStep(BaseModel):
     role: str
     status: str = "Completed"
     summary: str
-    confidence: int = Field(ge=0, le=100)
+    # None when the stage does not produce a score of its own.
+    confidence: int | None = Field(default=None, ge=0, le=100)
     duration_ms: int = Field(ge=0)
 
 
@@ -48,7 +49,8 @@ class KnowledgeMatch(BaseModel):
     article_id: str
     title: str
     excerpt: str
-    score: int = Field(ge=0, le=100)
+    # Keyword relevance from the rules engine. None when the model chose the policy.
+    score: int | None = Field(default=None, ge=0, le=100)
     section: str
 
 
@@ -125,7 +127,7 @@ class Ticket(BaseModel):
     priority: Priority = Priority.MEDIUM
     sentiment: Sentiment = Sentiment.NEUTRAL
     status: TicketStatus = TicketStatus.NEW
-    confidence: int = Field(default=0, ge=0, le=100)
+    confidence: int | None = Field(default=None, ge=0, le=100)
     escalation_needed: bool = False
     suggested_next_action: str = "Run automated triage"
     reasoning_summary: str = "Pending automated multi-stage triage."
@@ -179,7 +181,7 @@ class KnowledgeArticleUpdate(BaseModel):
 
 class StageMetric(BaseModel):
     stage: str
-    avg_confidence: int
+    avg_confidence: int | None = None
     avg_duration_ms: int
     runs: int
 
@@ -190,7 +192,7 @@ class Analytics(BaseModel):
     urgent_tickets: int
     resolved_tickets: int
     approved_tickets: int = 0
-    average_confidence: int
+    average_confidence: int | None = None
     resolution_rate: int
     escalation_rate: int = 0
     policy_coverage_rate: int = 100

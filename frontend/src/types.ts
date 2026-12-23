@@ -23,7 +23,7 @@ export interface AgentStep {
   role: string
   status: string
   summary: string
-  confidence: number
+  confidence: number | null
   duration_ms: number
 }
 
@@ -38,7 +38,7 @@ export interface KnowledgeMatch {
   article_id: string
   title: string
   excerpt: string
-  score: number
+  score: number | null
   section: string
 }
 
@@ -77,7 +77,7 @@ export interface Ticket {
   priority: string
   sentiment: string
   status: string
-  confidence: number
+  confidence: number | null
   escalation_needed: boolean
   suggested_next_action: string
   reasoning_summary: string
@@ -98,7 +98,7 @@ export interface Ticket {
 
 export interface StageMetric {
   stage: string
-  avg_confidence: number
+  avg_confidence: number | null
   avg_duration_ms: number
   runs: number
 }
@@ -109,7 +109,7 @@ export interface Analytics {
   urgent_tickets: number
   resolved_tickets: number
   approved_tickets: number
-  average_confidence: number
+  average_confidence: number | null
   resolution_rate: number
   escalation_rate: number
   policy_coverage_rate: number

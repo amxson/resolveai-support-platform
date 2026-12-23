@@ -48,11 +48,13 @@ export function Sidebar({
     { id: 'analytics' as View, label: 'Analytics', icon: BarChart3 },
   ]
 
+  const engine =
+    health.mode === 'AI' ? 'Live AI' : health.mode === 'CrewAI' ? 'CrewAI' : 'Keyword rules'
   const engineLabel =
     source === 'api' && health.storage === 'Browser session'
-      ? 'Browser demo · Deterministic'
+      ? `Browser demo · ${engine}`
       : source === 'api'
-      ? `${health.storage === 'sqlite' ? 'SQLite' : 'Memory'} · ${health.mode === 'CrewAI' ? 'CrewAI' : 'Deterministic'}`
+      ? `${health.storage === 'sqlite' ? 'SQLite' : 'Memory'} · ${engine}`
       : 'Offline fallback'
 
   return (

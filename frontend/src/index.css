@@ -1117,27 +1117,6 @@ button {
   color: var(--text-secondary);
 }
 
-.confidence-inline {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.bar-track {
-  width: 48px;
-  height: 5px;
-  border-radius: 99px;
-  background: var(--bg-subtle);
-  overflow: hidden;
-}
-
-.bar-fill {
-  display: block;
-  height: 100%;
-  background: var(--accent);
-  border-radius: inherit;
-}
-
 .muted-time {
   font-size: 12px;
   color: var(--text-muted);
@@ -1382,25 +1361,6 @@ button {
   display: flex;
   align-items: center;
   gap: 10px;
-}
-
-.confidence-box {
-  padding-left: 12px;
-  border-left: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-}
-
-.confidence-box strong {
-  font-family: var(--mono);
-  font-size: 17px;
-  line-height: 1.1;
-}
-
-.confidence-box span {
-  font-size: 11px;
-  color: var(--text-muted);
 }
 
 .detail-grid {
@@ -1819,12 +1779,6 @@ button {
   color: var(--text-secondary);
 }
 
-.trace-conf {
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--text-faint);
-}
-
 /* ---------------- New Ticket ---------------- */
 
 .preset-row {
@@ -1933,18 +1887,9 @@ button {
   border: 1px solid var(--border-subtle);
   background: var(--bg-subtle);
   display: grid;
-  grid-template-columns: 24px 1fr 18px;
+  grid-template-columns: 24px 1fr;
   align-items: center;
   gap: 10px;
-}
-
-.pipeline-step-row.current {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-}
-
-.pipeline-step-row.done {
-  border-color: var(--ok);
 }
 
 .step-num {
@@ -1963,18 +1908,6 @@ button {
   display: block;
   font-size: 11.5px;
   color: var(--text-muted);
-}
-
-.pipeline-step-row svg {
-  color: var(--text-faint);
-}
-
-.pipeline-step-row.done svg {
-  color: var(--ok);
-}
-
-.pipeline-step-row.current svg {
-  color: var(--accent);
 }
 
 .pipeline-note {
@@ -2116,7 +2049,7 @@ button {
 .stage-table-head,
 .stage-table-row {
   display: grid;
-  grid-template-columns: 1.8fr 0.6fr 0.8fr 0.9fr;
+  grid-template-columns: 1.8fr 0.6fr 0.9fr;
   align-items: center;
   gap: 8px;
   padding: 10px 8px;

@@ -1,9 +1,9 @@
 import {
   AlertTriangle,
   ArrowRight,
+  BookOpen,
   CheckCircle2,
   Database,
-  Gauge,
   Inbox,
   Shield,
 } from 'lucide-react'
@@ -85,11 +85,11 @@ export function OverviewView({
 
         <div className="kpi-card">
           <div className="kpi-top">
-            <span>Avg. confidence</span>
-            <Gauge size={15} />
+            <span>Policy coverage</span>
+            <BookOpen size={15} />
           </div>
-          <strong className="kpi-value">{analytics.average_confidence}%</strong>
-          <small>{analytics.policy_coverage_rate}% matched to policy KB</small>
+          <strong className="kpi-value">{analytics.policy_coverage_rate}%</strong>
+          <small>Tickets with a cited policy</small>
         </div>
       </section>
 

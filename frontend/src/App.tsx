@@ -169,7 +169,9 @@ export default function App() {
     hasLoadedLiveData.current = true
     setSource('api')
     navigate('ticket', created.id)
-    pushToast('success', `${created.id} created and analyzed`)
+    pushToast('success', created.engine_mode === 'Rules fallback'
+        ? `${created.id} created with keyword rules because the AI model was unavailable`
+        : `${created.id} created and analyzed`)
     void refreshData()
   }
 
@@ -199,10 +201,10 @@ export default function App() {
     try {
       const analyzed = await reanalyzeTicket(id)
       mergeTicket(analyzed)
-      pushToast('info', `Re-ran 5-stage pipeline on ${id}`)
+      pushToast('info', `Re-ran triage on ${id}`)
       void refreshData()
     } catch (e) {
-      pushToast('error', e instanceof Error ? e.message : 'Pipeline run failed')
+      pushToast('error', e instanceof Error ? e.message : 'Triage failed')
     }
   }
 
@@ -263,7 +265,7 @@ export default function App() {
         <div className="loading-card">
           <span className="spinner-ring" />
           <strong>Loading ResolveAI Operations</strong>
-          <small>Connecting to SQLite ticket store…</small>
+          <small>Loading tickets…</small>
         </div>
       </div>
     )
@@ -318,7 +320,11 @@ export default function App() {
             />
           )}
           {view === 'new-ticket' && (
-            <NewTicketView navigate={navigate} onCreate={handleCreateTicket} />
+            <NewTicketView
+              navigate={navigate}
+              onCreate={handleCreateTicket}
+              liveAi={source === 'api' && health.mode === 'AI'}
+            />
           )}
           {view === 'ticket' && selectedTicket && (
             <TicketDetailView

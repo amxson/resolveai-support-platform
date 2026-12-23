@@ -23,7 +23,7 @@ export function InboxView({
   const [priorityFilter, setPriorityFilter] = useState<string>('All')
   const [categoryFilter, setCategoryFilter] = useState<string>('All')
   const [assigneeFilter, setAssigneeFilter] = useState<string>('All')
-  const [sortBy, setSortBy] = useState<'newest' | 'priority' | 'confidence'>('newest')
+  const [sortBy, setSortBy] = useState<'newest' | 'priority'>('newest')
 
   const categories = useMemo(
     () => Array.from(new Set(tickets.map((t) => t.category))).sort(),
@@ -61,9 +61,6 @@ export function InboxView({
     return [...list].sort((a, b) => {
       if (sortBy === 'priority') {
         return priorityRank(a.priority) - priorityRank(b.priority)
-      }
-      if (sortBy === 'confidence') {
-        return a.confidence - b.confidence
       }
       return new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
     })
@@ -185,13 +182,12 @@ export function InboxView({
               <select
                 value={sortBy}
                 onChange={(e) =>
-                  setSortBy(e.target.value as 'newest' | 'priority' | 'confidence')
+                  setSortBy(e.target.value as 'newest' | 'priority')
                 }
                 aria-label="Sort tickets"
               >
                 <option value="newest">Sort: Newest</option>
                 <option value="priority">Sort: Priority</option>
-                <option value="confidence">Sort: Lowest confidence</option>
               </select>
             </label>
           </div>

@@ -1,10 +1,11 @@
-import { useEffect, useState, type FormEvent } from 'react'
-import { AlertCircle, ArrowLeft, CheckCircle2, LoaderCircle, Send } from 'lucide-react'
+import { useState, type FormEvent } from 'react'
+import { AlertCircle, ArrowLeft, LoaderCircle, Send } from 'lucide-react'
 import type { TicketCreateInput, View } from '../types'
 
 interface NewTicketViewProps {
   navigate: (view: View, ticketId?: string) => void
   onCreate: (payload: TicketCreateInput) => Promise<void>
+  liveAi: boolean
 }
 
 const PRESETS: { label: string; data: TicketCreateInput }[] = [
@@ -46,15 +47,26 @@ const PRESETS: { label: string; data: TicketCreateInput }[] = [
   },
 ]
 
-const PIPELINE_STAGES = [
-  { step: '01', name: 'Triage Agent', detail: 'Classify category, priority, and sentiment' },
-  { step: '02', name: 'Knowledge Base Agent', detail: 'Lexical scoring across live policy index' },
-  { step: '03', name: 'Response Writer Agent', detail: 'Draft context-grounded customer reply' },
-  { step: '04', name: 'Quality Review Agent', detail: 'Verify tone and block unsupported promises' },
-  { step: '05', name: 'Decision Agent', detail: 'Compute escalation & operator next action' },
+const CHECKS = 'Look for promises, claimed actions, and requests for passwords'
+const ROUTING = 'Escalate or send to review. A person approves every reply'
+
+const AI_STAGES = [
+  { name: 'Policy lookup', detail: 'Pick the closest policies to send to the model' },
+  { name: 'Triage and draft', detail: 'The model sets category and priority and writes a reply' },
+  { name: 'Citation check', detail: 'The quoted policy text must match the policy exactly' },
+  { name: 'Reply checks', detail: CHECKS },
+  { name: 'Routing', detail: ROUTING },
 ]
 
-export function NewTicketView({ navigate, onCreate }: NewTicketViewProps) {
+const RULES_STAGES = [
+  { name: 'Triage', detail: 'Keyword rules set category, priority, and sentiment' },
+  { name: 'Policy lookup', detail: 'Find the policy that shares the most words' },
+  { name: 'Draft reply', detail: 'Fill the reply template for the category' },
+  { name: 'Reply checks', detail: CHECKS },
+  { name: 'Routing', detail: ROUTING },
+]
+
+export function NewTicketView({ navigate, onCreate, liveAi }: NewTicketViewProps) {
   const [form, setForm] = useState<TicketCreateInput>({
     customer_name: '',
     customer_email: '',
@@ -64,20 +76,9 @@ export function NewTicketView({ navigate, onCreate }: NewTicketViewProps) {
     reference_id: '',
   })
   const [submitting, setSubmitting] = useState(false)
-  const [activeStage, setActiveStage] = useState(-1)
   const [error, setError] = useState('')
 
-  useEffect(() => {
-    if (!submitting) {
-      setActiveStage(-1)
-      return
-    }
-    setActiveStage(0)
-    const timer = window.setInterval(() => {
-      setActiveStage((prev) => (prev < 4 ? prev + 1 : prev))
-    }, 240)
-    return () => window.clearInterval(timer)
-  }, [submitting])
+  const stages = liveAi ? AI_STAGES : RULES_STAGES
 
   const updateField = (field: keyof TicketCreateInput, value: string) =>
     setForm((current) => ({ ...current, [field]: value }))
@@ -133,7 +134,11 @@ export function NewTicketView({ navigate, onCreate }: NewTicketViewProps) {
           <div className="card-head">
             <div>
               <h2>Submit support ticket</h2>
-              <p>{import.meta.env.VITE_HOSTED_DEMO === 'true' ? 'Use sample data. Tickets are saved in this browser.' : 'Runs the five-stage triage and policy pipeline.'}</p>
+              <p>
+                {liveAi
+                  ? 'Use made-up details only. The subject, message, and first name go to OpenAI.'
+                  : 'Use made-up details only. Keyword rules triage this ticket.'}
+              </p>
             </div>
             <span className="meta-pill">Required *</span>
           </div>
@@ -238,7 +243,7 @@ export function NewTicketView({ navigate, onCreate }: NewTicketViewProps) {
               ) : (
                 <Send size={14} />
               )}
-              <span>{submitting ? 'Running 5-stage pipeline…' : 'Create & Analyze Ticket'}</span>
+              <span>{submitting ? 'Triaging…' : 'Create & Analyze Ticket'}</span>
             </button>
           </div>
         </form>
@@ -246,40 +251,28 @@ export function NewTicketView({ navigate, onCreate }: NewTicketViewProps) {
         <aside className="card panel-pad pipeline-aside">
           <div className="card-head">
             <div>
-              <h3>Execution pipeline</h3>
-              <p>Sequential stage verification</p>
+              <h3>What happens next</h3>
+              <p>{liveAi ? 'Live AI triage' : 'Keyword rules'}</p>
             </div>
             <span className="meta-pill">5 stages</span>
           </div>
 
           <div className="pipeline-steps">
-            {PIPELINE_STAGES.map((stage, idx) => {
-              const done = submitting && idx < activeStage
-              const current = submitting && idx === activeStage
-              return (
-                <div
-                  key={stage.step}
-                  className={`pipeline-step-row ${done ? 'done' : ''} ${
-                    current ? 'current' : ''
-                  }`}
-                >
-                  <span className="step-num">{stage.step}</span>
-                  <div>
-                    <strong>{stage.name}</strong>
-                    <small>{stage.detail}</small>
-                  </div>
-                  {current ? (
-                    <LoaderCircle size={15} className="spin" />
-                  ) : (
-                    <CheckCircle2 size={15} />
-                  )}
+            {stages.map((stage, idx) => (
+              <div key={stage.name} className="pipeline-step-row">
+                <span className="step-num">{idx + 1}</span>
+                <div>
+                  <strong>{stage.name}</strong>
+                  <small>{stage.detail}</small>
                 </div>
-              )
-            })}
+              </div>
+            ))}
           </div>
 
           <div className="pipeline-note">
-            The pipeline checks the knowledge base for relevant policies and queues a reply for review.
+            {liveAi
+              ? 'If the model is unavailable, keyword rules take over and the ticket says so.'
+              : 'Nothing is sent to a customer from this demo.'}
           </div>
         </aside>
       </div>

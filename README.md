@@ -25,11 +25,11 @@ ResolveAI Support Platform is an **AI-powered customer support operations protot
 - Category, priority, urgency, and sentiment detection
 - Knowledge-base retrieval with visible match evidence
 - Draft response generation and a separately reviewed final response
-- Confidence scores, escalation decisions, ticket status, and suggested next actions
-- A five-stage CrewAI concept: Triage, Knowledge Base, Response Writer, Quality Review, and Decision agents
+- Escalation decisions, ticket status, and suggested next actions
+- Live OpenAI triage with a checked policy quote, and keyword rules as the fallback
 - Human-in-the-loop approval language throughout the interface
 - Dashboard and analytics views built from clearly labeled sample metrics
-- A no-key demo mode plus an optional Gemini/CrewAI execution path
+- A no-key rules mode, live OpenAI triage, and an optional five-agent CrewAI path
 - Responsive desktop and mobile layouts
 
 ## From CLI script to platform prototype
@@ -44,20 +44,21 @@ This version keeps that learning project intact while adding:
 - `render.yaml` and `frontend/vercel.json` — deployment configuration for Render and Vercel
 - `.github/workflows/ci.yml` — automated API tests and a frontend production build
 
-## Demo workflow
+## How a ticket is triaged
 
-```mermaid
-flowchart LR
-    A[Ticket intake] --> B[Triage Agent]
-    B --> C[Knowledge Base Agent]
-    C --> D[Response Writer Agent]
-    D --> E[Quality Review Agent]
-    E --> F[Decision Agent]
-    F --> G[Human approval]
-    G --> H[Suggested next action]
-```
+With `TRIAGE_OPENAI_API_KEY` set, creating or re-running a ticket makes one OpenAI call:
 
-Demo mode is deterministic and requires no external API key. It returns the same evidence-rich result on every run, which makes the app reliable for portfolio review and screenshots. AI mode uses the optional CrewAI adapter and Gemini configuration; if enabled, the final decision is normalized into the same API model.
+1. **Policy lookup.** Code ranks the knowledge base by shared words and sends up to six policies.
+2. **Triage and draft.** The model returns the category, priority, sentiment, the policy it used, a quote from it, and a reply.
+3. **Citation check.** The quote must appear word for word in that policy. If it does not, the citation is dropped and the ticket is escalated.
+4. **Reply checks.** Code looks for guarantees, claims that something was already done, requests for passwords or codes, and links that are not in the policies. A failed check escalates the ticket.
+5. **Routing.** The ticket goes to review or to a specialist. A person approves every reply.
+
+These checks cover wording and quoting. They do not prove that a reply is correct.
+
+Without a key, or when the model fails or a limit is reached, keyword rules and reply templates run instead. The ticket says which engine handled it. The six sample tickets always use the rules, so loading the demo costs nothing.
+
+The model receives the subject, the message, the customer's first name and the policy text. It does not receive the email address, surname or order reference fields.
 
 ## API
 

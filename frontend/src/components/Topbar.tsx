@@ -6,10 +6,10 @@ import { formatRelativeTime } from '../utils/format'
 const VIEW_META: Record<View, { title: string; subtitle: string }> = {
   inbox: { title: 'Inbox', subtitle: 'Triage, inspect, and approve customer replies' },
   overview: { title: 'Overview', subtitle: 'Live queue posture and runtime guardrails' },
-  'new-ticket': { title: 'New Ticket', subtitle: 'Submit an issue through the 5-stage pipeline' },
+  'new-ticket': { title: 'New Ticket', subtitle: 'Submit an issue for triage and a drafted reply' },
   ticket: { title: 'Ticket Detail', subtitle: 'Evidence, draft review, and audit trail' },
   knowledge: { title: 'Knowledge Base', subtitle: 'Policy documents used for grounded retrieval' },
-  analytics: { title: 'Analytics', subtitle: 'Queue metrics and stage execution performance' },
+  analytics: { title: 'Analytics', subtitle: 'Queue metrics and stage timings' },
 }
 
 interface TopbarProps {

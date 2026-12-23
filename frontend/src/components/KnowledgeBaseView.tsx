@@ -298,7 +298,7 @@ export function KnowledgeBaseView({
                     onChange={(e) =>
                       setForm((prev) => ({ ...prev, content: e.target.value }))
                     }
-                    placeholder="Full policy clauses indexed by the Knowledge Base Agent…"
+                    placeholder="Full policy text…"
                   />
                 </label>
 
